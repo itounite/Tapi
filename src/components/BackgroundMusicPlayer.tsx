@@ -42,8 +42,9 @@ interface BackgroundMusicPlayerProps {
   theme: ThemeMode;
 }
 
-const SPITZ_CHERRY_VIDEO_ID = 'Eze6-eHmtJg';
-const SPITZ_CHERRY_URL = `https://www.youtube.com/watch?v=${SPITZ_CHERRY_VIDEO_ID}`;
+const MACHIGAI_SAGASHI_VIDEO_ID = '7940nuwCEYA';
+const MACHIGAI_SAGASHI_URL = `https://www.youtube.com/watch?v=${MACHIGAI_SAGASHI_VIDEO_ID}`;
+const LOW_BACKGROUND_VOLUME = 15;
 
 export default function BackgroundMusicPlayer({ lang, theme }: BackgroundMusicPlayerProps) {
   const isDark = theme === 'dark';
@@ -58,7 +59,7 @@ export default function BackgroundMusicPlayer({ lang, theme }: BackgroundMusicPl
   const tryPlay = useCallback(() => {
     if (userPausedRef.current || !playerRef.current) return;
     try {
-      playerRef.current.setVolume(45);
+      playerRef.current.setVolume(LOW_BACKGROUND_VOLUME);
       playerRef.current.playVideo();
     } catch {}
   }, []);
@@ -75,11 +76,11 @@ export default function BackgroundMusicPlayer({ lang, theme }: BackgroundMusicPl
       playerRef.current = new window.YT.Player(containerRef.current, {
         height: '1',
         width: '1',
-        videoId: SPITZ_CHERRY_VIDEO_ID,
+        videoId: MACHIGAI_SAGASHI_VIDEO_ID,
         playerVars: {
           autoplay: 1,
           loop: 1,
-          playlist: SPITZ_CHERRY_VIDEO_ID,
+          playlist: MACHIGAI_SAGASHI_VIDEO_ID,
           controls: 0,
           disablekb: 1,
           fs: 0,
@@ -93,7 +94,7 @@ export default function BackgroundMusicPlayer({ lang, theme }: BackgroundMusicPl
             if (isCancelled) return;
             setIsReady(true);
             try {
-              event.target.setVolume(45);
+              event.target.setVolume(LOW_BACKGROUND_VOLUME);
               if (!userPausedRef.current) {
                 event.target.playVideo();
               }
@@ -109,6 +110,7 @@ export default function BackgroundMusicPlayer({ lang, theme }: BackgroundMusicPl
             } else if (event.data === 0) {
               if (!userPausedRef.current) {
                 try {
+                  event.target.setVolume(LOW_BACKGROUND_VOLUME);
                   event.target.playVideo();
                 } catch {}
               }
@@ -183,7 +185,7 @@ export default function BackgroundMusicPlayer({ lang, theme }: BackgroundMusicPl
   };
 
   const trackLabel =
-    lang === 'ja' ? 'チェリー · スピッツ' : 'Cherry · Spitz';
+    lang === 'ja' ? 'まちがいさがし · 菅田将暉' : 'Machigai Sagashi · Masaki Suda';
 
   const statusText = isPlaying
     ? lang === 'ja'
@@ -210,15 +212,15 @@ export default function BackgroundMusicPlayer({ lang, theme }: BackgroundMusicPl
       {/* Compact interactive music pill inside the left birthday badge */}
       {embedBlocked ? (
         <a
-          href={SPITZ_CHERRY_URL}
+          href={MACHIGAI_SAGASHI_URL}
           target="_blank"
           rel="noreferrer noopener"
           className={`pointer-events-auto mt-1.5 w-full inline-flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg border text-[9.5px] sm:text-[10px] font-mono font-semibold transition-colors ${
             isDark
-              ? 'bg-pink-500/15 border-pink-400/35 text-pink-200 hover:bg-pink-500/25'
-              : 'bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100'
+              ? 'bg-sky-500/15 border-sky-400/35 text-sky-200 hover:bg-sky-500/25'
+              : 'bg-sky-50 border-sky-200 text-sky-800 hover:bg-sky-100'
           }`}
-          title="Cherry - Spitz (YouTube)"
+          title="Machigai Sagashi - Masaki Suda (YouTube)"
         >
           <span className="inline-flex items-center gap-1 truncate">
             <Music className="w-2.5 h-2.5 shrink-0" />
@@ -230,14 +232,14 @@ export default function BackgroundMusicPlayer({ lang, theme }: BackgroundMusicPl
         <button
           type="button"
           onClick={handleTogglePlay}
-          className={`pointer-events-auto mt-1.5 w-full inline-flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg border text-[9.5px] sm:text-[10px] font-mono font-semibold transition-colors cursor-pointer active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 ${
+          className={`pointer-events-auto mt-1.5 w-full inline-flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg border text-[9.5px] sm:text-[10px] font-mono font-semibold transition-colors cursor-pointer active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${
             isPlaying
               ? isDark
-                ? 'bg-pink-500/25 border-pink-400/50 text-pink-100 hover:bg-pink-500/35'
-                : 'bg-rose-600 border-rose-600 text-white hover:bg-rose-700'
+                ? 'bg-sky-500/25 border-sky-400/50 text-sky-100 hover:bg-sky-500/35'
+                : 'bg-sky-600 border-sky-600 text-white hover:bg-sky-700'
               : isDark
-              ? 'bg-neutral-800/80 border-pink-400/30 text-pink-200 hover:bg-neutral-800'
-              : 'bg-rose-50 border-rose-200 text-rose-800 hover:bg-rose-100'
+              ? 'bg-neutral-800/80 border-sky-400/30 text-sky-200 hover:bg-neutral-800'
+              : 'bg-sky-50 border-sky-200 text-sky-800 hover:bg-sky-100'
           }`}
           aria-label={isPlaying ? `Pause ${trackLabel}` : `Play ${trackLabel}`}
           title={trackLabel}

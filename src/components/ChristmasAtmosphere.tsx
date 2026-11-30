@@ -10,6 +10,7 @@ interface ChristmasAtmosphereProps {
 
 interface BirthdayCountdown {
   isBirthdayToday: boolean;
+  isMusicActive: boolean;
   hours: number;
   minutes: number;
   seconds: number;
@@ -17,23 +18,32 @@ interface BirthdayCountdown {
 
 function getDecember4Countdown(): BirthdayCountdown {
   const now = new Date();
-  const isPreviewBirthday =
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('birthday') === 'dec4';
+  const params =
+    typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const isPreviewBirthday = params?.get('birthday') === 'dec4';
+  const isPreviewMusic = params?.get('music') === '1';
 
+  const startOfDec3_2026 = new Date(2026, 11, 3, 0, 0, 0, 0);
   const startOfDec4_2026 = new Date(2026, 11, 4, 0, 0, 0, 0);
   const endOfDec4_2026 = new Date(2026, 11, 5, 0, 0, 0, 0);
+  const endOfDec5_2026 = new Date(2026, 11, 6, 0, 0, 0, 0);
   const nowMs = now.getTime();
 
   const isBirthdayToday =
     isPreviewBirthday ||
     (nowMs >= startOfDec4_2026.getTime() && nowMs < endOfDec4_2026.getTime());
 
+  const isMusicActive =
+    isPreviewBirthday ||
+    isPreviewMusic ||
+    (nowMs >= startOfDec3_2026.getTime() && nowMs < endOfDec5_2026.getTime());
+
   if (isBirthdayToday) {
     const remainingMs = Math.max(0, endOfDec4_2026.getTime() - nowMs);
     const totalSeconds = Math.floor(remainingMs / 1000);
     return {
       isBirthdayToday: true,
+      isMusicActive,
       hours: Math.floor(totalSeconds / 3600),
       minutes: Math.floor((totalSeconds % 3600) / 60),
       seconds: totalSeconds % 60,
@@ -59,6 +69,7 @@ function getDecember4Countdown(): BirthdayCountdown {
 
   return {
     isBirthdayToday: false,
+    isMusicActive,
     hours,
     minutes,
     seconds,
@@ -509,8 +520,8 @@ export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: Chr
               {timerLabel}
             </div>
 
-            {/* Background Music: Cherry by Spitz plays strictly during Dec 4, 2026 (24-hour window) */}
-            {countdown.isBirthdayToday && (
+            {/* Background Music: Machigai Sagashi by Masaki Suda plays at low volume from Dec 3 to Dec 5, 2026 */}
+            {countdown.isMusicActive && (
               <BackgroundMusicPlayer lang={lang} theme={theme} />
             )}
           </div>
