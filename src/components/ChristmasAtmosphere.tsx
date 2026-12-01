@@ -294,7 +294,7 @@ export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: Chr
                 }`}
               >
                 <span className="block font-display text-base sm:text-2xl md:text-3xl font-extrabold tracking-wider whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]">
-                  HAPPY BIRTHDAY YOSHI 🥰🥷🥷🐻❄️
+                  HAPPY BIRTHDAY 🥷🥰🥷🥷🐻‍❄️❄️
                 </span>
               </div>
 
