@@ -2,6 +2,7 @@ import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import { initVisitsTracker, getTotalVisits, incrementVisits } from "./server/visitsTracker";
+import { getDailyHelsinkiLibraryEvents, HELSINKI_TAPAHTUMAT_SEARCH_URL } from "./server/helsinkiEvents";
 
 async function startServer() {
   const app = express();
@@ -44,6 +45,21 @@ async function startServer() {
   app.post("/api/visits", (req, res) => {
     const totalVisits = incrementVisits();
     res.json({ totalVisits, visits: totalVisits });
+  });
+
+  // Daily-updated Helsinki Library Events endpoint (powered by City of Helsinki LinkedEvents API)
+  app.get("/api/helsinki-events", async (req, res) => {
+    try {
+      const forceRefresh = req.query.refresh === "1";
+      const payload = await getDailyHelsinkiLibraryEvents(forceRefresh);
+      res.setHeader("Cache-Control", "public, max-age=300");
+      res.json(payload);
+    } catch (error) {
+      res.status(502).json({
+        error: "Unable to load Helsinki library events right now.",
+        sourceUrl: HELSINKI_TAPAHTUMAT_SEARCH_URL,
+      });
+    }
   });
 
   // Serve static assets from public directory (favicons, icons, webmanifest)

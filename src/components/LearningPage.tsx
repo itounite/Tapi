@@ -21,11 +21,13 @@ import {
   BookMarked,
   Cpu,
   Film,
-  List
+  List,
+  Library
 } from 'lucide-react';
 import { Language, ThemeMode } from '../types';
 import { LEARNING_RESOURCES, LearningResource } from '../data/learningResources';
 import Bookshelf from './Bookshelf';
+import HelsinkiEventsSlider from './HelsinkiEventsSlider';
 import RaspberryPiSection from './RaspberryPiSection';
 import IgemHighSchoolSection from './IgemHighSchoolSection';
 import VideoStorySection from './VideoStorySection';
@@ -60,8 +62,16 @@ export default function LearningPage({
         labelFi: 'Kirjahylly',
       },
       {
-        id: 'inspiring-videos',
+        id: 'library-events',
         num: '02',
+        icon: Library,
+        labelEn: 'Helsinki Library Events',
+        labelJa: 'ヘルシンキ図書館イベント',
+        labelFi: 'Helsingin kirjastotapahtumat',
+      },
+      {
+        id: 'inspiring-videos',
+        num: '03',
         icon: Film,
         labelEn: 'Learning Philosophy · Video Stories & Documentaries',
         labelJa: '学びの哲学・映像物語＆ドキュメンタリー',
@@ -69,7 +79,7 @@ export default function LearningPage({
       },
       {
         id: 'open-platforms',
-        num: '03',
+        num: '04',
         icon: Compass,
         labelEn: 'Open Learning Platforms',
         labelJa: 'オープン学習プラットフォーム',
@@ -77,7 +87,7 @@ export default function LearningPage({
       },
       {
         id: 'robotics-raspberry-pi',
-        num: '04',
+        num: '05',
         icon: Cpu,
         labelEn: 'Robotics, Tinkering & Coding — Raspberry Pi',
         labelJa: 'ロボティクス・ものづくり & Raspberry Pi',
@@ -85,7 +95,7 @@ export default function LearningPage({
       },
       {
         id: 'biology-igem',
-        num: '05',
+        num: '06',
         icon: Dna,
         labelEn: 'Biology, Genetic Engineering & iGEM',
         labelJa: '生物学・遺伝子工学 & iGEM',
@@ -358,7 +368,7 @@ export default function LearningPage({
                     </span>
                   </div>
                   <span className="text-[11px] font-mono tabular-nums text-neutral-400">
-                    5 {lang === 'fi' ? 'osiota' : lang === 'en' ? 'sections' : '章'}
+                    6 {lang === 'fi' ? 'osiota' : lang === 'en' ? 'sections' : '章'}
                   </span>
                 </div>
 
@@ -500,7 +510,12 @@ export default function LearningPage({
                 <Bookshelf lang={lang} theme={theme} />
               </div>
 
-              {/* 02 · Learning Philosophy with Video Stories & Documentaries */}
+              {/* 02 · Daily Helsinki Library Events Horizontal Slider */}
+              <div id="library-events" className="scroll-mt-24">
+                <HelsinkiEventsSlider lang={lang} theme={theme} onNavigate={onNavigate} />
+              </div>
+
+              {/* 03 · Learning Philosophy with Video Stories & Documentaries */}
               <div id="inspiring-videos" className="scroll-mt-24">
                 <VideoStorySection lang={lang} theme={theme} />
               </div>

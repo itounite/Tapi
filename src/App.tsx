@@ -20,6 +20,7 @@ import Footer from './components/Footer';
 import EssaysPage from './components/EssaysPage';
 import AboutPage from './components/AboutPage';
 import LearningPage from './components/LearningPage';
+import HelsinkiLibraryEventsPage from './components/HelsinkiLibraryEventsPage';
 import ChristmasAtmosphere from './components/ChristmasAtmosphere';
 import DailyQuoteBanner from './components/DailyQuoteBanner';
 import HangingBookmark from './components/HangingBookmark';
@@ -126,6 +127,16 @@ export default function App() {
       return '/essays';
     }
     if (
+      path === '/library-events' ||
+      path === '/events' ||
+      hash === '#library-events' ||
+      hash === '#/library-events' ||
+      hash === '#events' ||
+      hash === '#/events'
+    ) {
+      return '/library-events';
+    }
+    if (
       path === '/learning/biobuilder' ||
       path === '/biobuilder' ||
       hash === '#/learning/biobuilder' ||
@@ -219,6 +230,20 @@ export default function App() {
         description = 'タピ・ライフの作者・辻義によるエッセイ、コラム、文集。深海生物の知恵から、日本米の歴史、そしてフィンランドでのオリジナルグッズ販売体験記まで。';
         keywords = 'タピライフ エッセイ, 辻義 エッセイ, 辻義 文集, コラム, 読み物, 家族エピソード, フィンランド';
       }
+    } else if (currentPath === '/library-events') {
+      if (lang === 'fi') {
+        title = 'Helsingin kirjastotapahtumat | Tapi Life';
+        description = 'Päivittäin päivittyvät kirjastotapahtumat Helsingissä: Oodi, Kallio, Töölö, Rikhardinkatu ja 23 muuta kirjastoa.';
+        keywords = 'Helsingin kirjastotapahtumat, Oodi tapahtumat, kirjastot Helsinki, tapahtumat.hel.fi';
+      } else if (lang === 'en') {
+        title = 'Helsinki Library Events | Tapi Life';
+        description = 'Daily-updated library events across Oodi Central Library and 26 Helsinki public libraries.';
+        keywords = 'Helsinki library events, Oodi events, Helmet libraries, tapahtumat.hel.fi';
+      } else {
+        title = 'ヘルシンキの図書館イベント | Tapi Life';
+        description = 'ヘルシンキ中央図書館Oodiをはじめとする市内27図書館の毎日更新イベント情報。';
+        keywords = 'ヘルシンキ 図書館, Oodi, イベント, フィンランド';
+      }
     } else if (currentPath === '/learning/biobuilder') {
       if (lang === 'fi') {
         title = 'BioBuilder Academy | Oppiminen | Tapi Life';
@@ -308,6 +333,8 @@ export default function App() {
         ? '/learning/curated'
         : path === '/biobuilder'
         ? '/learning/biobuilder'
+        : path === '/events'
+        ? '/library-events'
         : path;
     window.history.pushState({}, '', normalizedPath);
     setCurrentPath(normalizedPath);
@@ -414,6 +441,8 @@ export default function App() {
           <AboutPage lang={lang} onNavigate={navigate} theme={theme} />
         ) : currentPath === '/essays' ? (
           <EssaysPage lang={lang} onNavigate={navigate} theme={theme} />
+        ) : currentPath === '/library-events' ? (
+          <HelsinkiLibraryEventsPage lang={lang} theme={theme} onNavigate={navigate} />
         ) : currentPath.startsWith('/learning') ? (
           <LearningPage
             lang={lang}

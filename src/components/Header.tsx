@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, BookOpen, MessageSquare, Instagram, Menu, X, Home, Sun, Moon, GraduationCap, ChevronDown, Compass, Dna } from 'lucide-react';
+import { User, BookOpen, MessageSquare, Instagram, Menu, X, Home, Sun, Moon, GraduationCap, ChevronDown, Compass, Dna, Library } from 'lucide-react';
 import { Language, ThemeMode } from '../types';
 import tapiCupLogo from '../assets/images/tapi_cup_logo.svg';
 
@@ -35,7 +35,7 @@ export default function Header({
     return 'BioBuilder ゲーム';
   };
 
-  const getNavLabel = (key: 'about' | 'essays' | 'stickers' | 'home' | 'learning') => {
+  const getNavLabel = (key: 'about' | 'essays' | 'stickers' | 'home' | 'learning' | 'libraryEvents') => {
     switch (key) {
       case 'home':
         if (lang === 'fi') return 'ETUSIVU';
@@ -53,6 +53,10 @@ export default function Header({
         if (lang === 'fi') return 'OPPIMINEN';
         if (lang === 'en') return 'LEARNING';
         return '学習リソース';
+      case 'libraryEvents':
+        if (lang === 'fi') return 'KIRJASTOT';
+        if (lang === 'en') return 'LIBRARY EVENTS';
+        return '図書館イベント';
       case 'stickers':
         if (lang === 'fi') return 'LINE-TARRAT';
         if (lang === 'en') return 'STICKERS';
@@ -260,6 +264,19 @@ export default function Header({
             </div>
           </div>
 
+          <button
+            type="button"
+            onClick={() => handleNav('/library-events')}
+            className={`transition-colors flex items-center gap-1.5 font-medium cursor-pointer py-1.5 whitespace-nowrap shrink-0 ${
+              currentPath === '/library-events'
+                ? (isDark ? 'text-sky-400 font-bold border-b-2 border-sky-400' : 'text-sky-900 font-bold border-b-2 border-sky-700')
+                : (isDark ? 'hover:text-sky-300' : 'hover:text-sky-800')
+            }`}
+          >
+            <Library className="w-3.5 h-3.5 shrink-0" />
+            <span>{getNavLabel('libraryEvents')}</span>
+          </button>
+
           {/* External Links */}
           <div className="flex items-center gap-2 lg:gap-3 pl-1 border-l border-neutral-300/60 dark:border-neutral-800">
             <a 
@@ -464,6 +481,18 @@ export default function Header({
               </button>
             </div>
           </div>
+
+          <button 
+            onClick={() => handleNav('/library-events')}
+            className={`w-full text-left px-3.5 py-3 rounded-lg flex items-center gap-3 min-h-[44px] transition-colors touch-manipulation ${
+              currentPath === '/library-events' 
+                ? (isDark ? 'bg-sky-950/40 text-sky-300 font-bold border border-sky-500/30' : 'bg-sky-50 text-sky-900 font-bold') 
+                : (isDark ? 'hover:bg-neutral-800/60 active:bg-neutral-800' : 'hover:bg-neutral-100 active:bg-neutral-200')
+            }`}
+          >
+            <Library className="w-4 h-4 shrink-0" />
+            <span>{getNavLabel('libraryEvents')}</span>
+          </button>
 
           <a 
             href="https://store.line.me/stickershop/author/4712842/en" 

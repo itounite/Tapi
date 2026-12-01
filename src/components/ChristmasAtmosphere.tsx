@@ -32,6 +32,11 @@ function getDecember4Countdown(): BirthdayCountdown {
   const endOfDec5_2026 = new Date(2026, 11, 6, 0, 0, 0, 0);
   const nowMs = now.getTime();
 
+  // Happy Birthday airplane banner: Dec 2, 2026 00:01 AM to Dec 5, 2026 11:59 PM (Europe/Helsinki, UTC+2)
+  const bannerStartMs = Date.parse('2026-12-02T00:01:00+02:00');
+  const bannerEndMs = Date.parse('2026-12-05T23:59:59.999+02:00');
+  const inHelsinkiBannerWindow = nowMs >= bannerStartMs && nowMs <= bannerEndMs;
+
   const inDec3ToDec5Window =
     nowMs >= startOfDec3_2026.getTime() && nowMs < endOfDec5_2026.getTime();
 
@@ -47,7 +52,7 @@ function getDecember4Countdown(): BirthdayCountdown {
   const isBannerActive =
     isPreviewBirthday ||
     isPreviewBanner ||
-    inDec3ToDec5Window;
+    inHelsinkiBannerWindow;
 
   if (isBirthdayToday) {
     const remainingMs = Math.max(0, endOfDec4_2026.getTime() - nowMs);
