@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
+import { Music, X } from 'lucide-react';
 import { Language, ThemeMode } from '../types';
 import BackgroundMusicPlayer from './BackgroundMusicPlayer';
 
@@ -11,6 +12,7 @@ interface ChristmasAtmosphereProps {
 interface BirthdayCountdown {
   isBirthdayToday: boolean;
   isMusicActive: boolean;
+  isBannerActive: boolean;
   hours: number;
   minutes: number;
   seconds: number;
@@ -22,12 +24,16 @@ function getDecember4Countdown(): BirthdayCountdown {
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const isPreviewBirthday = params?.get('birthday') === 'dec4';
   const isPreviewMusic = params?.get('music') === '1';
+  const isPreviewBanner = params?.get('banner') === '1';
 
   const startOfDec3_2026 = new Date(2026, 11, 3, 0, 0, 0, 0);
   const startOfDec4_2026 = new Date(2026, 11, 4, 0, 0, 0, 0);
   const endOfDec4_2026 = new Date(2026, 11, 5, 0, 0, 0, 0);
   const endOfDec5_2026 = new Date(2026, 11, 6, 0, 0, 0, 0);
   const nowMs = now.getTime();
+
+  const inDec3ToDec5Window =
+    nowMs >= startOfDec3_2026.getTime() && nowMs < endOfDec5_2026.getTime();
 
   const isBirthdayToday =
     isPreviewBirthday ||
@@ -36,7 +42,12 @@ function getDecember4Countdown(): BirthdayCountdown {
   const isMusicActive =
     isPreviewBirthday ||
     isPreviewMusic ||
-    (nowMs >= startOfDec3_2026.getTime() && nowMs < endOfDec5_2026.getTime());
+    inDec3ToDec5Window;
+
+  const isBannerActive =
+    isPreviewBirthday ||
+    isPreviewBanner ||
+    inDec3ToDec5Window;
 
   if (isBirthdayToday) {
     const remainingMs = Math.max(0, endOfDec4_2026.getTime() - nowMs);
@@ -44,6 +55,7 @@ function getDecember4Countdown(): BirthdayCountdown {
     return {
       isBirthdayToday: true,
       isMusicActive,
+      isBannerActive,
       hours: Math.floor(totalSeconds / 3600),
       minutes: Math.floor((totalSeconds % 3600) / 60),
       seconds: totalSeconds % 60,
@@ -70,6 +82,7 @@ function getDecember4Countdown(): BirthdayCountdown {
   return {
     isBirthdayToday: false,
     isMusicActive,
+    isBannerActive,
     hours,
     minutes,
     seconds,
@@ -79,17 +92,18 @@ function getDecember4Countdown(): BirthdayCountdown {
 /**
  * ChristmasAtmosphere
  * Features:
- * 1. Delicate, warm twinkling fairy lights garland along top edge
+ * 1. Delicate, warm twinkling fairy lights garland along top edge & Dec 3-5 plane-towed birthday banner
  * 2. LEFT SIDE: Cute little birthday boy wearing a birthday hat with "誕生日おめでとう" & hours countdown to Dec 4
  * 3. RIGHT SIDE: Sticky character family (Mother in dark navy blue, Little Girl in pink, Boy in black)
  *    standing naturally without any platform, with "Onnellinen" and "幸せな" scribbled in pink
  *    in concentric child-like arches above them
  * 4. Fully size-optimized for mobile viewports so it never crowds or overflows on phones
- * 5. Ambient drifting snowflakes + lively popping glitter shimmer
+ * 5. Glittering crystal snowflakes drifting gently across the page
  */
 export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: ChristmasAtmosphereProps) {
   const isDark = theme === 'dark';
   const [countdown, setCountdown] = useState<BirthdayCountdown>(() => getDecember4Countdown());
+  const [previewMusic, setPreviewMusic] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -113,36 +127,30 @@ export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: Chr
     ? `${countdown.hours}h ${paddedMins}m ${paddedSecs}s`
     : `あと ${countdown.hours}時間 ${paddedMins}分`;
 
-  // Rich, lively popping glitter stars & confetti sparkles across the page
-  const poppingGlitters = [
-    { left: '5%', top: '12%', size: 18, color: '#FCD34D', delay: 0, duration: 1.9, shape: 'star' },
-    { left: '11%', top: '34%', size: 13, color: '#F472B6', delay: 0.35, duration: 1.7, shape: 'dot' },
-    { left: '16%', top: '68%', size: 16, color: '#6EE7B7', delay: 0.8, duration: 2.2, shape: 'star' },
-    { left: '21%', top: '22%', size: 20, color: '#FDE68A', delay: 0.15, duration: 1.8, shape: 'star' },
-    { left: '27%', top: '52%', size: 12, color: '#C084FC', delay: 1.0, duration: 2.1, shape: 'dot' },
-    { left: '33%', top: '15%', size: 17, color: '#FB7185', delay: 0.5, duration: 1.85, shape: 'star' },
-    { left: '39%', top: '39%', size: 19, color: '#FCD34D', delay: 1.25, duration: 2.0, shape: 'star' },
-    { left: '45%', top: '76%', size: 14, color: '#38BDF8', delay: 0.25, duration: 1.75, shape: 'dot' },
-    { left: '52%', top: '26%', size: 20, color: '#F472B6', delay: 0.7, duration: 1.95, shape: 'star' },
-    { left: '58%', top: '61%', size: 13, color: '#6EE7B7', delay: 1.35, duration: 2.15, shape: 'dot' },
-    { left: '64%', top: '14%', size: 18, color: '#FCD34D', delay: 0.45, duration: 1.8, shape: 'star' },
-    { left: '70%', top: '46%', size: 16, color: '#C084FC', delay: 0.9, duration: 2.05, shape: 'star' },
-    { left: '76%', top: '29%', size: 19, color: '#FB7185', delay: 0.1, duration: 1.75, shape: 'star' },
-    { left: '82%', top: '66%', size: 14, color: '#FDE68A', delay: 1.15, duration: 2.2, shape: 'dot' },
-    { left: '88%', top: '18%', size: 18, color: '#FCD34D', delay: 0.6, duration: 1.9, shape: 'star' },
-    { left: '93%', top: '48%', size: 14, color: '#F472B6', delay: 1.45, duration: 2.0, shape: 'dot' },
-    { left: '9%', top: '84%', size: 15, color: '#FCD34D', delay: 1.1, duration: 1.9, shape: 'star' },
-    { left: '47%', top: '9%', size: 16, color: '#6EE7B7', delay: 0.85, duration: 1.7, shape: 'star' },
-    { left: '74%', top: '83%', size: 17, color: '#FB7185', delay: 0.3, duration: 2.0, shape: 'star' },
-    { left: '24%', top: '88%', size: 12, color: '#38BDF8', delay: 0.65, duration: 1.85, shape: 'dot' },
-    { left: '61%', top: '35%', size: 15, color: '#FDE047', delay: 0.2, duration: 1.65, shape: 'star' },
-    { left: '85%', top: '37%', size: 16, color: '#C084FC', delay: 0.95, duration: 1.95, shape: 'star' },
-    { left: '14%', top: '47%', size: 15, color: '#F472B6', delay: 0.55, duration: 1.8, shape: 'star' },
-    { left: '90%', top: '76%', size: 15, color: '#6EE7B7', delay: 1.3, duration: 2.1, shape: 'star' },
-    { left: '36%', top: '64%', size: 14, color: '#FCD34D', delay: 0.4, duration: 1.75, shape: 'dot' },
-    { left: '67%', top: '72%', size: 16, color: '#F472B6', delay: 1.05, duration: 1.9, shape: 'star' },
-    { left: '54%', top: '49%', size: 12, color: '#38BDF8', delay: 0.75, duration: 1.65, shape: 'dot' },
-    { left: '79%', top: '11%', size: 16, color: '#FDE047', delay: 0.15, duration: 1.85, shape: 'star' },
+  // Glittering crystal snowflakes drifting and sparkling across the page
+  const glitteringSnowflakes = [
+    { left: '4%', size: 22, color: isDark ? '#F8FAFC' : '#0284C7', glow: '#38BDF8', delay: 0, fallDuration: 15, glitterDuration: 1.8, driftX: 18 },
+    { left: '10%', size: 16, color: isDark ? '#BAE6FD' : '#0EA5E9', glow: '#7DD3FC', delay: 1.2, fallDuration: 18, glitterDuration: 1.5, driftX: -14 },
+    { left: '16%', size: 24, color: isDark ? '#FFFFFF' : '#2563EB', glow: '#93C5FD', delay: 2.5, fallDuration: 16, glitterDuration: 2.1, driftX: 22 },
+    { left: '22%', size: 18, color: isDark ? '#E0F2FE' : '#0284C7', glow: '#38BDF8', delay: 0.4, fallDuration: 20, glitterDuration: 1.6, driftX: -18 },
+    { left: '28%', size: 26, color: isDark ? '#FFFFFF' : '#0369A1', glow: '#BAE6FD', delay: 3.7, fallDuration: 17, glitterDuration: 1.9, driftX: 16 },
+    { left: '34%', size: 15, color: isDark ? '#7DD3FC' : '#38BDF8', glow: '#E0F2FE', delay: 1.9, fallDuration: 21, glitterDuration: 1.4, driftX: -12 },
+    { left: '40%', size: 21, color: isDark ? '#F8FAFC' : '#0284C7', glow: '#7DD3FC', delay: 0.7, fallDuration: 15.5, glitterDuration: 2.0, driftX: 20 },
+    { left: '46%', size: 25, color: isDark ? '#E0F2FE' : '#1D4ED8', glow: '#93C5FD', delay: 4.3, fallDuration: 19, glitterDuration: 1.7, driftX: -20 },
+    { left: '52%', size: 17, color: isDark ? '#FFFFFF' : '#0EA5E9', glow: '#BAE6FD', delay: 2.1, fallDuration: 16.5, glitterDuration: 1.55, driftX: 15 },
+    { left: '58%', size: 23, color: isDark ? '#BAE6FD' : '#0284C7', glow: '#38BDF8', delay: 5.0, fallDuration: 18.5, glitterDuration: 2.2, driftX: -16 },
+    { left: '64%', size: 19, color: isDark ? '#FFFFFF' : '#2563EB', glow: '#7DD3FC', delay: 0.9, fallDuration: 14.5, glitterDuration: 1.65, driftX: 19 },
+    { left: '70%', size: 26, color: isDark ? '#F0F9FF' : '#0369A1', glow: '#BAE6FD', delay: 5.6, fallDuration: 20.5, glitterDuration: 1.85, driftX: -22 },
+    { left: '76%', size: 16, color: isDark ? '#93C5FD' : '#0EA5E9', glow: '#E0F2FE', delay: 1.5, fallDuration: 17.5, glitterDuration: 1.5, driftX: 14 },
+    { left: '82%', size: 24, color: isDark ? '#FFFFFF' : '#0284C7', glow: '#38BDF8', delay: 3.1, fallDuration: 16, glitterDuration: 2.0, driftX: -18 },
+    { left: '88%', size: 18, color: isDark ? '#BAE6FD' : '#1D4ED8', glow: '#93C5FD', delay: 0.2, fallDuration: 19.5, glitterDuration: 1.75, driftX: 16 },
+    { left: '94%', size: 22, color: isDark ? '#F8FAFC' : '#0369A1', glow: '#7DD3FC', delay: 3.9, fallDuration: 15.5, glitterDuration: 1.6, driftX: -15 },
+    { left: '13%', size: 20, color: isDark ? '#E0F2FE' : '#0284C7', glow: '#38BDF8', delay: 6.1, fallDuration: 17, glitterDuration: 1.9, driftX: 14 },
+    { left: '31%', size: 21, color: isDark ? '#FFFFFF' : '#0EA5E9', glow: '#BAE6FD', delay: 6.5, fallDuration: 18, glitterDuration: 1.7, driftX: -15 },
+    { left: '49%', size: 18, color: isDark ? '#BAE6FD' : '#2563EB', glow: '#7DD3FC', delay: 2.8, fallDuration: 14, glitterDuration: 1.55, driftX: 20 },
+    { left: '67%', size: 22, color: isDark ? '#FFFFFF' : '#0284C7', glow: '#38BDF8', delay: 4.8, fallDuration: 19, glitterDuration: 2.05, driftX: -14 },
+    { left: '85%', size: 20, color: isDark ? '#E0F2FE' : '#0369A1', glow: '#93C5FD', delay: 4.1, fallDuration: 16.5, glitterDuration: 1.8, driftX: 17 },
+    { left: '97%', size: 16, color: isDark ? '#BAE6FD' : '#0EA5E9', glow: '#BAE6FD', delay: 5.3, fallDuration: 18.5, glitterDuration: 1.65, driftX: -12 },
   ];
 
   // Light colors: Warm Gold, Soft Pine Emerald, Gentle Berry Red, Winter Ice White
@@ -221,6 +229,205 @@ export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: Chr
           ))}
         </div>
       </div>
+
+      {/* ========================================================= */}
+      {/* 1B. LARGE AIRPLANE BANNER (DEC 3 - DEC 5, LEFT TO RIGHT)  */}
+      {/* ========================================================= */}
+      {countdown.isBannerActive && (
+        <div
+          className="fixed top-9 sm:top-14 inset-x-0 pointer-events-none z-40 select-none overflow-hidden py-3"
+          aria-hidden="true"
+        >
+          <motion.div
+            initial={{ x: '-105%' }}
+            animate={{ x: '105vw' }}
+            transition={{
+              duration: 18,
+              repeat: Infinity,
+              ease: 'linear',
+            }}
+            className="inline-flex items-center will-change-transform"
+          >
+            {/* Fluttering large celebration banner towed behind the plane */}
+            <motion.div
+              animate={{
+                y: [0, -3, 0, 3, 0],
+                rotate: [0, -0.5, 0, 0.5, 0],
+              }}
+              transition={{
+                duration: 2.8,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="relative flex items-center"
+            >
+              {/* Swallowtail ribbon notch on the trailing left end */}
+              <svg
+                viewBox="0 0 28 72"
+                className="w-5 h-12 sm:w-7 sm:h-16 md:w-8 md:h-20 -mr-0.5 shrink-0 drop-shadow-md"
+                preserveAspectRatio="none"
+              >
+                <polygon
+                  points="0,0 28,0 28,72 0,72 14,36"
+                  fill={isDark ? '#0EA5E9' : '#0284C7'}
+                />
+                <polyline
+                  points="0,3 28,3"
+                  fill="none"
+                  stroke="#FDE047"
+                  strokeWidth="3"
+                />
+                <polyline
+                  points="0,69 28,69"
+                  fill="none"
+                  stroke="#FDE047"
+                  strokeWidth="3"
+                />
+              </svg>
+
+              {/* Main Large Banner Body */}
+              <div
+                className={`relative px-5 py-2.5 sm:px-8 sm:py-3.5 md:px-10 md:py-4 rounded-r-xl border-y-[3px] border-r-[3px] shadow-xl backdrop-blur-sm ${
+                  isDark
+                    ? 'bg-gradient-to-r from-sky-600/95 via-indigo-700/95 to-sky-700/95 border-amber-300 text-white shadow-[0_10px_30px_rgba(56,189,248,0.4)]'
+                    : 'bg-gradient-to-r from-sky-500 via-blue-600 to-sky-600 border-amber-300 text-white shadow-[0_10px_28px_rgba(2,132,199,0.35)]'
+                }`}
+              >
+                <span className="block font-display text-base sm:text-2xl md:text-3xl font-extrabold tracking-wider whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]">
+                  HAPPY BIRTHDAY YOSHI 🥰🥷🥷🐻❄️
+                </span>
+              </div>
+
+              {/* Tow Bridle Ropes connecting banner to airplane tail */}
+              <svg
+                viewBox="0 0 58 54"
+                className="w-9 h-10 sm:w-14 sm:h-12 md:w-16 md:h-14 -mx-1 shrink-0"
+              >
+                <line
+                  x1="0"
+                  y1="14"
+                  x2="56"
+                  y2="27"
+                  stroke={isDark ? '#FDE68A' : '#475569'}
+                  strokeWidth="2"
+                  strokeDasharray="3 2"
+                />
+                <line
+                  x1="0"
+                  y1="40"
+                  x2="56"
+                  y2="27"
+                  stroke={isDark ? '#FDE68A' : '#475569'}
+                  strokeWidth="2"
+                  strokeDasharray="3 2"
+                />
+                <circle cx="56" cy="27" r="2.5" fill="#F59E0B" />
+              </svg>
+            </motion.div>
+
+            {/* Cute Propeller Airplane flying Left -> Right */}
+            <motion.div
+              animate={{
+                y: [0, -2.5, 0, 2.5, 0],
+              }}
+              transition={{
+                duration: 2.2,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="w-20 h-14 sm:w-28 sm:h-20 md:w-32 md:h-22 shrink-0 -ml-1"
+            >
+              <svg viewBox="0 0 150 96" className="w-full h-full overflow-visible drop-shadow-lg">
+                {/* Tiny sparkling exhaust/contrail puffs */}
+                <circle cx="8" cy="52" r="3" fill="#E0F2FE" opacity="0.7" />
+                <circle cx="17" cy="50" r="4" fill="#BAE6FD" opacity="0.8" />
+
+                {/* Tail fin */}
+                <path
+                  d="M26,48 L16,22 L34,24 L42,46 Z"
+                  fill="#EF4444"
+                  stroke="#0F172A"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                {/* Tail stripe */}
+                <path d="M23,31 L36,32" stroke="#FDE047" strokeWidth="2.5" strokeLinecap="round" />
+
+                {/* Main Airplane Fuselage */}
+                <path
+                  d="M24,48 Q24,38 56,36 L108,38 Q128,40 130,50 Q128,60 108,62 L44,60 Q24,58 24,48 Z"
+                  fill="#F8FAFC"
+                  stroke="#0F172A"
+                  strokeWidth="2.2"
+                />
+                {/* Cheerful sky-blue racing stripe */}
+                <path
+                  d="M28,50 L126,50"
+                  stroke="#0284C7"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                />
+                {/* Nose cone */}
+                <path
+                  d="M118,39 Q132,42 132,50 Q132,58 118,61 Z"
+                  fill="#EF4444"
+                  stroke="#0F172A"
+                  strokeWidth="2"
+                />
+
+                {/* Cockpit canopy & cute pilot silhouette */}
+                <path
+                  d="M72,37 Q84,22 98,37 Z"
+                  fill="#7DD3FC"
+                  stroke="#0F172A"
+                  strokeWidth="2"
+                />
+                <circle cx="84" cy="33" r="3.5" fill="#FDE047" />
+
+                {/* Top Biplane Wing */}
+                <rect
+                  x="64"
+                  y="24"
+                  width="34"
+                  height="7"
+                  rx="3.5"
+                  fill="#2563EB"
+                  stroke="#0F172A"
+                  strokeWidth="1.8"
+                />
+                {/* Wing struts */}
+                <line x1="72" y1="31" x2="70" y2="42" stroke="#0F172A" strokeWidth="1.8" />
+                <line x1="90" y1="31" x2="92" y2="42" stroke="#0F172A" strokeWidth="1.8" />
+
+                {/* Lower Wing */}
+                <path
+                  d="M66,54 L94,54 L84,68 L58,66 Z"
+                  fill="#38BDF8"
+                  stroke="#0F172A"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+
+                {/* Landing gear & wheel */}
+                <line x1="92" y1="61" x2="98" y2="75" stroke="#0F172A" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="99" cy="77" r="5.5" fill="#1E293B" stroke="#0F172A" strokeWidth="1.5" />
+                <circle cx="99" cy="77" r="2" fill="#FDE047" />
+
+                {/* Spinning front propeller */}
+                <motion.g
+                  animate={{ scaleY: [1, 0.2, 1] }}
+                  transition={{ duration: 0.16, repeat: Infinity, ease: 'linear' }}
+                  style={{ transformOrigin: '134px 50px' }}
+                >
+                  <ellipse cx="134" cy="36" rx="2.8" ry="13" fill="#CBD5E1" stroke="#0F172A" strokeWidth="1.3" />
+                  <ellipse cx="134" cy="64" rx="2.8" ry="13" fill="#CBD5E1" stroke="#0F172A" strokeWidth="1.3" />
+                </motion.g>
+                <circle cx="133" cy="50" r="3.5" fill="#FDE047" stroke="#0F172A" strokeWidth="1.4" />
+              </svg>
+            </motion.div>
+          </motion.div>
+        </div>
+      )}
 
       {/* ==================================================================================== */}
       {/* 2. RIGHT SIDE: STICKY FAMILY (MOTHER IN NAVY, GIRL IN PINK, BOY IN BLACK, NO PLATFORM) */}
@@ -483,7 +690,6 @@ export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: Chr
       {/* ==================================================================================== */}
       <div
         className="fixed bottom-0 left-1.5 sm:left-3 pointer-events-none z-10 select-none overflow-visible flex flex-col items-start"
-        aria-hidden="true"
       >
         <motion.div
           initial={{ opacity: 0, x: -12 }}
@@ -493,7 +699,7 @@ export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: Chr
         >
           {/* Compact Greeting + Live Hours Timer Tag + Background Music Control */}
           <div
-            className={`mb-0.5 ml-1 px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border backdrop-blur-sm shadow-xs max-w-[186px] sm:max-w-[228px] ${
+            className={`mb-0.5 ml-1 px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border backdrop-blur-sm shadow-xs max-w-[196px] sm:max-w-[238px] ${
               isDark
                 ? 'bg-[#151c2e]/90 border-sky-400/35 text-sky-100 shadow-[0_4px_14px_rgba(0,0,0,0.45)]'
                 : 'bg-[#f8fbff]/92 border-sky-200 text-neutral-900 shadow-[0_4px_12px_rgba(37,99,235,0.1)]'
@@ -520,14 +726,47 @@ export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: Chr
               {timerLabel}
             </div>
 
-            {/* Background Music: Machigai Sagashi by Masaki Suda plays at low volume from Dec 3 to Dec 5, 2026 */}
-            {countdown.isMusicActive && (
-              <BackgroundMusicPlayer lang={lang} theme={theme} />
+            {/* Background Music: Machigai Sagashi by Masaki Suda plays at low volume from Dec 3 to Dec 5, 2026 (plus manual preview toggle) */}
+            {countdown.isMusicActive || previewMusic ? (
+              <div className="flex items-center gap-1">
+                <div className="flex-1 min-w-0">
+                  <BackgroundMusicPlayer lang={lang} theme={theme} />
+                </div>
+                {!countdown.isMusicActive && previewMusic && (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMusic(false)}
+                    className={`pointer-events-auto mt-1.5 p-1 rounded-lg border transition-colors cursor-pointer ${
+                      isDark
+                        ? 'bg-neutral-800/80 border-sky-400/30 text-sky-200 hover:bg-neutral-800'
+                        : 'bg-sky-50 border-sky-200 text-sky-800 hover:bg-sky-100'
+                    }`}
+                    aria-label={lang === 'ja' ? '試聴を閉じる' : lang === 'fi' ? 'Sulje esikatselu' : 'Close preview'}
+                    title={lang === 'ja' ? '試聴を閉じる' : lang === 'fi' ? 'Sulje esikatselu' : 'Close preview'}
+                  >
+                    <X className="w-2.5 h-2.5" />
+                  </button>
+                )}
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPreviewMusic(true)}
+                className={`pointer-events-auto mt-1.5 w-full inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg border text-[9.5px] sm:text-[10px] font-mono font-semibold transition-colors cursor-pointer active:scale-95 ${
+                  isDark
+                    ? 'bg-neutral-800/80 border-sky-400/30 text-sky-200 hover:bg-neutral-800'
+                    : 'bg-sky-50 border-sky-200 text-sky-800 hover:bg-sky-100'
+                }`}
+                title="Machigai Sagashi · Masaki Suda"
+              >
+                <Music className="w-2.5 h-2.5 shrink-0" />
+                <span>{lang === 'ja' ? '音楽をテスト' : lang === 'fi' ? 'Testaa musiikki' : 'Test music'}</span>
+              </button>
             )}
           </div>
 
           {/* Small Little Birthday Boy SVG with Party Hat */}
-          <div className="w-20 h-26 sm:w-28 sm:h-36 md:w-32 md:h-40">
+          <div className="w-20 h-26 sm:w-28 sm:h-36 md:w-32 md:h-40" aria-hidden="true">
             <svg viewBox="0 0 150 185" className="w-full h-full overflow-visible">
               {/* Little sparkling stars around his birthday hat */}
               <polygon
@@ -704,53 +943,78 @@ export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: Chr
       </div>
 
       {/* ========================================================= */}
-      {/* 4. LIVELY POPPING GLITTER SHIMMER ACROSS THE PAGE         */}
+      {/* 4. GLITTERING CRYSTAL SNOWFLAKES ACROSS THE PAGE          */}
       {/* ========================================================= */}
       <div
         className="fixed inset-0 pointer-events-none z-20 select-none overflow-hidden"
         aria-hidden="true"
       >
-        {poppingGlitters.map((glitter, idx) => (
+        {glitteringSnowflakes.map((flake, idx) => (
           <motion.div
             key={idx}
-            initial={{ opacity: 0, scale: 0.25, rotate: 0 }}
+            initial={{ y: '-8vh', opacity: 0 }}
             animate={{
-              opacity: [0, 0.98, 0.35, 1, 0],
-              scale: [0.25, 1.38, 0.78, 1.45, 0.25],
-              rotate: glitter.shape === 'star' ? [0, 50, 110, 175, 220] : [0, 0, 0, 0, 0],
-              y: [0, -10, 6, -12, 0],
+              y: ['-8vh', '108vh'],
+              x: [0, flake.driftX, -flake.driftX * 0.65, 0],
+              rotate: [0, idx % 2 === 0 ? 180 : -180, idx % 2 === 0 ? 360 : -360],
+              opacity: [0, 1, 1, 0],
             }}
             transition={{
-              duration: glitter.duration,
-              delay: glitter.delay,
+              duration: flake.fallDuration,
+              delay: flake.delay,
               repeat: Infinity,
-              ease: 'easeInOut',
+              ease: 'linear',
             }}
             className="absolute"
             style={{
-              left: glitter.left,
-              top: glitter.top,
-              width: `${glitter.size}px`,
-              height: `${glitter.size}px`,
-              filter: `drop-shadow(0 0 8px ${glitter.color})`,
+              left: flake.left,
+              width: `${flake.size}px`,
+              height: `${flake.size}px`,
             }}
           >
-            {glitter.shape === 'star' ? (
-              <svg viewBox="0 0 24 24" className="w-full h-full">
+            <motion.div
+              animate={{
+                scale: [0.85, 1.25, 0.9, 1.32, 0.85],
+                opacity: [0.55, 1, 0.65, 1, 0.55],
+              }}
+              transition={{
+                duration: flake.glitterDuration,
+                delay: flake.delay * 0.3,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="w-full h-full"
+              style={{
+                filter: `drop-shadow(0 0 6px ${flake.glow}) drop-shadow(0 0 2px #FFFFFF)`,
+              }}
+            >
+              <svg viewBox="0 0 32 32" className="w-full h-full overflow-visible">
+                {/* 6-axis crystal snowflake */}
+                <g
+                  stroke={flake.color}
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                >
+                  <line x1="16" y1="2" x2="16" y2="30" />
+                  <line x1="3.88" y1="9" x2="28.12" y2="23" />
+                  <line x1="28.12" y1="9" x2="3.88" y2="23" />
+                  {/* Crystalline branches */}
+                  <polyline points="12.5,5.8 16,9 19.5,5.8" />
+                  <polyline points="12.5,26.2 16,23 19.5,26.2" />
+                  <polyline points="5.5,13.5 9.8,12.4 8.7,8" />
+                  <polyline points="26.5,18.5 22.2,19.6 23.3,24" />
+                  <polyline points="23.3,8 22.2,12.4 26.5,13.5" />
+                  <polyline points="8.7,24 9.8,19.6 5.5,18.5" />
+                </g>
+                {/* Sparkling ice-diamond center glint */}
                 <path
-                  d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z"
-                  fill={glitter.color}
+                  d="M16 11 L17.3 14.7 L21 16 L17.3 17.3 L16 21 L14.7 17.3 L11 16 L14.7 14.7 Z"
+                  fill="#FFFFFF"
                 />
               </svg>
-            ) : (
-              <div
-                className="w-2.5 h-2.5 rounded-full mx-auto my-auto"
-                style={{
-                  backgroundColor: glitter.color,
-                  boxShadow: `0 0 10px ${glitter.color}`,
-                }}
-              />
-            )}
+            </motion.div>
           </motion.div>
         ))}
       </div>
