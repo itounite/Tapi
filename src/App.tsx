@@ -196,132 +196,61 @@ export default function App() {
     };
   }, [currentPath]);
 
-  // Dynamic SEO and Document Title/Meta Sync for SPA routing & search
+  // Update browser tab title only (no SEO or social metadata injection)
   useEffect(() => {
     let title = '';
-    let description = '';
-    let keywords = '';
 
     if (currentPath === '/about') {
       if (lang === 'fi') {
-        title = 'Tietoa Yoshi Tsuijista | Tapi Lifen luoja';
-        description = 'Tutustu Yoshi Tsuijiin, Tapi Lifen lahjakkaaseen luojaan. Hiromi Tsuijin poika ja Miori Tsuijin isoveli. Lue hänen taiteestaan, kirjoistaan ja Suomen-matkastaan.';
-        keywords = 'Yoshi Tsuiji, Tapi Life luoja, Hiromi Tsuiji, Miori Tsuiji, taiteilija, Japani, Suomi, manga, boba taide';
+        title = 'Tietoa Yoshi Tsuijista | Tapi Life';
       } else if (lang === 'en') {
-        title = 'About Yoshi Tsuiji | Creator of Tapi Life';
-        description = 'Meet Yoshi Tsuiji, the creative artist behind Tapi Life. Son of Hiromi Tsuiji, brother of Miori Tsuiji. Discover his background, artwork, voracious reading, and stories.';
-        keywords = 'Yoshi Tsuiji, About Yoshi, Tapi Life creator, Hiromi Tsuiji, Miori Tsuiji, biography, artist, King Tapioca';
+        title = 'About Yoshi Tsuiji | Tapi Life';
       } else {
-        title = '辻義について | タピ・ライフ原作者プロフィール';
-        description = 'タピ・ライフ原作者、辻義（Yoshi Tsuiji）の公式プロフィール。家族である母の裕美、妹の美織とのあたたかいエピソードや、創作にかける情熱について。';
-        keywords = '辻義, 辻義 プロフィール, タピライフ 作者, 辻裕美, 辻美織, 原作者, イラストレーター, まつざかクリニック';
+        title = '辻義について | Tapi Life';
       }
     } else if (currentPath === '/essays') {
       if (lang === 'fi') {
-        title = 'Esseet & Kirjoitukset | Tapi Life - Yoshi Tsuiji';
-        description = 'Lue Yoshi Tsuijin henkilökohtaisia esseitä tieteestä, mielikuvituksesta, japanilaisesta riisikulttuurista sekä perheen tuesta ja Kuningas Tapioka -tuotteiden myynnistä Suomessa.';
-        keywords = 'Tapi Life esseet, Yoshi Tsuiji esseet, luovuus, Japanilainen riisi, Kuningas Tapioka Suomi';
+        title = 'Esseet & Kirjoitukset | Tapi Life';
       } else if (lang === 'en') {
-        title = 'Essays & Stories | Tapi Life by Yoshi Tsuiji';
-        description = 'Read heartwarming personal essays and stories written by Yoshi Tsuiji, exploring deep-sea biology, imagination, Japanese rice, and family collaboration in Finland.';
-        keywords = 'Tapi Life Essays, stories, Yoshi Tsuiji essays, creative writing, boba stories, family reflections';
+        title = 'Essays & Stories | Tapi Life';
       } else {
-        title = 'エッセイ・文集 | タピ・ライフ原作者コラム';
-        description = 'タピ・ライフの作者・辻義によるエッセイ、コラム、文集。深海生物の知恵から、日本米の歴史、そしてフィンランドでのオリジナルグッズ販売体験記まで。';
-        keywords = 'タピライフ エッセイ, 辻義 エッセイ, 辻義 文集, コラム, 読み物, 家族エピソード, フィンランド';
+        title = 'エッセイ・文集 | Tapi Life';
       }
     } else if (currentPath === '/library-events') {
       if (lang === 'fi') {
         title = 'Helsingin kirjastotapahtumat | Tapi Life';
-        description = 'Päivittäin päivittyvät kirjastotapahtumat Helsingissä: Oodi, Kallio, Töölö, Rikhardinkatu ja 23 muuta kirjastoa.';
-        keywords = 'Helsingin kirjastotapahtumat, Oodi tapahtumat, kirjastot Helsinki, tapahtumat.hel.fi';
       } else if (lang === 'en') {
         title = 'Helsinki Library Events | Tapi Life';
-        description = 'Daily-updated library events across Oodi Central Library and 26 Helsinki public libraries.';
-        keywords = 'Helsinki library events, Oodi events, Helmet libraries, tapahtumat.hel.fi';
       } else {
         title = 'ヘルシンキの図書館イベント | Tapi Life';
-        description = 'ヘルシンキ中央図書館Oodiをはじめとする市内27図書館の毎日更新イベント情報。';
-        keywords = 'ヘルシンキ 図書館, Oodi, イベント, フィンランド';
       }
     } else if (currentPath === '/learning/biobuilder') {
       if (lang === 'fi') {
         title = 'BioBuilder Academy | Oppiminen | Tapi Life';
-        description = 'Pelaa BioBuilder Academy -peliä ja ohjelmoi mikrobeja, kasveja ja soluja DNA-geenipalikoilla 12 tehtävässä.';
-        keywords = 'BioBuilder Academy, synteettinen biologia, iGEM, geeniopeli, oppimispeli';
       } else if (lang === 'en') {
         title = 'BioBuilder Academy | Learning | Tapi Life';
-        description = 'Play BioBuilder Academy under /learning/biobuilder: design microbes, drought-resistant crops, immune cells, and glowing trees across 12 synthetic biology missions.';
-        keywords = 'BioBuilder Academy, synthetic biology game, iGEM, DNA engineering, STEM game';
       } else {
         title = 'BioBuilder Academy | 学習リソース | Tapi Life';
-        description = '微生物、植物、免疫細胞、光る街路樹をDNAパーツでプログラムする合成生物学ゲーム（全12ミッション）。';
-        keywords = 'BioBuilder Academy, 合成生物学, iGEM, DNAゲーム, 理科パズル';
       }
     } else if (currentPath.startsWith('/learning')) {
       if (lang === 'fi') {
-        title = 'Kuraatoidut oppimisresurssit | Oppiminen | Tapi Life';
-        description = 'Kuraattorin valitsemat parhaat ilmaiset oppimisresurssit lapsille ja nuorille: Code.org, Scratch, Alice 3D, Tynker, Kodable, StoryWeaver, ReadTheory, Worldreader ja tiedesimulaatiot.';
-        keywords = 'oppimisresurssit, koodaus lapsille, Scratch, Code.org, Storyweaver, ReadTheory, Alice 3D, matematiikka, tiede, englanti, ilmaiset kurssit';
+        title = 'Kuraatoidut oppimisresurssit | Tapi Life';
       } else if (lang === 'en') {
-        title = 'Curated Learning Resources | Learning | Tapi Life';
-        description = 'Curated premier educational platforms for kids and lifelong learners: Code.org, Scratch, Alice 3D, Tynker, Kodable, StoryWeaver, ReadTheory, Worldreader, Khan Academy, and PhET simulations.';
-        keywords = 'Learning resources, coding for kids, Scratch, Code.org, Alice 3D, Tynker, Kodable, StoryWeaver, ReadTheory, Worldreader, STEM, math, science, reading comprehension';
+        title = 'Curated Learning Resources | Tapi Life';
       } else {
-        title = '厳選学習リソース (Learning) | コーディング・読解・数学・科学 | Tapi Life';
-        description = '子どもから大人まで学べる世界水準の無料・優良学習プラットフォーム厳選集。Code.org、Scratch、Alice 3D、Tynker、Kodable、StoryWeaver、ReadTheory、Worldreaderなどのカード形式まとめ。';
-        keywords = '学習リソース, プログラミング学習, コーディング, スクラッチ, Scratch, Code.org, Alice 3D, Tynker, Kodable, StoryWeaver, ReadTheory, 英語読解, 算数数学, 科学実験';
+        title = '厳選学習リソース (Learning) | Tapi Life';
       }
     } else {
-      // Home
       if (lang === 'fi') {
-        title = 'Tapi Life | Kuningas Tapiokan & Yoshi Tsuijin sympaattinen maailma';
-        description = 'Yoshi Tsuijin luoman Tapi Life -hahmosarjan virallinen sivusto. Tapaa Kuningas Tapioka, Natadecoco, Zakuro, Okome ja Tapiokan Jumala!';
-        keywords = 'Tapi Life, Kuningas Tapioka, Yoshi Tsuiji, Natadecoco, Zakuro, Okome, boba hahmot, söpö taide';
+        title = 'Tapi Life | Kuningas Tapioka';
       } else if (lang === 'en') {
-        title = 'Tapi Life | Whimsical Character World of King Tapioca & Yoshi Tsuiji';
-        description = 'Official home of Tapi Life character series created by Yoshi Tsuiji. Meet King Tapioca, Natadecoco, Zakuro, Okome, and God of Tapioka!';
-        keywords = 'Tapi Life, King Tapioca, Yoshi Tsuiji, Natadecoco, Zakuro, Okome, God of Tapioka, boba characters, kawaii art';
+        title = 'Tapi Life | King Tapioca';
       } else {
-        title = 'タピ・ライフ (Tapi Life) | たぴおか王と辻義の公式創作ワールド';
-        description = 'イラストレーター・デザイナーの辻義がお届けする「タピ・ライフ（Tapi Life）」の公式ウェブサイト。たぴおか王、ナタデココ、ざくろ達のゆるくて不思議な世界。';
-        keywords = 'Tapi Life, タピライフ, 辻義, たぴおか王, ナタデココ, ざくろ, おコメ, タピオカの神様, まつざかクリニック, キャラクターデザイン, 個人製作';
+        title = 'タピ・ライフ (Tapi Life)';
       }
     }
 
-    // Set document title
     document.title = title;
-
-    // Update Meta Description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta');
-      metaDescription.setAttribute('name', 'description');
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute('content', description);
-
-    // Update Meta Keywords
-    let metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (!metaKeywords) {
-      metaKeywords = document.createElement('meta');
-      metaKeywords.setAttribute('name', 'keywords');
-      document.head.appendChild(metaKeywords);
-    }
-    metaKeywords.setAttribute('content', keywords);
-
-    // Update OG Title & Description
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', title);
-
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', description);
-
-    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.setAttribute('content', title);
-
-    const twitterDesc = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDesc) twitterDesc.setAttribute('content', description);
   }, [currentPath, lang]);
 
   // Safe SPA navigation helper (explicit HOME clicks go to '/home')

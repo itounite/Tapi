@@ -5,6 +5,9 @@ services:
     plan: free
     buildCommand: npm run build
     startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PRIVATE_ACCESS_KEY
+        sync: false

@@ -3,9 +3,14 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import { initVisitsTracker, getTotalVisits, incrementVisits } from "./server/visitsTracker";
 import { getDailyHelsinkiLibraryEvents, HELSINKI_TAPAHTUMAT_SEARCH_URL } from "./server/helsinkiEvents";
+import { applyStrictNoIndexHeaders, createBotAndIndexingProtection } from "./server/botProtection";
 
 async function startServer() {
   const app = express();
+
+  // Trust Render's reverse proxy for accurate client IP & HTTPS detection
+  app.set("trust proxy", 1);
+  app.disable("x-powered-by");
 
   // Support dynamic PORT in cloud environments like Render while maintaining port 3000 in AI Studio
   const isAIStudio = Boolean(process.env.APPLET_ID || process.env.DEFAULT_APP_PORT);
@@ -14,11 +19,8 @@ async function startServer() {
   // Initialize total visits tracker
   initVisitsTracker();
 
-  // Global header to set X-Robots-Tag: noindex, nofollow on all responses
-  app.use((req, res, next) => {
-    res.setHeader("X-Robots-Tag", "noindex, nofollow");
-    next();
-  });
+  // Enforce strict bot blocking, anti-indexing headers, and optional private invite-link gate
+  app.use(createBotAndIndexingProtection());
 
   // Support JSON and URL-encoded body
   app.use(express.json());
@@ -27,12 +29,14 @@ async function startServer() {
   // Ensure robots.txt is accessible from the root domain
   const publicDir = path.join(process.cwd(), "public");
   app.get("/robots.txt", (req, res) => {
+    applyStrictNoIndexHeaders(res);
     res.type("text/plain");
     res.sendFile(path.join(publicDir, "robots.txt"));
   });
 
-  // API Health check endpoint
+  // API Health check endpoint (used by Render health checks)
   app.get("/api/health", (req, res) => {
+    applyStrictNoIndexHeaders(res);
     res.json({ status: "ok" });
   });
 
@@ -52,7 +56,7 @@ async function startServer() {
     try {
       const forceRefresh = req.query.refresh === "1";
       const payload = await getDailyHelsinkiLibraryEvents(forceRefresh);
-      res.setHeader("Cache-Control", "public, max-age=300");
+      applyStrictNoIndexHeaders(res);
       res.json(payload);
     } catch (error) {
       res.status(502).json({
@@ -63,7 +67,11 @@ async function startServer() {
   });
 
   // Serve static assets from public directory (favicons, icons, webmanifest)
-  app.use(express.static(publicDir));
+  app.use(
+    express.static(publicDir, {
+      setHeaders: (res) => applyStrictNoIndexHeaders(res),
+    })
+  );
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
@@ -75,8 +83,13 @@ async function startServer() {
   } else {
     // Production static serving of Vite output dist folder
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
+    app.use(
+      express.static(distPath, {
+        setHeaders: (res) => applyStrictNoIndexHeaders(res),
+      })
+    );
     app.get("*", (req, res) => {
+      applyStrictNoIndexHeaders(res);
       res.sendFile(path.join(distPath, "index.html"));
     });
   }

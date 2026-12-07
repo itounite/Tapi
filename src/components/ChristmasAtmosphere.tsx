@@ -1,136 +1,48 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { Music, X } from 'lucide-react';
 import { Language, ThemeMode } from '../types';
-import BackgroundMusicPlayer from './BackgroundMusicPlayer';
 
 interface ChristmasAtmosphereProps {
   theme?: ThemeMode;
   lang?: Language;
 }
 
-interface BirthdayCountdown {
-  isBirthdayToday: boolean;
-  isMusicActive: boolean;
-  isBannerActive: boolean;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
-
-function getDecember4Countdown(): BirthdayCountdown {
+function getIsBannerActive(): boolean {
   const now = new Date();
   const params =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const isPreviewBirthday = params?.get('birthday') === 'dec4';
-  const isPreviewMusic = params?.get('music') === '1';
   const isPreviewBanner = params?.get('banner') === '1';
 
-  const startOfDec3_2026 = new Date(2026, 11, 3, 0, 0, 0, 0);
-  const startOfDec4_2026 = new Date(2026, 11, 4, 0, 0, 0, 0);
-  const endOfDec4_2026 = new Date(2026, 11, 5, 0, 0, 0, 0);
-  const endOfDec5_2026 = new Date(2026, 11, 6, 0, 0, 0, 0);
-  const nowMs = now.getTime();
-
   // Happy Birthday airplane banner: Dec 2, 2026 00:01 AM to Dec 5, 2026 11:59 PM (Europe/Helsinki, UTC+2)
+  const nowMs = now.getTime();
   const bannerStartMs = Date.parse('2026-12-02T00:01:00+02:00');
   const bannerEndMs = Date.parse('2026-12-05T23:59:59.999+02:00');
   const inHelsinkiBannerWindow = nowMs >= bannerStartMs && nowMs <= bannerEndMs;
 
-  const inDec3ToDec5Window =
-    nowMs >= startOfDec3_2026.getTime() && nowMs < endOfDec5_2026.getTime();
-
-  const isBirthdayToday =
-    isPreviewBirthday ||
-    (nowMs >= startOfDec4_2026.getTime() && nowMs < endOfDec4_2026.getTime());
-
-  const isMusicActive =
-    isPreviewBirthday ||
-    isPreviewMusic ||
-    inDec3ToDec5Window;
-
-  const isBannerActive =
-    isPreviewBirthday ||
-    isPreviewBanner ||
-    inHelsinkiBannerWindow;
-
-  if (isBirthdayToday) {
-    const remainingMs = Math.max(0, endOfDec4_2026.getTime() - nowMs);
-    const totalSeconds = Math.floor(remainingMs / 1000);
-    return {
-      isBirthdayToday: true,
-      isMusicActive,
-      isBannerActive,
-      hours: Math.floor(totalSeconds / 3600),
-      minutes: Math.floor((totalSeconds % 3600) / 60),
-      seconds: totalSeconds % 60,
-    };
-  }
-
-  let target = startOfDec4_2026;
-  if (nowMs >= endOfDec4_2026.getTime()) {
-    let targetYear = now.getFullYear();
-    const month = now.getMonth();
-    const date = now.getDate();
-    if (month > 11 || (month === 11 && date >= 4)) {
-      targetYear += 1;
-    }
-    target = new Date(targetYear, 11, 4, 0, 0, 0, 0);
-  }
-
-  const diffMs = Math.max(0, target.getTime() - nowMs);
-  const totalSeconds = Math.floor(diffMs / 1000);
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  return {
-    isBirthdayToday: false,
-    isMusicActive,
-    isBannerActive,
-    hours,
-    minutes,
-    seconds,
-  };
+  return isPreviewBirthday || isPreviewBanner || inHelsinkiBannerWindow;
 }
 
 /**
  * ChristmasAtmosphere
  * Features:
- * 1. Delicate, warm twinkling fairy lights garland along top edge & Dec 3-5 plane-towed birthday banner
- * 2. LEFT SIDE: Cute little birthday boy wearing a birthday hat with "誕生日おめでとう" & hours countdown to Dec 4
- * 3. RIGHT SIDE: Sticky character family (Mother in dark navy blue, Little Girl in pink, Boy in black)
+ * 1. Delicate, warm twinkling fairy lights garland along top edge & Dec 2-5 plane-towed birthday banner
+ * 2. RIGHT SIDE: Sticky character family (Mother in dark navy blue, Little Girl in pink, Boy in black)
  *    standing naturally without any platform, with "Onnellinen" and "幸せな" scribbled in pink
  *    in concentric child-like arches above them
- * 4. Fully size-optimized for mobile viewports so it never crowds or overflows on phones
- * 5. Glittering crystal snowflakes drifting gently across the page
+ * 3. Fully size-optimized for mobile viewports so it never crowds or overflows on phones
+ * 4. Glittering crystal snowflakes drifting gently across the page
  */
-export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: ChristmasAtmosphereProps) {
+export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosphereProps) {
   const isDark = theme === 'dark';
-  const [countdown, setCountdown] = useState<BirthdayCountdown>(() => getDecember4Countdown());
-  const [previewMusic, setPreviewMusic] = useState(false);
+  const [isBannerActive, setIsBannerActive] = useState<boolean>(() => getIsBannerActive());
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setCountdown(getDecember4Countdown());
-    }, 1000);
+      setIsBannerActive(getIsBannerActive());
+    }, 60_000);
     return () => window.clearInterval(timer);
   }, []);
-
-  const paddedMins = String(countdown.minutes).padStart(2, '0');
-  const paddedSecs = String(countdown.seconds).padStart(2, '0');
-
-  const timerLabel = countdown.isBirthdayToday
-    ? lang === 'fi'
-      ? '🎂 Hyvää syntymäpäivää!'
-      : lang === 'en'
-      ? '🎂 Happy Birthday!'
-      : '🎂 今日が誕生日!'
-    : lang === 'fi'
-    ? `Aikaa jäljellä ${countdown.hours} t ${paddedMins} m`
-    : lang === 'en'
-    ? `${countdown.hours}h ${paddedMins}m ${paddedSecs}s`
-    : `あと ${countdown.hours}時間 ${paddedMins}分`;
 
   // Glittering crystal snowflakes drifting and sparkling across the page
   const glitteringSnowflakes = [
@@ -236,9 +148,9 @@ export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: Chr
       </div>
 
       {/* ========================================================= */}
-      {/* 1B. LARGE AIRPLANE BANNER (DEC 3 - DEC 5, LEFT TO RIGHT)  */}
+      {/* 1B. LARGE AIRPLANE BANNER (DEC 2 - DEC 5, LEFT TO RIGHT)  */}
       {/* ========================================================= */}
-      {countdown.isBannerActive && (
+      {isBannerActive && (
         <div
           className="fixed top-9 sm:top-14 inset-x-0 pointer-events-none z-40 select-none overflow-hidden py-3"
           aria-hidden="true"
@@ -687,221 +599,6 @@ export default function ChristmasAtmosphere({ theme = 'dark', lang = 'ja' }: Chr
               <rect x="2" y="103" width="8" height="5.5" rx="1.5" fill="#18181B" stroke={inkColor} strokeWidth="1" />
             </g>
           </svg>
-        </motion.div>
-      </div>
-
-      {/* ==================================================================================== */}
-      {/* 2B. LEFT SIDE: SMALL LITTLE BIRTHDAY BOY WITH PARTY HAT, "誕生日おめでとう" & TIMER  */}
-      {/* ==================================================================================== */}
-      <div
-        className="fixed bottom-0 left-1.5 sm:left-3 pointer-events-none z-10 select-none overflow-visible flex flex-col items-start"
-      >
-        <motion.div
-          initial={{ opacity: 0, x: -12 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, ease: 'easeOut' }}
-          className="flex flex-col items-start"
-        >
-          {/* Compact Greeting + Live Hours Timer Tag + Background Music Control */}
-          <div
-            className={`mb-0.5 ml-1 px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border backdrop-blur-sm shadow-xs max-w-[196px] sm:max-w-[238px] ${
-              isDark
-                ? 'bg-[#151c2e]/90 border-sky-400/35 text-sky-100 shadow-[0_4px_14px_rgba(0,0,0,0.45)]'
-                : 'bg-[#f8fbff]/92 border-sky-200 text-neutral-900 shadow-[0_4px_12px_rgba(37,99,235,0.1)]'
-            }`}
-          >
-            <div
-              className={`font-serif text-[11px] sm:text-xs font-bold leading-tight tracking-tight ${
-                isDark ? 'text-sky-300' : 'text-sky-800'
-              }`}
-            >
-              誕生日おめでとう
-            </div>
-            <div
-              className={`mt-0.5 font-mono text-[9.5px] sm:text-[10.5px] font-semibold tabular-nums leading-tight ${
-                countdown.isBirthdayToday
-                  ? isDark
-                    ? 'text-amber-300'
-                    : 'text-amber-700'
-                  : isDark
-                  ? 'text-neutral-200'
-                  : 'text-neutral-700'
-              }`}
-            >
-              {timerLabel}
-            </div>
-
-            {/* Background Music: Machigai Sagashi by Masaki Suda plays at low volume from Dec 3 to Dec 5, 2026 (plus manual preview toggle) */}
-            {countdown.isMusicActive || previewMusic ? (
-              <div className="flex items-center gap-1">
-                <div className="flex-1 min-w-0">
-                  <BackgroundMusicPlayer lang={lang} theme={theme} />
-                </div>
-                {!countdown.isMusicActive && previewMusic && (
-                  <button
-                    type="button"
-                    onClick={() => setPreviewMusic(false)}
-                    className={`pointer-events-auto mt-1.5 p-1 rounded-lg border transition-colors cursor-pointer ${
-                      isDark
-                        ? 'bg-neutral-800/80 border-sky-400/30 text-sky-200 hover:bg-neutral-800'
-                        : 'bg-sky-50 border-sky-200 text-sky-800 hover:bg-sky-100'
-                    }`}
-                    aria-label={lang === 'ja' ? '試聴を閉じる' : lang === 'fi' ? 'Sulje esikatselu' : 'Close preview'}
-                    title={lang === 'ja' ? '試聴を閉じる' : lang === 'fi' ? 'Sulje esikatselu' : 'Close preview'}
-                  >
-                    <X className="w-2.5 h-2.5" />
-                  </button>
-                )}
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPreviewMusic(true)}
-                className={`pointer-events-auto mt-1.5 w-full inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg border text-[9.5px] sm:text-[10px] font-mono font-semibold transition-colors cursor-pointer active:scale-95 ${
-                  isDark
-                    ? 'bg-neutral-800/80 border-sky-400/30 text-sky-200 hover:bg-neutral-800'
-                    : 'bg-sky-50 border-sky-200 text-sky-800 hover:bg-sky-100'
-                }`}
-                title="Machigai Sagashi · Masaki Suda"
-              >
-                <Music className="w-2.5 h-2.5 shrink-0" />
-                <span>{lang === 'ja' ? '音楽をテスト' : lang === 'fi' ? 'Testaa musiikki' : 'Test music'}</span>
-              </button>
-            )}
-          </div>
-
-          {/* Small Little Birthday Boy SVG with Party Hat */}
-          <div className="w-20 h-26 sm:w-28 sm:h-36 md:w-32 md:h-40" aria-hidden="true">
-            <svg viewBox="0 0 150 185" className="w-full h-full overflow-visible">
-              {/* Little sparkling stars around his birthday hat */}
-              <polygon
-                points="118,22 121,29 128,29 122,34 124,41 118,37 112,41 114,34 108,29 115,29"
-                fill="#FCD34D"
-                stroke="#F59E0B"
-                strokeWidth="0.9"
-                className="animate-blink-orange"
-              />
-              <polygon
-                points="26,48 28,53 33,53 29,56 30.5,61 26,58 21.5,61 23,56 19,53 24,53"
-                fill="#38BDF8"
-                opacity="0.9"
-              />
-
-              {/* Little Birthday Boy Character Group */}
-              <g transform="translate(74, 72)">
-                {/* Birthday Party Hat sitting cheerfully on top of his head */}
-                <g transform="translate(0, -16) rotate(-5)">
-                  {/* Pom-pom at hat tip */}
-                  <circle cx="0" cy="-34" r="5" fill="#FDE047" stroke={inkColor} strokeWidth="1.5" />
-                  {/* Party Hat Cone */}
-                  <polygon
-                    points="-15,-4 0,-31 15,-4"
-                    fill="#2563EB"
-                    stroke={inkColor}
-                    strokeWidth="1.8"
-                    strokeLinejoin="round"
-                  />
-                  {/* Decorative Festive Stripes / Polka Dots on Hat */}
-                  <path d="M-9,-12 L9,-12" stroke="#FDE047" strokeWidth="2.5" strokeLinecap="round" />
-                  <circle cx="-3" cy="-19" r="2" fill="#FFFFFF" />
-                  <circle cx="4" cy="-21" r="1.8" fill="#6EE7B7" />
-                  <circle cx="2" cy="-7" r="2" fill="#F43F5E" />
-                  {/* Fluffy White Hat Brim */}
-                  <rect x="-16.5" y="-5" width="33" height="5.5" rx="2.75" fill="#FFFBEB" stroke={inkColor} strokeWidth="1.3" />
-                </g>
-
-                {/* Cute Tousled Boy Hair */}
-                <path
-                  d="M-12,-7 Q-7,-17 0,-13 Q7,-18 12,-7"
-                  fill="none"
-                  stroke={inkColor}
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M-14,-2 Q-16,-7 -12,-9 M14,-2 Q16,-7 12,-9"
-                  fill="none"
-                  stroke={inkColor}
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-
-                {/* Head */}
-                <circle
-                  cx="0"
-                  cy="0"
-                  r="14.5"
-                  fill={isDark ? '#1E293B' : '#FEF3C7'}
-                  stroke={inkColor}
-                  strokeWidth="2.2"
-                />
-
-                {/* Cheerful Eyes, Rosy Cheeks & Happy Smile */}
-                <path d="M-6,-2 Q-4,-5 -2,-2" fill="none" stroke={inkColor} strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M2,-2 Q4,-5 6,-2" fill="none" stroke={inkColor} strokeWidth="1.8" strokeLinecap="round" />
-                <circle cx="-8" cy="2" r="2.6" fill="#FDA4AF" opacity="0.88" />
-                <circle cx="8" cy="2" r="2.6" fill="#FDA4AF" opacity="0.88" />
-                <path d="M-4,4 Q0,8.5 4,4" fill="none" stroke={inkColor} strokeWidth="1.7" strokeLinecap="round" />
-
-                {/* Cute Red Party Bow Tie */}
-                <polygon points="-7,13 0,16 -7,19" fill="#EF4444" stroke={inkColor} strokeWidth="1" strokeLinejoin="round" />
-                <polygon points="7,13 0,16 7,19" fill="#EF4444" stroke={inkColor} strokeWidth="1" strokeLinejoin="round" />
-                <circle cx="0" cy="16" r="2" fill="#FDE047" stroke={inkColor} strokeWidth="0.9" />
-
-                {/* Little Boy Party Sweater / Jacket */}
-                <rect
-                  x="-13"
-                  y="17"
-                  width="26"
-                  height="32"
-                  rx="5"
-                  fill="#0284C7"
-                  stroke={inkColor}
-                  strokeWidth="1.8"
-                />
-                {/* Cute Gold Star Emblem on Sweater */}
-                <polygon
-                  points="0,25 2,30 7,30 3,33 4.5,38 0,35 -4.5,38 -3,33 -7,30 -2,30"
-                  fill="#FDE047"
-                />
-                {/* Cozy Shorts */}
-                <rect
-                  x="-12"
-                  y="47"
-                  width="24"
-                  height="13"
-                  rx="3"
-                  fill="#1E293B"
-                  stroke={inkColor}
-                  strokeWidth="1.6"
-                />
-
-                {/* Left Arm waving cheerfully */}
-                <path d="M-13,24 Q-22,16 -26,6" fill="none" stroke={inkColor} strokeWidth="2.1" strokeLinecap="round" />
-                <circle cx="-26.5" cy="5" r="2.5" fill="#FDE047" stroke={inkColor} strokeWidth="1" />
-
-                {/* Right Arm holding a sky-blue birthday balloon */}
-                <path d="M13,24 Q22,20 29,12" fill="none" stroke={inkColor} strokeWidth="2.1" strokeLinecap="round" />
-                <path d="M29,12 Q33,1 32,-11" fill="none" stroke={isDark ? '#FDE68A' : '#94A3B8'} strokeWidth="1.2" />
-                <ellipse
-                  cx="32"
-                  cy="-21"
-                  rx="9.5"
-                  ry="11.5"
-                  fill="#38BDF8"
-                  stroke={inkColor}
-                  strokeWidth="1.5"
-                />
-                <ellipse cx="29" cy="-25" rx="2.5" ry="4" fill="#FFFFFF" opacity="0.55" transform="rotate(-18 29 -25)" />
-
-                {/* Legs & Little Sneakers standing right at bottom baseline */}
-                <line x1="-6" y1="60" x2="-6" y2="108" stroke={inkColor} strokeWidth="2.3" strokeLinecap="round" />
-                <line x1="6" y1="60" x2="6" y2="108" stroke={inkColor} strokeWidth="2.3" strokeLinecap="round" />
-                <rect x="-10.5" y="106" width="9" height="5.5" rx="2" fill="#2563EB" stroke={inkColor} strokeWidth="1.1" />
-                <rect x="2" y="106" width="9" height="5.5" rx="2" fill="#2563EB" stroke={inkColor} strokeWidth="1.1" />
-              </g>
-            </svg>
-          </div>
         </motion.div>
       </div>
 
