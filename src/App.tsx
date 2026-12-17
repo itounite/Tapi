@@ -281,8 +281,8 @@ export default function App() {
 
   const getHeroTitle = () => {
     const brandClass = isDark 
-      ? "font-extrabold text-amber-400 drop-shadow-[0_0_16px_rgba(255,140,0,0.45)]" 
-      : "font-extrabold text-neutral-950";
+      ? "font-extrabold text-sky-300 drop-shadow-[0_0_18px_rgba(56,189,248,0.4)]" 
+      : "font-extrabold text-sky-900";
 
     if (lang === 'fi') {
       return (
@@ -333,8 +333,8 @@ export default function App() {
       id="app-root" 
       className={`min-h-screen font-sans flex flex-col justify-between transition-colors duration-300 ${
         isDark 
-          ? 'bg-[#0d0c14] text-[#F5F3EC] selection:bg-amber-900/60 selection:text-amber-100' 
-          : 'bg-[#FBF9F6] text-[#2E2E2E] selection:bg-neutral-200'
+          ? 'bg-[#07111E] text-[#EFF6FF] selection:bg-sky-800/60 selection:text-sky-100' 
+          : 'bg-[#F3F8FD] text-[#0F1F33] selection:bg-sky-200 selection:text-sky-950'
       }`}
     >
       {/* 
@@ -387,20 +387,20 @@ export default function App() {
               <div className="text-center space-y-5 max-w-2xl mx-auto">
                 <div className={`inline-block px-3 py-1 border rounded-full text-[10px] font-mono tracking-widest uppercase transition-colors ${
                   isDark 
-                    ? 'border-amber-500/40 bg-amber-950/40 text-amber-300 shadow-[0_0_12px_rgba(255,140,0,0.2)]' 
-                    : 'border-neutral-300 bg-white/60 text-neutral-500'
+                    ? 'border-sky-400/40 bg-sky-950/50 text-sky-200 shadow-[0_0_12px_rgba(56,189,248,0.2)]' 
+                    : 'border-sky-200 bg-white/80 text-sky-800'
                 }`}>
                   {getHeroBadge()}
                 </div>
 
                 <h1 className={`text-3xl sm:text-4xl lg:text-5xl font-serif leading-tight tracking-tight font-medium ${
-                  isDark ? 'text-neutral-100' : 'text-neutral-900'
+                  isDark ? 'text-slate-100' : 'text-slate-900'
                 }`}>
                   {getHeroTitle()}
                 </h1>
 
                 <p className={`text-sm leading-relaxed max-w-xl mx-auto font-serif ${
-                  isDark ? 'text-neutral-300' : 'text-neutral-600'
+                  isDark ? 'text-slate-300' : 'text-slate-600'
                 }`}>
                   {getHeroIntro()}
                 </p>
@@ -410,11 +410,11 @@ export default function App() {
               <div className="max-w-3xl mx-auto">
                 <div className={`p-3.5 sm:p-4 border rounded-xl transition-colors ${
                   isDark 
-                    ? 'bg-[#181622] border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.6)]' 
-                    : 'bg-white border-neutral-200 shadow-xs'
+                    ? 'bg-[#0D1B2E] border-sky-900/50 shadow-[0_8px_30px_rgba(0,0,0,0.6)]' 
+                    : 'bg-white border-sky-200/80 shadow-xs'
                 } space-y-3`}>
                   <div className={`relative aspect-[16/10] overflow-hidden rounded-lg border ${
-                    isDark ? 'border-neutral-750 bg-[#252233]' : 'border-neutral-200 bg-[#757575]'
+                    isDark ? 'border-sky-900/50 bg-[#12253E]' : 'border-sky-100 bg-slate-600'
                   }`}>
                     <img 
                       src={heroBanner} 
@@ -426,15 +426,15 @@ export default function App() {
                   
                   {/* Artwork Quote Caption */}
                   <div className={`pt-2 border-t flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-1 ${
-                    isDark ? 'border-neutral-800' : 'border-neutral-100'
+                    isDark ? 'border-sky-900/45' : 'border-sky-100'
                   }`}>
                     <p className={`font-serif text-xs sm:text-sm tracking-wide font-medium ${
-                      isDark ? 'text-neutral-200' : 'text-neutral-800'
+                      isDark ? 'text-slate-200' : 'text-slate-800'
                     }`}>
                       {getQuoteText()}
                     </p>
                     <span className={`text-[10px] font-mono shrink-0 uppercase ${
-                      isDark ? 'text-amber-400/80' : 'text-neutral-400'
+                      isDark ? 'text-sky-300/85' : 'text-sky-700/75'
                     }`}>
                       YOSHI TSUIJI — TAPI LIFE
                     </span>
@@ -445,7 +445,7 @@ export default function App() {
 
             {/* Core Navigation Hub — Minimalist Callouts */}
             <section className={`border-t border-b py-14 transition-colors ${
-              isDark ? 'bg-[#12111b] border-neutral-800/80' : 'bg-white border-neutral-200'
+              isDark ? 'bg-[#0A1728] border-sky-900/45' : 'bg-[#EAF2FA] border-sky-200/80'
             }`}>
               <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 
@@ -454,30 +454,30 @@ export default function App() {
                   onClick={() => navigate('/about')}
                   className={`group text-left p-6 border rounded-xl transition-all space-y-4 cursor-pointer ${
                     isDark 
-                      ? 'border-neutral-800 bg-[#181622] hover:bg-[#201d2e] hover:border-amber-500/50' 
-                      : 'border-neutral-200 bg-white hover:bg-neutral-50 hover:border-neutral-300'
+                      ? 'border-sky-900/45 bg-[#0D1B2E] hover:bg-[#12253E] hover:border-sky-400/55' 
+                      : 'border-sky-200/80 bg-white hover:bg-sky-50/50 hover:border-sky-300'
                   }`}
                 >
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
                     isDark 
-                      ? 'bg-amber-950/40 text-amber-400 group-hover:bg-amber-900/50' 
-                      : 'bg-neutral-100 text-neutral-600 group-hover:bg-neutral-200'
+                      ? 'bg-sky-950/60 text-sky-300 group-hover:bg-sky-900/70' 
+                      : 'bg-sky-100/80 text-sky-700 group-hover:bg-sky-200/80'
                   }`}>
                     <User className="w-5 h-5" />
                   </div>
                   <div className="space-y-2">
                     <h3 className={`font-serif text-base font-medium flex items-center justify-between ${
-                      isDark ? 'text-neutral-100' : 'text-neutral-900'
+                      isDark ? 'text-slate-100' : 'text-slate-900'
                     }`}>
                       <span>{lang === 'fi' ? 'Tietoa Yoshista' : lang === 'en' ? 'About Yoshi' : '辻義について'}</span>
                       <ArrowUpRight className={`w-4 h-4 transition-all ${
                         isDark 
-                          ? 'text-neutral-500 group-hover:text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' 
-                          : 'text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                          ? 'text-slate-400 group-hover:text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' 
+                          : 'text-slate-400 group-hover:text-sky-800 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
                       }`} />
                     </h3>
                     <p className={`text-[11px] leading-relaxed ${
-                      isDark ? 'text-neutral-400' : 'text-neutral-500'
+                      isDark ? 'text-slate-400' : 'text-slate-600'
                     }`}>
                       {lang === 'fi' 
                         ? 'Tutustu taiteilija Yoshi Tsuijin tarinaan, hänen perheeseensä ja ehtymättömään intohimoonsa kirjoja kohtaan.'
@@ -493,30 +493,30 @@ export default function App() {
                   onClick={() => navigate('/essays')}
                   className={`group text-left p-6 border rounded-xl transition-all space-y-4 cursor-pointer ${
                     isDark 
-                      ? 'border-neutral-800 bg-[#181622] hover:bg-[#201d2e] hover:border-amber-500/50' 
-                      : 'border-neutral-200 bg-white hover:bg-neutral-50 hover:border-neutral-300'
+                      ? 'border-sky-900/45 bg-[#0D1B2E] hover:bg-[#12253E] hover:border-sky-400/55' 
+                      : 'border-sky-200/80 bg-white hover:bg-sky-50/50 hover:border-sky-300'
                   }`}
                 >
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
                     isDark 
-                      ? 'bg-amber-950/40 text-amber-400 group-hover:bg-amber-900/50' 
-                      : 'bg-neutral-100 text-neutral-600 group-hover:bg-neutral-200'
+                      ? 'bg-sky-950/60 text-sky-300 group-hover:bg-sky-900/70' 
+                      : 'bg-sky-100/80 text-sky-700 group-hover:bg-sky-200/80'
                   }`}>
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <div className="space-y-2">
                     <h3 className={`font-serif text-base font-medium flex items-center justify-between ${
-                      isDark ? 'text-neutral-100' : 'text-neutral-900'
+                      isDark ? 'text-slate-100' : 'text-slate-900'
                     }`}>
                       <span>{lang === 'fi' ? 'Esseet & Tarinat' : lang === 'en' ? 'Bilingual Essays' : 'エッセイ・文集'}</span>
                       <ArrowUpRight className={`w-4 h-4 transition-all ${
                         isDark 
-                          ? 'text-neutral-500 group-hover:text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' 
-                          : 'text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                          ? 'text-slate-400 group-hover:text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' 
+                          : 'text-slate-400 group-hover:text-sky-800 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
                       }`} />
                     </h3>
                     <p className={`text-[11px] leading-relaxed ${
-                      isDark ? 'text-neutral-400' : 'text-neutral-500'
+                      isDark ? 'text-slate-400' : 'text-slate-600'
                     }`}>
                       {lang === 'fi'
                         ? 'Lue Yoshin omakohtaisia esseitä luonnosta, ympäristöstä, mielikuvituksesta ja perheen tuesta.'
@@ -532,30 +532,30 @@ export default function App() {
                   onClick={() => navigate('/learning')}
                   className={`group text-left p-6 border rounded-xl transition-all space-y-4 cursor-pointer ${
                     isDark 
-                      ? 'border-amber-500/30 bg-[#191526] hover:bg-[#221c35] hover:border-amber-500/60 shadow-[0_4px_20px_rgba(245,158,11,0.06)]' 
-                      : 'border-amber-200/90 bg-amber-50/40 hover:bg-amber-50 hover:border-amber-300'
+                      ? 'border-sky-400/40 bg-[#0F223A] hover:bg-[#152E4D] hover:border-sky-300/65 shadow-[0_4px_20px_rgba(56,189,248,0.1)]' 
+                      : 'border-sky-300 bg-sky-50/85 hover:bg-sky-100/70 hover:border-sky-400'
                   }`}
                 >
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
                     isDark 
-                      ? 'bg-amber-500/20 text-amber-300 group-hover:bg-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.2)]' 
-                      : 'bg-amber-100 text-amber-800 group-hover:bg-amber-200'
+                      ? 'bg-sky-500/20 text-sky-300 group-hover:bg-sky-500/30 shadow-[0_0_12px_rgba(56,189,248,0.22)]' 
+                      : 'bg-sky-200/80 text-sky-900 group-hover:bg-sky-300/80'
                   }`}>
                     <GraduationCap className="w-5 h-5" />
                   </div>
                   <div className="space-y-2">
                     <h3 className={`font-serif text-base font-medium flex items-center justify-between ${
-                      isDark ? 'text-neutral-100' : 'text-neutral-900'
+                      isDark ? 'text-slate-100' : 'text-slate-900'
                     }`}>
                       <span>{lang === 'fi' ? 'Oppimisresurssit' : lang === 'en' ? 'Learning Resources' : '学習リソース (Learning)'}</span>
                       <ArrowUpRight className={`w-4 h-4 transition-all ${
                         isDark 
-                          ? 'text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' 
-                          : 'text-amber-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                          ? 'text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' 
+                          : 'text-sky-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
                       }`} />
                     </h3>
                     <p className={`text-[11px] leading-relaxed ${
-                      isDark ? 'text-neutral-300' : 'text-neutral-600'
+                      isDark ? 'text-slate-300' : 'text-slate-600'
                     }`}>
                       {lang === 'fi'
                         ? 'Koodaus (Scratch, Code.org, Alice), lukutaito (StoryWeaver, ReadTheory), iGEM-lukiotiede sekä matematiikka ja luonnontieteet (Khan Academy, PhET).'
@@ -573,30 +573,30 @@ export default function App() {
                   rel="noreferrer"
                   className={`group p-6 border rounded-xl transition-all space-y-4 block ${
                     isDark 
-                      ? 'border-neutral-800 bg-[#181622] hover:bg-[#201d2e] hover:border-amber-500/50' 
-                      : 'border-neutral-200 bg-white hover:bg-neutral-50 hover:border-neutral-300'
+                      ? 'border-sky-900/45 bg-[#0D1B2E] hover:bg-[#12253E] hover:border-sky-400/55' 
+                      : 'border-sky-200/80 bg-white hover:bg-sky-50/50 hover:border-sky-300'
                   }`}
                 >
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
                     isDark 
-                      ? 'bg-amber-950/40 text-amber-400 group-hover:bg-amber-900/50' 
-                      : 'bg-neutral-100 text-neutral-600 group-hover:bg-neutral-200'
+                      ? 'bg-sky-950/60 text-sky-300 group-hover:bg-sky-900/70' 
+                      : 'bg-sky-100/80 text-sky-700 group-hover:bg-sky-200/80'
                   }`}>
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div className="space-y-2">
                     <h3 className={`font-serif text-base font-medium flex items-center justify-between ${
-                      isDark ? 'text-neutral-100' : 'text-neutral-900'
+                      isDark ? 'text-slate-100' : 'text-slate-900'
                     }`}>
                       <span>{lang === 'fi' ? 'LINE-tarrat' : lang === 'en' ? 'LINE Stickers' : '公式スタンプ'}</span>
                       <ArrowUpRight className={`w-4 h-4 transition-all ${
                         isDark 
-                          ? 'text-neutral-500 group-hover:text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' 
-                          : 'text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                          ? 'text-slate-400 group-hover:text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' 
+                          : 'text-slate-400 group-hover:text-sky-800 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
                       }`} />
                     </h3>
                     <p className={`text-[11px] leading-relaxed ${
-                      isDark ? 'text-neutral-400' : 'text-neutral-500'
+                      isDark ? 'text-slate-400' : 'text-slate-600'
                     }`}>
                       {lang === 'fi'
                         ? 'Lataa Kuningas Tapiokan, Okomen ja muiden kavereiden viralliset digitaaliset tarrat viesteihisi!'
@@ -614,30 +614,30 @@ export default function App() {
                   rel="noreferrer"
                   className={`group p-6 border rounded-xl transition-all space-y-4 block ${
                     isDark 
-                      ? 'border-neutral-800 bg-[#181622] hover:bg-[#201d2e] hover:border-amber-500/50' 
-                      : 'border-neutral-200 bg-white hover:bg-neutral-50 hover:border-neutral-300'
+                      ? 'border-sky-900/45 bg-[#0D1B2E] hover:bg-[#12253E] hover:border-sky-400/55' 
+                      : 'border-sky-200/80 bg-white hover:bg-sky-50/50 hover:border-sky-300'
                   }`}
                 >
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
                     isDark 
-                      ? 'bg-amber-950/40 text-amber-400 group-hover:bg-amber-900/50' 
-                      : 'bg-neutral-100 text-neutral-600 group-hover:bg-neutral-200'
+                      ? 'bg-sky-950/60 text-sky-300 group-hover:bg-sky-900/70' 
+                      : 'bg-sky-100/80 text-sky-700 group-hover:bg-sky-200/80'
                   }`}>
                     <Instagram className="w-5 h-5" />
                   </div>
                   <div className="space-y-2">
                     <h3 className={`font-serif text-base font-medium flex items-center justify-between ${
-                      isDark ? 'text-neutral-100' : 'text-neutral-900'
+                      isDark ? 'text-slate-100' : 'text-slate-900'
                     }`}>
                       <span>{lang === 'fi' ? 'Instagram' : lang === 'en' ? 'Instagram Feed' : '公式インスタグラム'}</span>
                       <ArrowUpRight className={`w-4 h-4 transition-all ${
                         isDark 
-                          ? 'text-neutral-500 group-hover:text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' 
-                          : 'text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                          ? 'text-slate-400 group-hover:text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' 
+                          : 'text-slate-400 group-hover:text-sky-800 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
                       }`} />
                     </h3>
                     <p className={`text-[11px] leading-relaxed ${
-                      isDark ? 'text-neutral-400' : 'text-neutral-500'
+                      isDark ? 'text-slate-400' : 'text-slate-600'
                     }`}>
                       {lang === 'fi'
                         ? 'Seuraa tiliä @tapitaka_119 nähdäksesi Yoshin päivittäisiä käsinpiirrettyjä kuvituksia ja luonnoksia.'
@@ -654,13 +654,13 @@ export default function App() {
             {/* Character Library Section */}
             <section className="py-20 max-w-5xl mx-auto px-6 space-y-12">
               <div className="text-center space-y-3">
-                <span className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase">
+                <span className="text-[10px] font-mono tracking-widest text-slate-400 uppercase">
                   {lang === 'fi' ? 'HAHMOGALLERIA' : lang === 'en' ? 'THE CHARACTER CATALOG' : 'キャラクターの紹介'}
                 </span>
-                <h2 className={`text-2xl sm:text-3xl font-serif font-medium ${isDark ? 'text-neutral-100' : 'text-neutral-950'}`}>
+                <h2 className={`text-2xl sm:text-3xl font-serif font-medium ${isDark ? 'text-slate-100' : 'text-slate-950'}`}>
                   {lang === 'fi' ? 'Tapioka-valtakunnan ystävät' : lang === 'en' ? 'Meet the Boba Buddies' : 'タピオカ王国の静かな仲間たち'}
                 </h2>
-                <p className={`text-xs max-w-md mx-auto ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                <p className={`text-xs max-w-md mx-auto ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                   {lang === 'fi'
                     ? 'Klikkaa hahmokorttia lukeaksesi salaisen profiilin, tarinan ja lempiruoat.'
                     : lang === 'en' 
@@ -678,8 +678,8 @@ export default function App() {
                     onClick={() => setSelectedCharacter(char)}
                     className={`border rounded-lg p-5 text-center cursor-pointer transition-all flex flex-col justify-between ${
                       isDark 
-                        ? 'bg-[#181622] border-neutral-800 hover:border-amber-500/60 shadow-[0_4px_16px_rgba(0,0,0,0.4)]' 
-                        : 'bg-white border-neutral-200 hover:border-neutral-300 shadow-xs'
+                        ? 'bg-[#0D1B2E] border-sky-900/45 hover:border-sky-400/60 shadow-[0_4px_16px_rgba(0,0,0,0.4)]' 
+                        : 'bg-white border-sky-200/80 hover:border-sky-400 shadow-xs'
                     }`}
                   >
                     {/* Clean SVG Rendering of character */}
@@ -738,11 +738,11 @@ export default function App() {
                     </div>
 
                     <div className={`mt-4 pt-2 border-t flex items-center justify-center gap-1 text-[10px] font-mono ${
-                      isDark ? 'border-neutral-800 text-neutral-400' : 'border-neutral-100 text-neutral-400'
+                      isDark ? 'border-sky-900/45 text-slate-400' : 'border-sky-100 text-slate-400'
                     }`}>
                       <span>{char.emoji}</span>
                       <span>{lang === 'fi' ? 'Profiili' : lang === 'en' ? 'Profile' : 'プロファイル'}</span>
-                      <ChevronRight className="w-3 h-3 text-neutral-400" />
+                      <ChevronRight className="w-3 h-3 text-slate-400" />
                     </div>
                   </motion.div>
                 ))}
@@ -756,7 +756,7 @@ export default function App() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     className={`fixed inset-0 z-50 flex items-center justify-center p-4 ${
-                      isDark ? 'bg-black/75 backdrop-blur-md' : 'bg-[#2e2e2e]/40 backdrop-blur-xs'
+                      isDark ? 'bg-[#040A13]/80 backdrop-blur-md' : 'bg-[#0F1F33]/40 backdrop-blur-xs'
                     }`}
                   >
                     <motion.div 
@@ -765,15 +765,15 @@ export default function App() {
                       exit={{ scale: 0.98, y: 10 }}
                       className={`border rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 relative transition-colors touch-momentum ${
                         isDark 
-                          ? 'bg-[#181622] border-neutral-750 text-neutral-100 shadow-[0_0_35px_rgba(0,0,0,0.8)]' 
-                          : 'bg-white border-neutral-300 text-neutral-900 shadow-lg'
+                          ? 'bg-[#0D1B2E] border-sky-800/70 text-slate-100 shadow-[0_0_35px_rgba(0,0,0,0.8)]' 
+                          : 'bg-white border-sky-200 text-slate-900 shadow-lg'
                       }`}
                     >
                       {/* Close Button */}
                       <button 
                         onClick={() => setSelectedCharacter(null)}
                         className={`absolute top-4 right-4 p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-full transition cursor-pointer touch-manipulation active:scale-95 ${
-                          isDark ? 'text-neutral-400 hover:text-white hover:bg-neutral-800/60' : 'text-neutral-500 hover:bg-neutral-100'
+                          isDark ? 'text-slate-400 hover:text-white hover:bg-sky-900/50' : 'text-slate-500 hover:bg-sky-50'
                         }`}
                         aria-label="Close dialog"
                       >
@@ -782,10 +782,10 @@ export default function App() {
 
                       {/* Header Profile */}
                       <div className={`flex gap-4 items-center mb-6 border-b pb-4 ${
-                        isDark ? 'border-neutral-800' : 'border-neutral-200'
+                        isDark ? 'border-sky-900/45' : 'border-sky-100'
                       }`}>
                         <div className={`w-16 h-16 shrink-0 rounded-lg border p-1 flex items-center justify-center ${
-                          isDark ? 'bg-[#201d2d] border-neutral-750' : 'bg-neutral-50 border-neutral-200'
+                          isDark ? 'bg-[#12253E] border-sky-800/60' : 'bg-sky-50/70 border-sky-200'
                         }`}>
                           <svg viewBox="0 0 100 100" className="w-full h-full">
                             {selectedCharacter.id === 'tapioka_king' && (
@@ -852,26 +852,26 @@ export default function App() {
                         </div>
 
                         <div className={`p-3 rounded-lg border ${
-                          isDark ? 'bg-[#14121d] border-neutral-800' : 'bg-neutral-50 border-neutral-200'
+                          isDark ? 'bg-[#091525] border-sky-900/50' : 'bg-sky-50/75 border-sky-200/80'
                         }`}>
-                          <span className="text-[9px] text-neutral-400 uppercase font-mono tracking-widest block">
+                          <span className="text-[9px] text-slate-400 uppercase font-mono tracking-widest block">
                             {lang === 'fi' ? 'LEMPIRUOKA' : lang === 'en' ? 'FAVORITE FOOD' : '大好物'}
                           </span>
-                          <p className={`text-xs font-medium mt-1 ${isDark ? 'text-amber-300' : 'text-neutral-800'}`}>
+                          <p className={`text-xs font-medium mt-1 ${isDark ? 'text-sky-300' : 'text-sky-900'}`}>
                             {lang === 'fi' ? selectedCharacter.likesFi : lang === 'en' ? selectedCharacter.likesEn : selectedCharacter.likesJa}
                           </p>
                         </div>
                       </div>
 
                       <div className={`mt-6 pt-4 border-t flex justify-end ${
-                        isDark ? 'border-neutral-800' : 'border-neutral-200'
+                        isDark ? 'border-sky-900/45' : 'border-sky-100'
                       }`}>
                         <button 
                           onClick={() => setSelectedCharacter(null)}
                           className={`px-4 py-2 border rounded text-xs font-mono transition-colors cursor-pointer ${
                             isDark 
-                              ? 'border-neutral-700 bg-neutral-800 hover:bg-neutral-700 text-neutral-200' 
-                              : 'border-neutral-300 hover:bg-neutral-100 text-neutral-700'
+                              ? 'border-sky-800 bg-[#12253E] hover:bg-[#193252] text-slate-200' 
+                              : 'border-sky-200 hover:bg-sky-50 text-slate-700'
                           }`}
                         >
                           {lang === 'fi' ? 'Sulje' : lang === 'en' ? 'Close' : '閉じる'}

@@ -78,20 +78,20 @@ export default function BobaMaker(props: BobaMakerProps) {
   };
 
   return (
-    <div id="boba-creator-sandbox" className="max-w-4xl mx-auto bg-amber-50/70 border-4 border-amber-200 rounded-3xl p-6 shadow-xl relative">
-      <div className="absolute top-0 left-0 right-0 h-3 bg-amber-200" />
+    <div id="boba-creator-sandbox" className="max-w-4xl mx-auto bg-sky-50/85 border-4 border-sky-200 rounded-3xl p-6 shadow-xl relative">
+      <div className="absolute top-0 left-0 right-0 h-3 bg-sky-200" />
 
       {/* Grid container */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Interactive Boba Cup Sandbox Canvas */}
         <div className="col-span-1 lg:col-span-5 flex flex-col items-center justify-center">
           <div className="text-center mb-2">
-            <span className="text-xs font-mono bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-bold">
+            <span className="text-xs font-mono bg-sky-100 text-sky-800 px-3 py-1 rounded-full font-bold">
               🥤 TAPI LAB CANVAS
             </span>
           </div>
 
-          <div className="relative w-64 h-[420px] flex items-end justify-center bg-white border-2 border-amber-100 rounded-2xl shadow-inner p-4 overflow-hidden">
+          <div className="relative w-64 h-[420px] flex items-end justify-center bg-white border-2 border-sky-100 rounded-2xl shadow-inner p-4 overflow-hidden">
             {/* Cup Outline Glass Container */}
             <div className="absolute inset-x-8 bottom-4 top-20 border-4 border-slate-300 border-t-0 rounded-b-[40px] rounded-t-sm z-30 pointer-events-none shadow-[inset_0_4px_16px_rgba(0,0,0,0.05)]">
               {/* Cup Rim Highlight */}
@@ -235,7 +235,7 @@ export default function BobaMaker(props: BobaMakerProps) {
         {/* Customizer Control Panel */}
         <div className="col-span-1 lg:col-span-7 space-y-6">
           <div>
-            <span className="text-xs bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded-md uppercase font-mono">
+            <span className="text-xs bg-sky-200 text-sky-900 font-bold px-2.5 py-1 rounded-md uppercase font-mono">
               {lang === 'en' ? 'Step 1: Choose Flavor' : 'ステップ1：フレーバーを選ぶ'}
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
@@ -243,9 +243,9 @@ export default function BobaMaker(props: BobaMakerProps) {
                 <button
                   key={key}
                   onClick={() => setFlavor(key as any)}
-                  className={`px-3 py-2.5 rounded-xl text-xs font-bold border-2 transition-all flex items-center gap-2 ${flavor === key ? 'border-amber-500 bg-white shadow-sm scale-[1.02]' : 'border-neutral-200/60 bg-neutral-50/50 hover:bg-white text-neutral-600'}`}
+                  className={`px-3 py-2.5 rounded-xl text-xs font-bold border-2 transition-all flex items-center gap-2 ${flavor === key ? 'border-sky-500 bg-white shadow-sm scale-[1.02]' : 'border-sky-200/60 bg-sky-50/50 hover:bg-white text-slate-600'}`}
                 >
-                  <span className="w-4.5 h-4.5 rounded-full shadow-inner border border-neutral-300" style={{ backgroundColor: item.color }} />
+                  <span className="w-4.5 h-4.5 rounded-full shadow-inner border border-slate-300" style={{ backgroundColor: item.color }} />
                   {lang === 'en' ? item.nameEn : item.nameJa}
                 </button>
               ))}
@@ -253,7 +253,7 @@ export default function BobaMaker(props: BobaMakerProps) {
           </div>
 
           <div>
-            <span className="text-xs bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded-md uppercase font-mono">
+            <span className="text-xs bg-sky-200 text-sky-900 font-bold px-2.5 py-1 rounded-md uppercase font-mono">
               {lang === 'en' ? 'Step 2: Ice & Sweetness' : 'ステップ2：甘さと氷の量'}
             </span>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
@@ -284,7 +284,7 @@ export default function BobaMaker(props: BobaMakerProps) {
                     <button
                       key={sweet}
                       onClick={() => setSweetness(sweet)}
-                      className={`flex-1 text-[10px] py-1.5 font-bold rounded-lg border transition ${sweetness === sweet ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-neutral-50 text-neutral-500 hover:bg-neutral-100 border-neutral-200/50'}`}
+                      className={`flex-1 text-[10px] py-1.5 font-bold rounded-lg border transition ${sweetness === sweet ? 'bg-sky-100 text-sky-800 border-sky-300' : 'bg-neutral-50 text-neutral-500 hover:bg-neutral-100 border-neutral-200/50'}`}
                     >
                       {sweet === 0 && '0%'}
                       {sweet === 50 && '50%'}
@@ -298,8 +298,8 @@ export default function BobaMaker(props: BobaMakerProps) {
           </div>
 
           <div>
-            <div className="flex items-center justify-between border-b border-dashed border-neutral-200 pb-2">
-              <span className="text-xs bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded-md uppercase font-mono">
+            <div className="flex items-center justify-between border-b border-dashed border-sky-200 pb-2">
+              <span className="text-xs bg-sky-200 text-sky-900 font-bold px-2.5 py-1 rounded-md uppercase font-mono">
                 {lang === 'en' ? 'Step 3: Spawn Boba Buddies (Tap!)' : 'ステップ3：トッピングを降らせよう！'}
               </span>
               <span className="text-[10px] font-mono text-neutral-400">
@@ -347,7 +347,7 @@ export default function BobaMaker(props: BobaMakerProps) {
           </div>
 
           {/* Interactive Actions */}
-          <div className="flex gap-3 border-t border-amber-200/40 pt-5">
+          <div className="flex gap-3 border-t border-sky-200/60 pt-5">
             <button
               disabled={toppings.length === 0 || isSlurping}
               onClick={handleSlurp}
@@ -366,8 +366,8 @@ export default function BobaMaker(props: BobaMakerProps) {
           </div>
 
           {/* Dialog bubble */}
-          <div className="bg-amber-100/60 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 flex items-start gap-2.5">
-            <Sparkles className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+          <div className="bg-sky-100/70 border border-sky-200 rounded-2xl p-4 text-xs text-sky-900 flex items-start gap-2.5">
+            <Sparkles className="w-5 h-5 text-sky-500 shrink-0 mt-0.5" />
             <div>
               <p className="font-bold">
                 {lang === 'en' ? 'Tapioca Slurp Physics:' : 'たぴおかゴクゴク物理学：'}

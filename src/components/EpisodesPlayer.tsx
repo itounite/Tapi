@@ -90,7 +90,7 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="w-full h-full relative bg-gradient-to-b from-sky-400 to-amber-100 flex items-center justify-center overflow-hidden"
+                    className="w-full h-full relative bg-gradient-to-b from-sky-400 to-sky-100 flex items-center justify-center overflow-hidden"
                   >
                     {/* Clouds */}
                     <div className="absolute top-6 left-6 opacity-80 animate-wiggle"><span className="text-4xl">☁️</span></div>
@@ -153,7 +153,7 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="w-full h-full relative bg-amber-50 flex flex-col items-center justify-center p-4"
+                    className="w-full h-full relative bg-sky-50 flex flex-col items-center justify-center p-4"
                   >
                     {!watermelonSliced ? (
                       <motion.div 
@@ -521,7 +521,7 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
                         <line x1="42" y1="84" x2="42" y2="94" stroke="#333" strokeWidth="4" strokeLinecap="round" />
                         <line x1="58" y1="84" x2="58" y2="94" stroke="#333" strokeWidth="4" strokeLinecap="round" />
                       </svg>
-                      <div className="bg-amber-100 text-amber-900 border border-amber-300 font-mono text-[9px] font-bold px-2 py-0.5 rounded-full -mt-2 shadow-sm">
+                      <div className="bg-sky-100 text-sky-900 border border-sky-300 font-mono text-[9px] font-bold px-2 py-0.5 rounded-full -mt-2 shadow-sm">
                         OKOME
                       </div>
                     </motion.div>
@@ -539,22 +539,22 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="w-full h-full relative bg-amber-100 flex flex-col items-center justify-center p-4 text-center"
+                    className="w-full h-full relative bg-sky-100 flex flex-col items-center justify-center p-4 text-center"
                   >
-                    <div className="absolute inset-0 bg-neutral-950/20 backdrop-blur-[0.5px]" />
-                    <div className="z-10 bg-white/95 border-4 border-amber-300 p-5 rounded-3xl max-w-sm shadow-xl flex flex-col items-center">
+                    <div className="absolute inset-0 bg-slate-950/15 backdrop-blur-[0.5px]" />
+                    <div className="z-10 bg-white/95 border-4 border-sky-300 p-5 rounded-3xl max-w-sm shadow-xl flex flex-col items-center">
                       <span className="text-4xl animate-bounce mb-3">🔍</span>
-                      <h5 className="font-bold text-neutral-800 text-sm">
+                      <h5 className="font-bold text-slate-800 text-sm">
                         {lang === 'en' ? 'Launch Full Mini-Game!' : 'ゲームコーナーにGOタピ！'}
                       </h5>
-                      <p className="text-[11px] text-neutral-500 mt-1 max-w-xs leading-relaxed">
+                      <p className="text-[11px] text-slate-500 mt-1 max-w-xs leading-relaxed">
                         {lang === 'en' 
                           ? 'Wanna try spotting King Tapioca yourself? We placed an interactive game right on this landing page! Scroll down or tap below!' 
                           : '本物のたぴおか王を見つけ出すミニゲームが、このページの下にあるよ！スクロールするか、下のボタンを押してみてね。'}
                       </p>
                       <a 
                         href="#game-playground"
-                        className="mt-4 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-full text-xs shadow transition active:scale-95 flex items-center gap-1.5"
+                        className="mt-4 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-full text-xs shadow transition active:scale-95 flex items-center gap-1.5"
                       >
                         <Flame className="w-3.5 h-3.5 fill-current text-white animate-pulse" />
                         {lang === 'en' ? 'Play game now' : '今すぐ遊ぶタピ！'}
@@ -570,18 +570,18 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="w-full h-full relative bg-amber-50/50 flex flex-col items-center justify-center p-4 overflow-hidden"
+                    className="w-full h-full relative bg-sky-50/70 flex flex-col items-center justify-center p-4 overflow-hidden"
                   >
                     <div className="grid grid-cols-12 gap-4 w-full max-w-md items-center">
                       {/* Left: Selector Stamp */}
-                      <div className="col-span-4 flex flex-col gap-2 bg-white border border-amber-200 p-2.5 rounded-2xl">
-                        <div className="text-[8px] text-neutral-400 font-bold uppercase font-mono tracking-wider">{lang === 'en' ? 'Stamp tool' : '焼きごて選定'}</div>
+                      <div className="col-span-4 flex flex-col gap-2 bg-white border border-sky-200 p-2.5 rounded-2xl">
+                        <div className="text-[8px] text-slate-400 font-bold uppercase font-mono tracking-wider">{lang === 'en' ? 'Stamp tool' : '焼きごて選定'}</div>
                         
                         {(['king', 'zakuro', 'natadecoco'] as const).map((type) => (
                           <button
                             key={type}
                             onClick={() => setStampSelection(type)}
-                            className={`px-2 py-1.5 text-[9px] font-bold rounded-lg border flex items-center gap-1 transition ${stampSelection === type ? 'bg-amber-100 border-amber-400 text-amber-800' : 'bg-neutral-50 text-neutral-500 hover:bg-neutral-100 border-neutral-200/50'}`}
+                            className={`px-2 py-1.5 text-[9px] font-bold rounded-lg border flex items-center gap-1 transition ${stampSelection === type ? 'bg-sky-100 border-sky-400 text-sky-900' : 'bg-slate-50 text-slate-500 hover:bg-slate-100 border-slate-200/50'}`}
                           >
                             <span>{type === 'king' ? '👑' : type === 'zakuro' ? '🟥' : '🤖'}</span>
                             <span className="capitalize">{type}</span>
@@ -599,14 +599,14 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
                             const y = ((e.clientY - rect.top) / rect.height) * 100;
                             setStampedCake((prev) => [...prev, { id: Date.now(), x, y, type: stampSelection }]);
                           }}
-                          className="relative w-44 h-32 bg-white border-2 border-dashed border-amber-200 hover:border-amber-400 rounded-3xl cursor-crosshair flex items-center justify-center overflow-hidden shadow-inner group"
+                          className="relative w-44 h-32 bg-white border-2 border-dashed border-sky-300 hover:border-sky-400 rounded-3xl cursor-crosshair flex items-center justify-center overflow-hidden shadow-inner group"
                         >
                           {/* Fluffy Roll Cake Slice graphic */}
-                          <div className="absolute inset-4 rounded-full border-4 border-amber-200/50 bg-amber-100 flex items-center justify-center">
+                          <div className="absolute inset-4 rounded-full border-4 border-[#E8D2A6]/70 bg-[#F5E6CA] flex items-center justify-center">
                             {/* Whipped Cream layer inside */}
-                            <div className="w-[84%] h-[84%] bg-white rounded-full border-2 border-dashed border-amber-200/30 flex items-center justify-center">
+                            <div className="w-[84%] h-[84%] bg-white rounded-full border-2 border-dashed border-[#E8D2A6]/50 flex items-center justify-center">
                               {/* Inner custard swirl */}
-                              <div className="w-[45%] h-[45%] border-t-4 border-l-4 border-amber-100 rounded-full rotate-45" />
+                              <div className="w-[45%] h-[45%] border-t-4 border-l-4 border-[#F5E6CA] rounded-full rotate-45" />
                             </div>
                           </div>
 
@@ -646,7 +646,7 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
                             </motion.div>
                           ))}
 
-                          <div className="absolute inset-0 bg-amber-900/0 group-hover:bg-amber-900/5 transition duration-200 pointer-events-none" />
+                          <div className="absolute inset-0 bg-sky-900/0 group-hover:bg-sky-900/5 transition duration-200 pointer-events-none" />
                         </div>
                         
                         <div className="text-[8px] text-neutral-400 mt-1 font-bold text-center">
@@ -699,7 +699,7 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
             <div className="flex items-center gap-4">
               <button 
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="w-10 h-10 rounded-full bg-amber-400 hover:bg-amber-500 text-neutral-900 flex items-center justify-center transition active:scale-90"
+                className="w-10 h-10 rounded-full bg-sky-400 hover:bg-sky-300 text-slate-950 flex items-center justify-center transition active:scale-90"
               >
                 {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current" />}
               </button>
@@ -719,12 +719,12 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
 
             {/* Video Progress Scrubber */}
             <div className="flex-1 max-w-sm mx-4 bg-neutral-800 rounded-full h-1.5 overflow-hidden">
-              <div className="bg-amber-400 h-full transition-all duration-300" style={{ width: `${playProgress}%` }} />
+              <div className="bg-sky-400 h-full transition-all duration-300" style={{ width: `${playProgress}%` }} />
             </div>
 
             {/* Interactive Dial Knob */}
             <div className="flex items-center gap-2">
-              <div className="text-[9px] text-neutral-500 uppercase font-mono leading-none tracking-wider text-right hidden sm:block">Ch.<br/><span className="text-amber-400 font-bold">{currentEpisodeIndex + 1}</span></div>
+              <div className="text-[9px] text-neutral-500 uppercase font-mono leading-none tracking-wider text-right hidden sm:block">Ch.<br/><span className="text-sky-400 font-bold">{currentEpisodeIndex + 1}</span></div>
               <button 
                 onClick={prevEpisode}
                 className="p-1 px-2 bg-neutral-800 hover:bg-neutral-700 rounded border border-neutral-700 text-neutral-300 active:scale-95"
@@ -760,9 +760,9 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
                   setCurrentEpisodeIndex(idx);
                   resetScenarios();
                 }}
-                className={`w-full text-left p-3 rounded-2xl border-2 transition-all flex gap-3 items-start ${isSelected ? 'border-amber-400 bg-amber-50/40 shadow-sm' : 'border-neutral-100 bg-white hover:bg-neutral-50 hover:border-neutral-200'}`}
+                className={`w-full text-left p-3 rounded-2xl border-2 transition-all flex gap-3 items-start ${isSelected ? 'border-sky-400 bg-sky-50/60 shadow-sm' : 'border-neutral-100 bg-white hover:bg-sky-50/30 hover:border-sky-200'}`}
               >
-                <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-bold text-xs ${isSelected ? 'bg-amber-400 text-neutral-900' : 'bg-neutral-100 text-neutral-500'}`}>
+                <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-bold text-xs ${isSelected ? 'bg-sky-500 text-white' : 'bg-neutral-100 text-neutral-500'}`}>
                   {idx + 1}
                 </div>
                 <div className="min-w-0">
@@ -780,7 +780,7 @@ export default function EpisodesPlayer(props: EpisodesPlayerProps) {
         
         {/* Helper bottom hint */}
         <div className="mt-4 pt-3 border-t border-dashed border-neutral-100 text-[10px] text-neutral-400 leading-normal flex items-start gap-1 pb-1">
-          <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+          <Sparkles className="w-3.5 h-3.5 text-sky-500 shrink-0 mt-0.5" />
           <span>
             {lang === 'en' 
               ? 'Click items INSIDE the preview monitor screen above to control the active stories!'

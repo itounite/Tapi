@@ -76,7 +76,7 @@ export default function HangingBookmark({
         whileTap={{ scale: 0.98 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         style={{ transformOrigin: 'top center' }}
-        className="group pointer-events-auto inline-flex flex-col items-center cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+        className="group pointer-events-auto inline-flex flex-col items-center cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
         title="Learn from Curated Resources"
       >
         {/* Top pin + hanging silk thread attached to header bottom border */}
@@ -92,14 +92,14 @@ export default function HangingBookmark({
               cx="12"
               cy="2"
               r="2.3"
-              fill={isDark ? '#FBBF24' : '#D97706'}
-              stroke={isDark ? '#181524' : '#78350F'}
+              fill={isDark ? '#7DD3FC' : '#0284C7'}
+              stroke={isDark ? '#0D1B2E' : '#0C4A6E'}
               strokeWidth="1"
             />
             <path
               d="M12 4 Q10.6 10.5 12 16"
               fill="none"
-              stroke={isDark ? '#F59E0B' : '#B45309'}
+              stroke={isDark ? '#38BDF8' : '#0369A1'}
               strokeWidth="1.7"
               strokeLinecap="round"
             />
@@ -108,7 +108,7 @@ export default function HangingBookmark({
               cy="17.5"
               r="2.4"
               fill="none"
-              stroke={isDark ? '#FCD34D' : '#D97706'}
+              stroke={isDark ? '#BAE6FD' : '#0284C7'}
               strokeWidth="1.5"
             />
           </svg>
@@ -121,37 +121,37 @@ export default function HangingBookmark({
             preserveAspectRatio="none"
             className={`absolute inset-0 w-full h-full transition-all duration-200 ${
               isDark
-                ? 'drop-shadow-[0_6px_14px_rgba(0,0,0,0.55)] group-hover:drop-shadow-[0_8px_18px_rgba(245,158,11,0.25)]'
-                : 'drop-shadow-[0_4px_10px_rgba(120,80,30,0.14)] group-hover:drop-shadow-[0_7px_14px_rgba(180,83,9,0.2)]'
+                ? 'drop-shadow-[0_6px_14px_rgba(0,0,0,0.55)] group-hover:drop-shadow-[0_8px_18px_rgba(56,189,248,0.28)]'
+                : 'drop-shadow-[0_4px_10px_rgba(14,116,144,0.14)] group-hover:drop-shadow-[0_7px_14px_rgba(2,132,199,0.22)]'
             }`}
             aria-hidden="true"
           >
             <path
               d="M 10,1 L 262,1 Q 271,1 271,10 L 271,88 L 136,75 L 1,88 L 1,10 Q 1,1 10,1 Z"
-              fill={isDark ? '#1e1930' : '#fffaf0'}
-              stroke={isDark ? '#f59e0b' : '#d97706'}
-              strokeOpacity={isDark ? '0.6' : '0.68'}
+              fill={isDark ? '#0E2036' : '#F6FAFE'}
+              stroke={isDark ? '#38BDF8' : '#0284C7'}
+              strokeOpacity={isDark ? '0.6' : '0.62'}
               strokeWidth="1.8"
               strokeLinejoin="round"
             />
             <path
               d="M 12,5 L 260,5 Q 266,5 266,11 L 266,82 L 136,70 L 6,82 L 6,11 Q 6,5 12,5 Z"
               fill="none"
-              stroke={isDark ? '#fbbf24' : '#f59e0b'}
-              strokeOpacity={isDark ? '0.25' : '0.35'}
+              stroke={isDark ? '#BAE6FD' : '#38BDF8'}
+              strokeOpacity={isDark ? '0.28' : '0.4'}
               strokeWidth="1"
               strokeDasharray="3 3"
               strokeLinejoin="round"
             />
           </svg>
 
-          {/* Top eyelet brass ring */}
+          {/* Top eyelet frost ring */}
           <span
             aria-hidden="true"
             className={`relative z-10 mx-auto mb-1 block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border ${
               isDark
-                ? 'bg-[#0d0c14] border-amber-400/80'
-                : 'bg-[#FBF9F6] border-amber-600/80'
+                ? 'bg-[#07111E] border-sky-400/80'
+                : 'bg-[#F3F8FD] border-sky-600/80'
             }`}
           />
 
@@ -160,8 +160,8 @@ export default function HangingBookmark({
             <div
               className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 border overflow-hidden ${
                 isDark
-                  ? 'bg-[#fffdf8] border-amber-400/60 shadow-xs'
-                  : 'bg-white border-amber-300/90 shadow-2xs'
+                  ? 'bg-[#F4F9FF] border-sky-400/60 shadow-xs'
+                  : 'bg-white border-sky-300/90 shadow-2xs'
               }`}
             >
               {!curatedImgError ? (
@@ -173,21 +173,21 @@ export default function HangingBookmark({
                   className="w-full h-full object-contain p-0.5 transition-transform duration-200 group-hover:scale-105"
                 />
               ) : (
-                <BookOpen className="w-4 h-4 text-amber-700" />
+                <BookOpen className="w-4 h-4 text-sky-700" />
               )}
             </div>
 
             <div className="min-w-0 flex-1 text-left">
               <div
                 className={`font-serif text-[11px] sm:text-[13px] font-bold leading-tight tracking-tight ${
-                  isDark ? 'text-amber-100' : 'text-neutral-900'
+                  isDark ? 'text-sky-100' : 'text-slate-900'
                 }`}
               >
                 Learn from Curated Resources
               </div>
               <div
                 className={`mt-0.5 flex items-center gap-1 text-[9.5px] sm:text-[10px] font-mono leading-none ${
-                  isDark ? 'text-amber-300/85' : 'text-amber-800/85'
+                  isDark ? 'text-sky-300/90' : 'text-sky-800/90'
                 }`}
               >
                 <span className="truncate">{curatedSubLabel}</span>
@@ -225,7 +225,7 @@ export default function HangingBookmark({
               cy="2"
               r="2"
               fill={isDark ? '#FDA4AF' : '#E11D48'}
-              stroke={isDark ? '#181524' : '#881337'}
+              stroke={isDark ? '#0D1B2E' : '#881337'}
               strokeWidth="1"
             />
             <path
@@ -260,7 +260,7 @@ export default function HangingBookmark({
           >
             <path
               d="M 9,1 L 201,1 Q 209,1 209,9 L 209,76 L 105,65 L 1,76 L 1,9 Q 1,1 9,1 Z"
-              fill={isDark ? '#231726' : '#fff7f7'}
+              fill={isDark ? '#141B2D' : '#FFF7F8'}
               stroke={isDark ? '#fb7185' : '#e11d48'}
               strokeOpacity={isDark ? '0.55' : '0.55'}
               strokeWidth="1.7"
@@ -282,8 +282,8 @@ export default function HangingBookmark({
             aria-hidden="true"
             className={`relative z-10 mx-auto mb-0.5 sm:mb-1 block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full border ${
               isDark
-                ? 'bg-[#0d0c14] border-rose-400/80'
-                : 'bg-[#FBF9F6] border-rose-500/80'
+                ? 'bg-[#07111E] border-rose-400/80'
+                : 'bg-[#F3F8FD] border-rose-500/80'
             }`}
           />
 

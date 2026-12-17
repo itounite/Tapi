@@ -70,22 +70,22 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
     { left: '97%', size: 16, color: isDark ? '#BAE6FD' : '#0EA5E9', glow: '#BAE6FD', delay: 5.3, fallDuration: 18.5, glitterDuration: 1.65, driftX: -12 },
   ];
 
-  // Light colors: Warm Gold, Soft Pine Emerald, Gentle Berry Red, Winter Ice White
+  // Nordic Christmas & New Year lights: Snow Blue, Glacial Ice White, Aurora Pine Emerald, Winter Holly Red
   const fairyLights = [
-    { color: '#FCD34D', glow: 'rgba(252, 211, 77, 0.65)', delay: '0s' },
-    { color: '#F87171', glow: 'rgba(248, 113, 113, 0.6)', delay: '0.8s' },
-    { color: '#6EE7B7', glow: 'rgba(110, 231, 183, 0.6)', delay: '1.4s' },
-    { color: '#FDE68A', glow: 'rgba(253, 230, 138, 0.65)', delay: '0.4s' },
-    { color: '#93C5FD', glow: 'rgba(147, 197, 253, 0.55)', delay: '1.9s' },
-    { color: '#F87171', glow: 'rgba(248, 113, 113, 0.6)', delay: '1.1s' },
-    { color: '#FCD34D', glow: 'rgba(252, 211, 77, 0.65)', delay: '0.3s' },
-    { color: '#6EE7B7', glow: 'rgba(110, 231, 183, 0.6)', delay: '1.6s' },
-    { color: '#FDE68A', glow: 'rgba(253, 230, 138, 0.65)', delay: '0.9s' },
-    { color: '#93C5FD', glow: 'rgba(147, 197, 253, 0.55)', delay: '2.1s' },
-    { color: '#F87171', glow: 'rgba(248, 113, 113, 0.6)', delay: '0.5s' },
-    { color: '#FCD34D', glow: 'rgba(252, 211, 77, 0.65)', delay: '1.3s' },
-    { color: '#6EE7B7', glow: 'rgba(110, 231, 183, 0.6)', delay: '0.7s' },
-    { color: '#FDE68A', glow: 'rgba(253, 230, 138, 0.65)', delay: '1.8s' },
+    { color: '#7DD3FC', glow: 'rgba(125, 211, 252, 0.7)', delay: '0s' },
+    { color: '#F0F9FF', glow: 'rgba(224, 242, 254, 0.75)', delay: '0.8s' },
+    { color: '#34D399', glow: 'rgba(52, 211, 153, 0.6)', delay: '1.4s' },
+    { color: '#38BDF8', glow: 'rgba(56, 189, 248, 0.7)', delay: '0.4s' },
+    { color: '#FB7185', glow: 'rgba(251, 113, 133, 0.6)', delay: '1.9s' },
+    { color: '#E0F2FE', glow: 'rgba(186, 230, 253, 0.7)', delay: '1.1s' },
+    { color: '#7DD3FC', glow: 'rgba(125, 211, 252, 0.7)', delay: '0.3s' },
+    { color: '#34D399', glow: 'rgba(52, 211, 153, 0.6)', delay: '1.6s' },
+    { color: '#F0F9FF', glow: 'rgba(224, 242, 254, 0.75)', delay: '0.9s' },
+    { color: '#38BDF8', glow: 'rgba(56, 189, 248, 0.7)', delay: '2.1s' },
+    { color: '#FB7185', glow: 'rgba(251, 113, 133, 0.6)', delay: '0.5s' },
+    { color: '#7DD3FC', glow: 'rgba(125, 211, 252, 0.7)', delay: '1.3s' },
+    { color: '#34D399', glow: 'rgba(52, 211, 153, 0.6)', delay: '0.7s' },
+    { color: '#E0F2FE', glow: 'rgba(186, 230, 253, 0.7)', delay: '1.8s' },
   ];
 
   // Dynamic ink colors for hand-drawn sticky characters
@@ -191,13 +191,13 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
                 <polyline
                   points="0,3 28,3"
                   fill="none"
-                  stroke="#FDE047"
+                  stroke="#BAE6FD"
                   strokeWidth="3"
                 />
                 <polyline
                   points="0,69 28,69"
                   fill="none"
-                  stroke="#FDE047"
+                  stroke="#BAE6FD"
                   strokeWidth="3"
                 />
               </svg>
@@ -206,8 +206,8 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
               <div
                 className={`relative px-5 py-2.5 sm:px-8 sm:py-3.5 md:px-10 md:py-4 rounded-r-xl border-y-[3px] border-r-[3px] shadow-xl backdrop-blur-sm ${
                   isDark
-                    ? 'bg-gradient-to-r from-sky-600/95 via-indigo-700/95 to-sky-700/95 border-amber-300 text-white shadow-[0_10px_30px_rgba(56,189,248,0.4)]'
-                    : 'bg-gradient-to-r from-sky-500 via-blue-600 to-sky-600 border-amber-300 text-white shadow-[0_10px_28px_rgba(2,132,199,0.35)]'
+                    ? 'bg-gradient-to-r from-sky-600/95 via-blue-700/95 to-sky-700/95 border-sky-200 text-white shadow-[0_10px_30px_rgba(56,189,248,0.4)]'
+                    : 'bg-gradient-to-r from-sky-500 via-blue-600 to-sky-600 border-sky-200 text-white shadow-[0_10px_28px_rgba(2,132,199,0.35)]'
                 }`}
               >
                 <span className="block font-display text-base sm:text-2xl md:text-3xl font-extrabold tracking-wider whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]">
@@ -225,7 +225,7 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
                   y1="14"
                   x2="56"
                   y2="27"
-                  stroke={isDark ? '#FDE68A' : '#475569'}
+                  stroke={isDark ? '#BAE6FD' : '#475569'}
                   strokeWidth="2"
                   strokeDasharray="3 2"
                 />
@@ -234,11 +234,11 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
                   y1="40"
                   x2="56"
                   y2="27"
-                  stroke={isDark ? '#FDE68A' : '#475569'}
+                  stroke={isDark ? '#BAE6FD' : '#475569'}
                   strokeWidth="2"
                   strokeDasharray="3 2"
                 />
-                <circle cx="56" cy="27" r="2.5" fill="#F59E0B" />
+                <circle cx="56" cy="27" r="2.5" fill="#38BDF8" />
               </svg>
             </motion.div>
 

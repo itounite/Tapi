@@ -47,8 +47,8 @@ function EventCardImage({
       <div
         className={`w-full h-44 flex flex-col items-center justify-center gap-2 px-4 text-center ${
           isDark
-            ? 'bg-gradient-to-br from-sky-950/90 via-[#1a1a2e] to-slate-900 text-sky-300'
-            : 'bg-gradient-to-br from-sky-50 via-blue-50 to-amber-50 text-sky-800'
+            ? 'bg-gradient-to-br from-sky-950/90 via-[#0D1B2E] to-[#081322] text-sky-300'
+            : 'bg-gradient-to-br from-sky-50 via-blue-50 to-sky-100 text-sky-800'
         }`}
       >
         <BookOpen className="w-8 h-8 opacity-80" />
@@ -217,7 +217,7 @@ export default function HelsinkiLibraryEventsPage({
   return (
     <div
       className={`min-h-screen py-8 sm:py-12 px-4 sm:px-8 transition-colors ${
-        isDark ? 'bg-[#0d0c14] text-[#F5F3EC]' : 'bg-[#FBF9F6] text-[#2E2E2E]'
+        isDark ? 'bg-[#07111E] text-[#EFF6FF]' : 'bg-[#F3F8FD] text-[#0F1F33]'
       }`}
     >
       <div className="max-w-6xl mx-auto space-y-8">
@@ -255,8 +255,8 @@ export default function HelsinkiLibraryEventsPage({
               disabled={refreshing}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-mono transition-colors cursor-pointer min-h-[40px] ${
                 isDark
-                  ? 'bg-[#151421] border-neutral-800 text-neutral-200 hover:bg-neutral-800'
-                  : 'bg-white border-neutral-200 text-neutral-800 hover:bg-neutral-50'
+                  ? 'bg-[#0D1B2E] border-sky-900/45 text-slate-200 hover:bg-[#12253E]'
+                  : 'bg-white border-sky-200 text-slate-800 hover:bg-sky-50'
               }`}
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
@@ -307,13 +307,13 @@ export default function HelsinkiLibraryEventsPage({
         {/* Filter Toolbar */}
         <div
           className={`p-4 rounded-2xl border flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between ${
-            isDark ? 'bg-[#141320] border-neutral-800' : 'bg-white border-neutral-200/90 shadow-xs'
+            isDark ? 'bg-[#0A1728] border-sky-900/45' : 'bg-white border-sky-200/80 shadow-xs'
           }`}
         >
           {/* Date Filter Tabs */}
           <div
             className={`inline-flex items-center gap-1 p-1 rounded-xl border text-xs font-mono shrink-0 overflow-x-auto no-scrollbar ${
-              isDark ? 'bg-[#0e0d16] border-neutral-800' : 'bg-neutral-100 border-neutral-200'
+              isDark ? 'bg-[#07111E] border-sky-900/45' : 'bg-sky-100/70 border-sky-200'
             }`}
           >
             {(
@@ -331,10 +331,10 @@ export default function HelsinkiLibraryEventsPage({
                   dateFilter === key
                     ? isDark
                       ? 'bg-sky-500/20 text-sky-300 font-bold'
-                      : 'bg-white text-neutral-950 font-bold shadow-xs'
+                      : 'bg-white text-sky-950 font-bold shadow-xs'
                     : isDark
-                    ? 'text-neutral-400 hover:text-neutral-200'
-                    : 'text-neutral-600 hover:text-neutral-950'
+                    ? 'text-slate-400 hover:text-slate-200'
+                    : 'text-slate-600 hover:text-slate-950'
                 }`}
               >
                 {label}
@@ -345,15 +345,15 @@ export default function HelsinkiLibraryEventsPage({
           {/* Branch Dropdown + Search */}
           <div className="flex flex-col sm:flex-row gap-3 flex-1 lg:justify-end">
             <div className="relative sm:w-64">
-              <Library className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
+              <Library className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <select
                 value={selectedBranch}
                 onChange={(e) => setSelectedBranch(e.target.value)}
                 aria-label={t.allBranches}
                 className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-xs font-mono border outline-hidden cursor-pointer min-h-[42px] ${
                   isDark
-                    ? 'bg-[#0e0d16] border-neutral-800 text-neutral-100 focus:border-sky-500/60'
-                    : 'bg-neutral-50 border-neutral-200 text-neutral-900 focus:border-sky-600'
+                    ? 'bg-[#081322] border-sky-900/45 text-slate-100 focus:border-sky-400/60'
+                    : 'bg-sky-50/70 border-sky-200 text-slate-900 focus:border-sky-600'
                 }`}
               >
                 <option value="all">{t.allBranches}</option>
@@ -366,7 +366,7 @@ export default function HelsinkiLibraryEventsPage({
             </div>
 
             <div className="relative sm:w-72">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
@@ -374,8 +374,8 @@ export default function HelsinkiLibraryEventsPage({
                 placeholder={t.searchPlaceholder}
                 className={`w-full pl-9 pr-8 py-2.5 rounded-xl text-xs font-mono border outline-hidden min-h-[42px] ${
                   isDark
-                    ? 'bg-[#0e0d16] border-neutral-800 text-neutral-100 placeholder-neutral-500 focus:border-sky-500/60'
-                    : 'bg-neutral-50 border-neutral-200 text-neutral-900 placeholder-neutral-400 focus:border-sky-600'
+                    ? 'bg-[#081322] border-sky-900/45 text-slate-100 placeholder-slate-500 focus:border-sky-400/60'
+                    : 'bg-sky-50/70 border-sky-200 text-slate-900 placeholder-slate-400 focus:border-sky-600'
                 }`}
               />
               {searchQuery && (
@@ -408,7 +408,7 @@ export default function HelsinkiLibraryEventsPage({
               <div
                 key={idx}
                 className={`h-[340px] rounded-2xl border animate-pulse ${
-                  isDark ? 'bg-[#161523] border-neutral-800' : 'bg-white border-neutral-200'
+                  isDark ? 'bg-[#0D1B2E] border-sky-900/45' : 'bg-white border-sky-200/80'
                 }`}
               />
             ))}
@@ -416,7 +416,7 @@ export default function HelsinkiLibraryEventsPage({
         ) : error ? (
           <div
             className={`p-8 rounded-2xl border text-center space-y-4 ${
-              isDark ? 'bg-[#151421] border-neutral-800' : 'bg-white border-neutral-200'
+              isDark ? 'bg-[#0D1B2E] border-sky-900/45' : 'bg-white border-sky-200/80'
             }`}
           >
             <p className="font-serif text-sm sm:text-base">
@@ -439,7 +439,7 @@ export default function HelsinkiLibraryEventsPage({
         ) : filteredEvents.length === 0 ? (
           <div
             className={`p-10 rounded-2xl border text-center space-y-3 ${
-              isDark ? 'bg-[#151421] border-neutral-800' : 'bg-white border-neutral-200'
+              isDark ? 'bg-[#0D1B2E] border-sky-900/45' : 'bg-white border-sky-200/80'
             }`}
           >
             <p className="font-serif text-sm">{t.empty}</p>
@@ -479,8 +479,8 @@ export default function HelsinkiLibraryEventsPage({
                   }}
                   className={`rounded-2xl border overflow-hidden flex flex-col justify-between transition-all duration-200 cursor-pointer group hover:-translate-y-1 ${
                     isDark
-                      ? 'bg-[#161523] border-neutral-800/90 hover:border-sky-400/50'
-                      : 'bg-white border-neutral-200/90 hover:border-sky-400 shadow-xs'
+                      ? 'bg-[#0D1B2E] border-sky-900/45 hover:border-sky-400/55'
+                      : 'bg-white border-sky-200/80 hover:border-sky-400 shadow-xs'
                   }`}
                 >
                   <div>
@@ -531,12 +531,12 @@ export default function HelsinkiLibraryEventsPage({
                   <div
                     className={`px-5 py-3.5 border-t flex items-center justify-between gap-3 text-xs font-mono ${
                       isDark
-                        ? 'border-neutral-800 text-neutral-400'
-                        : 'border-neutral-100 text-neutral-600'
+                        ? 'border-sky-900/45 text-slate-400'
+                        : 'border-sky-100 text-slate-600'
                     }`}
                   >
                     <span className="inline-flex items-center gap-1.5 truncate">
-                      <MapPin className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+                      <MapPin className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-sky-400' : 'text-sky-600'}`} />
                       <span className="truncate">{libraryName}</span>
                     </span>
 

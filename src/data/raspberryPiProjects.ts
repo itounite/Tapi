@@ -121,9 +121,9 @@ export const RASPBERRY_PI_PROJECTS: RaspberryPiSectionItem[] = [
     requirementsFi: 'Tietokone tai tabletti (valinnainen verkkokamera tekoälynäölle)',
     needsHardware: false,
     iconType: 'ai',
-    bgGradient: 'from-amber-500/10 to-orange-500/5',
+    bgGradient: 'from-sky-500/10 to-cyan-500/5',
     iconBg: 'bg-[#f77f3a]',
-    borderColor: 'border-amber-500/30'
+    borderColor: 'border-sky-400/35'
   },
   {
     id: 'physical-computing',

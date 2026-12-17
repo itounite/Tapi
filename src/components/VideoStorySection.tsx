@@ -93,8 +93,8 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
       <div
         className={`p-5 sm:p-7 rounded-3xl border transition-all ${
           isDark
-            ? 'bg-[#151221] border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.4)]'
-            : 'bg-white border-neutral-200/90 shadow-xs'
+            ? 'bg-[#0D1B2E] border-sky-900/45 shadow-[0_8px_30px_rgba(0,0,0,0.4)]'
+            : 'bg-white border-sky-200/80 shadow-xs'
         }`}
       >
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
@@ -111,7 +111,7 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
             <h2
               id="learning-philosophy-videos-heading"
               className={`text-2xl sm:text-3xl font-serif font-bold tracking-tight ${
-                isDark ? 'text-neutral-100' : 'text-neutral-900'
+                isDark ? 'text-slate-100' : 'text-slate-900'
               }`}
             >
               {t.title}
@@ -119,7 +119,7 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
 
             <p
               className={`text-xs sm:text-sm font-serif leading-relaxed ${
-                isDark ? 'text-neutral-300' : 'text-neutral-600'
+                isDark ? 'text-slate-300' : 'text-slate-600'
               }`}
             >
               {t.subtitle}
@@ -138,8 +138,8 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
                     aria-label={`Jump to video ${idx + 1}`}
                     className={`w-7 h-7 rounded-lg text-[11px] font-mono font-bold tabular-nums border transition-colors cursor-pointer ${
                       isDark
-                        ? 'border-neutral-700 bg-neutral-900/70 hover:bg-neutral-800 text-neutral-300'
-                        : 'border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-neutral-700'
+                        ? 'border-sky-800/70 bg-[#081322] hover:bg-[#12253E] text-slate-300'
+                        : 'border-sky-200 bg-sky-50/70 hover:bg-sky-100 text-slate-700'
                     }`}
                   >
                     {idx + 1}
@@ -155,9 +155,9 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer border active:scale-95 touch-manipulation ${
                   canScrollLeft
                     ? isDark
-                      ? 'bg-amber-950/60 hover:bg-amber-900/80 border-amber-500/40 text-amber-300 shadow-xs'
-                      : 'bg-white hover:bg-amber-50 border-neutral-300 text-neutral-800 shadow-xs'
-                    : 'opacity-30 cursor-not-allowed border-neutral-700 text-neutral-500'
+                      ? 'bg-sky-950/60 hover:bg-sky-900/80 border-sky-400/40 text-sky-300 shadow-xs'
+                      : 'bg-white hover:bg-sky-50 border-sky-200 text-slate-800 shadow-xs'
+                    : 'opacity-30 cursor-not-allowed border-slate-700 text-slate-500'
                 }`}
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -170,9 +170,9 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer border active:scale-95 touch-manipulation ${
                   canScrollRight
                     ? isDark
-                      ? 'bg-amber-950/60 hover:bg-amber-900/80 border-amber-500/40 text-amber-300 shadow-xs'
-                      : 'bg-white hover:bg-amber-50 border-neutral-300 text-neutral-800 shadow-xs'
-                    : 'opacity-30 cursor-not-allowed border-neutral-700 text-neutral-500'
+                      ? 'bg-sky-950/60 hover:bg-sky-900/80 border-sky-400/40 text-sky-300 shadow-xs'
+                      : 'bg-white hover:bg-sky-50 border-sky-200 text-slate-800 shadow-xs'
+                    : 'opacity-30 cursor-not-allowed border-slate-700 text-slate-500'
                 }`}
               >
                 <ChevronRight className="w-5 h-5" />
@@ -215,8 +215,8 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
               key={story.id}
               className={`w-[88vw] sm:w-[590px] md:w-[660px] shrink-0 snap-start rounded-2xl border p-4 sm:p-5 transition-all duration-300 shadow-xs ${
                 isDark
-                  ? 'bg-[#181524] border-neutral-800 hover:border-amber-500/50'
-                  : 'bg-white border-neutral-200/90 hover:border-amber-300'
+                  ? 'bg-[#0D1B2E] border-sky-900/45 hover:border-sky-400/55'
+                  : 'bg-white border-sky-200/80 hover:border-sky-400'
               }`}
             >
               <div className="grid grid-cols-1 sm:grid-cols-[225px_minmax(0,1fr)] gap-4 sm:gap-5 items-start h-full">
@@ -263,8 +263,8 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
                     <div
                       className={`rounded-xl overflow-hidden border ${
                         isDark
-                          ? 'border-neutral-800 bg-[#12101c]'
-                          : 'border-neutral-200 bg-neutral-50'
+                          ? 'border-sky-900/45 bg-[#081322]'
+                          : 'border-sky-200 bg-sky-50/70'
                       }`}
                     >
                       <img
@@ -277,8 +277,8 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
                         <div
                           className={`px-2.5 py-1.5 text-[10px] font-serif italic border-t leading-snug ${
                             isDark
-                              ? 'border-neutral-800 text-neutral-300'
-                              : 'border-neutral-200/80 text-neutral-600'
+                              ? 'border-sky-900/45 text-slate-300'
+                              : 'border-sky-200/80 text-slate-600'
                           }`}
                         >
                           {localizedScreenshotCaption}
@@ -331,13 +331,13 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
                   <div
                     className={`p-3.5 rounded-xl border text-xs leading-relaxed font-serif space-y-1 flex-1 ${
                       isDark
-                        ? 'bg-[#12101c] border-neutral-800/90 text-neutral-300'
-                        : 'bg-amber-50/50 border-amber-200/70 text-neutral-700'
+                        ? 'bg-[#081322] border-sky-900/45 text-slate-300'
+                        : 'bg-sky-50/70 border-sky-200/80 text-slate-700'
                     }`}
                   >
                     <span
                       className={`text-[10px] font-mono font-bold uppercase tracking-wider block ${
-                        isDark ? 'text-amber-400' : 'text-amber-800'
+                        isDark ? 'text-sky-300' : 'text-sky-800'
                       }`}
                     >
                       {t.synopsisHeader}
@@ -349,11 +349,11 @@ export default function VideoStorySection({ lang, theme = 'light' }: VideoStoryS
                   <div
                     className={`p-2.5 rounded-xl border text-xs flex items-start gap-2 ${
                       isDark
-                        ? 'bg-amber-950/20 border-amber-900/40 text-amber-200/90'
-                        : 'bg-amber-100/40 border-amber-200 text-amber-900'
+                        ? 'bg-sky-950/35 border-sky-800/50 text-sky-100'
+                        : 'bg-sky-100/60 border-sky-200 text-sky-950'
                     }`}
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                    <Sparkles className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${isDark ? 'text-sky-300' : 'text-sky-600'}`} />
                     <div className="space-y-0.5">
                       <span className="font-mono text-[10px] uppercase font-bold block">
                         {t.moralHeader}

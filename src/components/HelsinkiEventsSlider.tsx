@@ -46,8 +46,8 @@ function EventThumb({
       <div
         className={`w-full h-36 sm:h-40 flex flex-col items-center justify-center gap-2 px-4 text-center ${
           isDark
-            ? 'bg-gradient-to-br from-sky-950/90 via-[#1a1a2e] to-slate-900 text-sky-300'
-            : 'bg-gradient-to-br from-sky-50 via-blue-50 to-amber-50 text-sky-800'
+            ? 'bg-gradient-to-br from-sky-950/90 via-[#0D1B2E] to-[#081322] text-sky-300'
+            : 'bg-gradient-to-br from-sky-50 via-blue-50 to-sky-100 text-sky-800'
         }`}
       >
         <BookOpen className="w-7 h-7 opacity-80" />
@@ -197,8 +197,8 @@ export default function HelsinkiEventsSlider({
       aria-labelledby="helsinki-library-events-heading"
       className={`pt-7 pb-7 px-4 sm:px-6 rounded-3xl border transition-colors ${
         isDark
-          ? 'bg-[#11131e] border-sky-900/40 shadow-[0_12px_36px_rgba(0,0,0,0.5)]'
-          : 'bg-[#f8fbff] border-sky-200/80 shadow-sm'
+          ? 'bg-[#0A1728] border-sky-900/45 shadow-[0_12px_36px_rgba(0,0,0,0.5)]'
+          : 'bg-[#EAF2FA]/85 border-sky-200/80 shadow-sm'
       }`}
     >
       {/* Header Row */}
@@ -234,7 +234,7 @@ export default function HelsinkiEventsSlider({
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <div
             className={`inline-flex items-center p-1 rounded-xl border text-xs font-mono ${
-              isDark ? 'bg-[#0b0d15] border-neutral-800' : 'bg-white border-neutral-200'
+              isDark ? 'bg-[#07111E] border-sky-900/45' : 'bg-white border-sky-200'
             }`}
           >
             <button
@@ -324,7 +324,7 @@ export default function HelsinkiEventsSlider({
             <div
               key={item}
               className={`w-[265px] sm:w-[295px] h-[290px] shrink-0 rounded-2xl border animate-pulse ${
-                isDark ? 'bg-[#171928] border-neutral-800' : 'bg-white border-neutral-200'
+                isDark ? 'bg-[#0D1B2E] border-sky-900/45' : 'bg-white border-sky-200/80'
               }`}
             />
           ))}
@@ -332,7 +332,7 @@ export default function HelsinkiEventsSlider({
       ) : error ? (
         <div
           className={`p-6 rounded-2xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
-            isDark ? 'bg-[#161826] border-neutral-800' : 'bg-white border-neutral-200'
+            isDark ? 'bg-[#0D1B2E] border-sky-900/45' : 'bg-white border-sky-200/80'
           }`}
         >
           <p className="text-xs sm:text-sm font-serif">{t.errorTitle}</p>
@@ -342,8 +342,8 @@ export default function HelsinkiEventsSlider({
               onClick={() => loadEvents(true)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border cursor-pointer ${
                 isDark
-                  ? 'border-neutral-700 hover:bg-neutral-800 text-neutral-200'
-                  : 'border-neutral-300 hover:bg-neutral-100 text-neutral-800'
+                  ? 'border-sky-800/70 hover:bg-[#12253E] text-slate-200'
+                  : 'border-sky-200 hover:bg-sky-50 text-slate-800'
               }`}
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -363,7 +363,7 @@ export default function HelsinkiEventsSlider({
       ) : visibleEvents.length === 0 ? (
         <div
           className={`p-6 rounded-2xl border text-center space-y-2 ${
-            isDark ? 'bg-[#161826] border-neutral-800 text-neutral-300' : 'bg-white border-neutral-200 text-neutral-700'
+            isDark ? 'bg-[#0D1B2E] border-sky-900/45 text-slate-300' : 'bg-white border-sky-200/80 text-slate-700'
           }`}
         >
           <p className="text-xs sm:text-sm font-serif">{t.emptyToday}</p>
@@ -396,8 +396,8 @@ export default function HelsinkiEventsSlider({
                 }}
                 className={`w-[265px] sm:w-[295px] shrink-0 snap-start rounded-2xl border overflow-hidden flex flex-col justify-between transition-all duration-200 cursor-pointer group hover:-translate-y-1 ${
                   isDark
-                    ? 'bg-[#171928] border-neutral-800/90 hover:border-sky-400/50'
-                    : 'bg-white border-neutral-200/90 hover:border-sky-400 shadow-xs'
+                    ? 'bg-[#0D1B2E] border-sky-900/45 hover:border-sky-400/55'
+                    : 'bg-white border-sky-200/80 hover:border-sky-400 shadow-xs'
                 }`}
               >
                 <div>
@@ -451,12 +451,12 @@ export default function HelsinkiEventsSlider({
                 <div
                   className={`px-4 py-3 border-t flex items-center justify-between gap-2 text-[11px] font-mono ${
                     isDark
-                      ? 'border-neutral-800 text-neutral-400'
-                      : 'border-neutral-100 text-neutral-600'
+                      ? 'border-sky-900/45 text-slate-400'
+                      : 'border-sky-100 text-slate-600'
                   }`}
                 >
                   <span className="inline-flex items-center gap-1.5 truncate">
-                    <MapPin className="w-3 h-3 shrink-0 text-amber-500" />
+                    <MapPin className={`w-3 h-3 shrink-0 ${isDark ? 'text-sky-400' : 'text-sky-600'}`} />
                     <span className="truncate">{libraryName}</span>
                   </span>
                   <span className={isDark ? 'text-sky-300 shrink-0' : 'text-sky-700 shrink-0'}>

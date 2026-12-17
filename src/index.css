@@ -8,8 +8,8 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: #0d0c13;
-  color: #F5F3EC;
+  background-color: #07111E;
+  color: #EFF6FF;
   transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
@@ -48,13 +48,13 @@ html {
 }
 
 body.theme-light {
-  background-color: #FBF9F6;
-  color: #2E2E2E;
+  background-color: #F3F8FD;
+  color: #0F1F33;
 }
 
 body.theme-dark {
-  background-color: #0d0c13;
-  color: #F5F3EC;
+  background-color: #07111E;
+  color: #EFF6FF;
 }
 
 /* Custom bounce utility classes for extreme cuteness */
@@ -85,29 +85,29 @@ body.theme-dark {
   animation: marquee-scroll 22s linear infinite;
 }
 
-/* Festive Christmas Atmosphere Keyframes */
+/* Nordic Christmas & New Year Snow-Blue Atmosphere Keyframes */
 @keyframes twinkle-bulb {
   0%, 100% {
-    opacity: 0.45;
-    filter: brightness(0.85);
+    opacity: 0.48;
+    filter: brightness(0.88);
     transform: scale(0.92);
   }
   50% {
     opacity: 1;
-    filter: brightness(1.25);
+    filter: brightness(1.28);
     transform: scale(1.08);
   }
 }
 
-@keyframes blink-orange-light {
+@keyframes blink-ice-light {
   0%, 100% {
-    opacity: 0.35;
-    filter: drop-shadow(0 0 1px rgba(251, 191, 36, 0.3));
+    opacity: 0.4;
+    filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.35));
     transform: scale(0.95);
   }
   50% {
     opacity: 0.95;
-    filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.7));
+    filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.8));
     transform: scale(1.08);
   }
 }
@@ -115,12 +115,12 @@ body.theme-dark {
 @keyframes blink-white-light {
   0%, 100% {
     opacity: 0.35;
-    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.3));
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
     transform: scale(0.95);
   }
   50% {
     opacity: 0.95;
-    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
+    filter: drop-shadow(0 0 6px rgba(224, 242, 254, 0.85));
     transform: scale(1.08);
   }
 }
@@ -138,8 +138,8 @@ body.theme-dark {
   animation: twinkle-bulb 3s ease-in-out infinite;
 }
 
-.animate-blink-orange {
-  animation: blink-orange-light 2.6s ease-in-out infinite;
+.animate-blink-ice {
+  animation: blink-ice-light 2.6s ease-in-out infinite;
 }
 
 .animate-blink-white {
@@ -150,18 +150,18 @@ body.theme-dark {
   animation: sway-gentle 4s ease-in-out infinite;
 }
 
-/* Polished scrollbars for the store blocks and custom lists */
+/* Crisp Nordic snow-blue scrollbars */
 ::-webkit-scrollbar {
   width: 6.5px;
   height: 6.5px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFF9E6;
+  background: #EAF2FA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #f43f5e;
+  background: #0284C7;
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #be185d;
+  background: #0369A1;
 }

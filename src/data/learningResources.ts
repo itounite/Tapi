@@ -65,7 +65,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     pricingEn: '100% Free Non-Profit',
     pricingFi: 'Täysin ilmainen',
     iconName: 'code',
-    themeColor: 'from-amber-500/20 to-orange-500/10 border-amber-500/40 text-amber-400'
+    themeColor: 'from-sky-500/20 to-blue-500/10 border-sky-500/40 text-sky-400'
   },
   {
     id: 'scratch',
@@ -98,7 +98,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     pricingEn: '100% Free (MIT)',
     pricingFi: 'Täysin ilmainen (MIT)',
     iconName: 'sparkles',
-    themeColor: 'from-orange-500/20 to-amber-500/10 border-orange-500/40 text-orange-400'
+    themeColor: 'from-cyan-500/20 to-sky-500/10 border-cyan-500/40 text-cyan-400'
   },
   {
     id: 'mit-app-inventor',
@@ -265,7 +265,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     pricingEn: '100% Free Open Access',
     pricingFi: 'Täysin ilmainen avoin lähde',
     iconName: 'book-open',
-    themeColor: 'from-amber-500/20 to-yellow-500/10 border-amber-500/40 text-amber-300'
+    themeColor: 'from-sky-500/20 to-teal-500/10 border-sky-400/40 text-sky-300'
   },
   {
     id: 'readtheory',
@@ -331,7 +331,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     pricingEn: '100% Free Non-Profit',
     pricingFi: 'Täysin ilmainen järjestö',
     iconName: 'globe',
-    themeColor: 'from-rose-500/20 to-orange-500/10 border-rose-500/40 text-rose-400'
+    themeColor: 'from-rose-500/20 to-sky-500/10 border-rose-500/40 text-rose-400'
   },
 
   // --- MATHS, ENGLISH AND SCIENCE ---

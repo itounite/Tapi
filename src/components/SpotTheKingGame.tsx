@@ -145,16 +145,16 @@ export default function SpotTheKingGame(props: SpotTheKingGameProps) {
   };
 
   return (
-    <div id="game-playground" className="max-w-4xl mx-auto bg-amber-50/70 border-4 border-amber-200 rounded-3xl p-6 shadow-xl relative overflow-hidden">
+    <div id="game-playground" className="max-w-4xl mx-auto bg-sky-50/85 border-4 border-sky-200 rounded-3xl p-6 shadow-xl relative overflow-hidden">
       {/* Decorative floating top elements */}
-      <div className="absolute top-0 left-0 right-0 h-3 bg-amber-200" />
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 border-b border-amber-200/50 pb-4">
+      <div className="absolute top-0 left-0 right-0 h-3 bg-sky-200" />
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 border-b border-sky-200/60 pb-4">
         <div>
-          <h3 className="text-2xl font-bold text-neutral-800 flex items-center gap-2 font-display">
+          <h3 className="text-2xl font-bold text-slate-800 flex items-center gap-2 font-display">
             <span className="text-3xl animate-bounce">{isPlaying ? '🔍' : '👑'}</span>
             {lang === 'en' ? 'Spot King Tapioca!' : '大量発生！たぴおか王を探せ！'}
           </h3>
-          <p className="text-sm text-neutral-500 mt-1 max-w-lg">
+          <p className="text-sm text-slate-500 mt-1 max-w-lg">
             {lang === 'en' 
               ? 'Click the REAL King Tapioca! Fakes have wrong bowties or crown letters (like 国, 玉, 土, 主). Hurry, time is ticking!'
               : '大量のたぴおかの中に「たぴおか王」が1人だけ隠れているタピ！王冠に「王」の文字、赤い蝶ネクタイがあるのが本物タピ。'}
@@ -163,24 +163,24 @@ export default function SpotTheKingGame(props: SpotTheKingGameProps) {
 
         {/* High Score / Stats */}
         <div className="flex items-center gap-4">
-          <div className="bg-white border-2 border-amber-200 px-4 py-2 rounded-2xl flex items-center gap-2 shadow-sm">
-            <Trophy className="w-5 h-5 text-yellow-500 fill-current" />
+          <div className="bg-white border-2 border-sky-200 px-4 py-2 rounded-2xl flex items-center gap-2 shadow-sm">
+            <Trophy className="w-5 h-5 text-sky-500 fill-current" />
             <div className="text-left">
-              <div className="text-[9px] text-neutral-400 uppercase font-mono tracking-wider">High Score</div>
-              <div className="text-lg font-bold text-neutral-800">{highScore}</div>
+              <div className="text-[9px] text-slate-400 uppercase font-mono tracking-wider">High Score</div>
+              <div className="text-lg font-bold text-slate-800">{highScore}</div>
             </div>
           </div>
-          <div className="bg-white border-2 border-amber-200 px-4 py-2 rounded-2xl flex items-center gap-2 shadow-sm">
-            <Zap className="w-5 h-5 text-amber-500 fill-current" />
+          <div className="bg-white border-2 border-sky-200 px-4 py-2 rounded-2xl flex items-center gap-2 shadow-sm">
+            <Zap className="w-5 h-5 text-sky-600 fill-current" />
             <div className="text-left">
-              <div className="text-[9px] text-neutral-400 uppercase font-mono tracking-wider">Score</div>
-              <div className="text-lg font-bold text-amber-600">{score}</div>
+              <div className="text-[9px] text-slate-400 uppercase font-mono tracking-wider">Score</div>
+              <div className="text-lg font-bold text-sky-700">{score}</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="relative min-h-[380px] flex items-center justify-center bg-white rounded-2xl border-2 border-amber-100 p-4">
+      <div className="relative min-h-[380px] flex items-center justify-center bg-white rounded-2xl border-2 border-sky-100 p-4">
         <AnimatePresence mode="wait">
           {!isPlaying ? (
             <motion.div 
@@ -222,14 +222,14 @@ export default function SpotTheKingGame(props: SpotTheKingGameProps) {
               </p>
 
               {timeLeft === 0 && score > 0 && score >= highScore && (
-                <div className="mt-4 bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-xs font-bold font-mono">
+                <div className="mt-4 bg-sky-100 text-sky-800 px-4 py-1.5 rounded-full text-xs font-bold font-mono">
                   🎉 NEW HIGH SCORE! 新記録樹立！
                 </div>
               )}
 
               <button
                 onClick={startGame}
-                className="mt-6 font-display flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 text-base"
+                className="mt-6 font-display flex items-center gap-2 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 text-base cursor-pointer"
               >
                 <Play className="w-5 h-5 fill-current" />
                 {timeLeft === 0 
@@ -269,7 +269,7 @@ export default function SpotTheKingGame(props: SpotTheKingGameProps) {
               </div>
 
               {/* Central Grid */}
-              <div className="grid grid-cols-5 sm:grid-cols-7 gap-3 py-2 px-1 border-t border-b border-dashed border-amber-100 relative">
+              <div className="grid grid-cols-5 sm:grid-cols-7 gap-3 py-2 px-1 border-t border-b border-dashed border-sky-200 relative">
                 {/* Score popups overlay */}
                 <AnimatePresence>
                   {showFeedback === 'success' && (

@@ -225,7 +225,7 @@ export default function LearningPage({
 
   return (
     <div className={`min-h-screen py-8 sm:py-14 px-4 sm:px-8 transition-colors ${
-      isDark ? 'bg-[#0d0c14] text-[#F5F3EC]' : 'bg-[#FBF9F6] text-[#2E2E2E]'
+      isDark ? 'bg-[#07111E] text-[#EFF6FF]' : 'bg-[#F3F8FD] text-[#0F1F33]'
     }`}>
       <div className={`${activeSection === 'curated' ? 'max-w-7xl' : 'max-w-6xl'} mx-auto space-y-10 sm:space-y-12`}>
 
@@ -234,7 +234,7 @@ export default function LearningPage({
           <button
             onClick={() => onNavigate('/')}
             className={`inline-flex items-center gap-2 text-xs font-mono tracking-wider transition-colors cursor-pointer group ${
-              isDark ? 'text-amber-400 hover:text-amber-300' : 'text-neutral-600 hover:text-neutral-950'
+              isDark ? 'text-sky-300 hover:text-sky-200' : 'text-slate-600 hover:text-slate-950'
             }`}
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
@@ -247,9 +247,9 @@ export default function LearningPage({
           {/* Subtle Category Pill Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-[11px] font-mono tracking-widest uppercase transition-colors shadow-xs"
             style={{
-              borderColor: isDark ? 'rgba(245, 158, 11, 0.4)' : 'rgba(217, 119, 6, 0.3)',
-              backgroundColor: isDark ? 'rgba(245, 158, 11, 0.1)' : 'rgba(254, 243, 199, 0.6)',
-              color: isDark ? '#FCD34D' : '#92400E'
+              borderColor: isDark ? 'rgba(56, 189, 248, 0.4)' : 'rgba(2, 132, 199, 0.3)',
+              backgroundColor: isDark ? 'rgba(56, 189, 248, 0.1)' : 'rgba(224, 242, 254, 0.7)',
+              color: isDark ? '#7DD3FC' : '#0369A1'
             }}
           >
             <GraduationCap className="w-3.5 h-3.5" />
@@ -258,14 +258,14 @@ export default function LearningPage({
 
           {/* Page Heading */}
           <h1 className={`text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight leading-tight ${
-            isDark ? 'text-neutral-100' : 'text-neutral-900'
+            isDark ? 'text-slate-100' : 'text-slate-900'
           }`}>
             {t.heroTitle}
           </h1>
 
           {/* Subtitle */}
           <p className={`text-sm sm:text-base leading-relaxed font-serif max-w-2xl mx-auto ${
-            isDark ? 'text-neutral-300' : 'text-neutral-600'
+            isDark ? 'text-slate-300' : 'text-slate-600'
           }`}>
             {t.heroSubtitle}
           </p>
@@ -277,8 +277,8 @@ export default function LearningPage({
               aria-label="Learning Subsections"
               className={`inline-flex items-center gap-1.5 p-1.5 rounded-2xl border ${
                 isDark
-                  ? 'bg-[#14121e] border-neutral-800'
-                  : 'bg-white border-neutral-200/90 shadow-xs'
+                  ? 'bg-[#0A1728] border-sky-900/45'
+                  : 'bg-white border-sky-200/80 shadow-xs'
               }`}
             >
               <button
@@ -289,11 +289,11 @@ export default function LearningPage({
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer min-h-[42px] whitespace-nowrap ${
                   activeSection === 'curated'
                     ? isDark
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                      : 'bg-neutral-900 text-white shadow-xs'
+                      ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40'
+                      : 'bg-sky-700 text-white shadow-xs'
                     : isDark
-                    ? 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/60'
-                    : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100'
+                    ? 'text-slate-400 hover:text-slate-200 hover:bg-sky-900/35'
+                    : 'text-slate-600 hover:text-slate-950 hover:bg-sky-50'
                 }`}
               >
                 <Compass className="w-4 h-4 shrink-0" />
@@ -351,23 +351,23 @@ export default function LearningPage({
               <div
                 className={`p-4 sm:p-5 rounded-2xl border space-y-4 transition-colors ${
                   isDark
-                    ? 'bg-[#13111c] border-neutral-800/90 shadow-[0_8px_24px_rgba(0,0,0,0.45)]'
-                    : 'bg-white border-neutral-200/90 shadow-xs'
+                    ? 'bg-[#0D1B2E] border-sky-900/45 shadow-[0_8px_24px_rgba(0,0,0,0.45)]'
+                    : 'bg-white border-sky-200/80 shadow-xs'
                 }`}
               >
                 {/* Index Header */}
                 <div className={`flex items-center justify-between gap-2 pb-3 border-b ${
-                  isDark ? 'border-neutral-800' : 'border-neutral-100'
+                  isDark ? 'border-sky-900/45' : 'border-sky-100'
                 }`}>
                   <div className="flex items-center gap-2">
-                    <List className={`w-4 h-4 shrink-0 ${isDark ? 'text-amber-400' : 'text-amber-700'}`} />
+                    <List className={`w-4 h-4 shrink-0 ${isDark ? 'text-sky-300' : 'text-sky-700'}`} />
                     <span className={`text-[11px] font-mono font-bold tracking-widest uppercase ${
-                      isDark ? 'text-neutral-200' : 'text-neutral-800'
+                      isDark ? 'text-slate-100' : 'text-slate-800'
                     }`}>
                       {lang === 'fi' ? 'HAKEMISTO' : lang === 'en' ? 'SECTION INDEX' : 'セクション目次'}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono tabular-nums text-neutral-400">
+                  <span className="text-[11px] font-mono tabular-nums text-slate-400">
                     6 {lang === 'fi' ? 'osiota' : lang === 'en' ? 'sections' : '章'}
                   </span>
                 </div>
@@ -375,7 +375,7 @@ export default function LearningPage({
                 {/* Quick Search Box inside Index */}
                 <div className="space-y-1.5">
                   <div className="relative">
-                    <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
+                    <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     <input
                       type="text"
                       value={searchQuery}
@@ -389,8 +389,8 @@ export default function LearningPage({
                       }
                       className={`w-full pl-8 pr-7 py-2 rounded-xl text-[11px] font-mono border transition-all outline-hidden ${
                         isDark
-                          ? 'bg-[#0e0c16] border-neutral-800 text-neutral-100 placeholder-neutral-500 focus:border-amber-500/60'
-                          : 'bg-neutral-50 border-neutral-200 text-neutral-900 placeholder-neutral-400 focus:border-amber-600'
+                          ? 'bg-[#081322] border-sky-900/45 text-slate-100 placeholder-slate-500 focus:border-sky-400/60'
+                          : 'bg-sky-50/70 border-sky-200 text-slate-900 placeholder-slate-400 focus:border-sky-600'
                       }`}
                     />
                     {searchQuery && (
@@ -398,7 +398,7 @@ export default function LearningPage({
                         type="button"
                         onClick={() => setSearchQuery('')}
                         aria-label="Clear search"
-                        className="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-mono text-neutral-400 hover:text-neutral-200 cursor-pointer"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-mono text-slate-400 hover:text-slate-200 cursor-pointer"
                       >
                         ✕
                       </button>
@@ -411,8 +411,8 @@ export default function LearningPage({
                       onClick={() => scrollToSection('open-platforms')}
                       className={`w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold flex items-center justify-between transition-colors cursor-pointer ${
                         isDark
-                          ? 'bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
-                          : 'bg-amber-50 text-amber-900 hover:bg-amber-100'
+                          ? 'bg-sky-500/15 text-sky-300 hover:bg-sky-500/25'
+                          : 'bg-sky-50 text-sky-900 hover:bg-sky-100'
                       }`}
                     >
                       <span>
@@ -443,20 +443,20 @@ export default function LearningPage({
                         className={`w-full text-left px-3 py-2.5 rounded-xl flex items-start gap-2.5 text-xs transition-all cursor-pointer min-h-[42px] ${
                           isActive
                             ? isDark
-                              ? 'bg-amber-500/15 text-amber-300 border border-amber-500/35 font-semibold'
-                              : 'bg-amber-50 text-amber-950 border border-amber-300/80 font-semibold'
+                              ? 'bg-sky-500/15 text-sky-200 border border-sky-400/40 font-semibold'
+                              : 'bg-sky-50 text-sky-950 border border-sky-300/80 font-semibold'
                             : isDark
-                            ? 'text-neutral-300 hover:bg-neutral-800/70 hover:text-neutral-100 border border-transparent'
-                            : 'text-neutral-700 hover:bg-neutral-100/80 hover:text-neutral-950 border border-transparent'
+                            ? 'text-slate-300 hover:bg-sky-900/35 hover:text-slate-100 border border-transparent'
+                            : 'text-slate-700 hover:bg-sky-50/80 hover:text-slate-950 border border-transparent'
                         }`}
                       >
                         <span
                           className={`font-mono text-[10px] font-bold tabular-nums mt-0.5 shrink-0 ${
                             isActive
                               ? isDark
-                                ? 'text-amber-300'
-                                : 'text-amber-700'
-                              : 'text-neutral-400'
+                                ? 'text-sky-300'
+                                : 'text-sky-700'
+                              : 'text-slate-400'
                           }`}
                         >
                           {sec.num}
@@ -465,9 +465,9 @@ export default function LearningPage({
                           className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
                             isActive
                               ? isDark
-                                ? 'text-amber-300'
-                                : 'text-amber-700'
-                              : 'text-neutral-400'
+                                ? 'text-sky-300'
+                                : 'text-sky-700'
+                              : 'text-slate-400'
                           }`}
                         />
                         <span className="font-serif leading-snug">{label}</span>
@@ -477,7 +477,7 @@ export default function LearningPage({
                 </nav>
 
                 {/* Quick Switch to BioBuilder Game */}
-                <div className={`pt-3 border-t ${isDark ? 'border-neutral-800' : 'border-neutral-100'}`}>
+                <div className={`pt-3 border-t ${isDark ? 'border-sky-900/45' : 'border-sky-100'}`}>
                   <button
                     type="button"
                     onClick={() => onNavigate('/learning/biobuilder')}
@@ -523,12 +523,12 @@ export default function LearningPage({
               {/* 03 · Open Learning Platforms */}
               <div id="open-platforms" className="scroll-mt-24 space-y-8">
                 {/* Open Learning Platforms Section Header */}
-                <div className="pt-8 border-t border-neutral-800/40 text-center space-y-2 max-w-2xl mx-auto">
+                <div className={`pt-8 border-t text-center space-y-2 max-w-2xl mx-auto ${isDark ? 'border-sky-900/45' : 'border-sky-200/70'}`}>
           <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border text-[11px] font-mono tracking-widest uppercase"
             style={{
-              borderColor: isDark ? 'rgba(245, 158, 11, 0.4)' : 'rgba(217, 119, 6, 0.3)',
-              backgroundColor: isDark ? 'rgba(245, 158, 11, 0.1)' : 'rgba(254, 243, 199, 0.6)',
-              color: isDark ? '#FCD34D' : '#92400E'
+              borderColor: isDark ? 'rgba(56, 189, 248, 0.4)' : 'rgba(2, 132, 199, 0.3)',
+              backgroundColor: isDark ? 'rgba(56, 189, 248, 0.1)' : 'rgba(224, 242, 254, 0.7)',
+              color: isDark ? '#7DD3FC' : '#0369A1'
             }}
           >
             <Compass className="w-3.5 h-3.5" />
@@ -540,7 +540,7 @@ export default function LearningPage({
                 : '厳選オープン学習プラットフォーム'}
             </span>
           </div>
-          <p className={`text-xs sm:text-sm font-serif ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+          <p className={`text-xs sm:text-sm font-serif ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
             {lang === 'fi'
               ? 'Koodaus, lukutaito, matematiikka ja luonnontieteet'
               : lang === 'en'
@@ -555,15 +555,15 @@ export default function LearningPage({
             
             {/* Category Filter Pills */}
             <div className={`flex items-center gap-1.5 p-1 rounded-xl border text-xs font-mono overflow-x-auto no-scrollbar touch-momentum shrink-0 max-w-full ${
-              isDark ? 'bg-[#14121e] border-neutral-800' : 'bg-neutral-100 border-neutral-200'
+              isDark ? 'bg-[#0A1728] border-sky-900/45' : 'bg-sky-100/70 border-sky-200'
             }`}>
               <button
                 type="button"
                 onClick={() => setSelectedCategory('all')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-medium whitespace-nowrap min-h-[36px] flex items-center touch-manipulation active:scale-95 ${
                   selectedCategory === 'all'
-                    ? (isDark ? 'bg-amber-500/25 text-amber-300 font-bold border border-amber-500/40' : 'bg-white text-neutral-900 shadow-xs font-bold')
-                    : (isDark ? 'text-neutral-400 hover:text-neutral-200' : 'text-neutral-600 hover:text-neutral-900')
+                    ? (isDark ? 'bg-sky-500/25 text-sky-200 font-bold border border-sky-400/45' : 'bg-white text-sky-950 shadow-xs font-bold')
+                    : (isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900')
                 }`}
               >
                 {t.allTab} ({counts.all})
@@ -574,8 +574,8 @@ export default function LearningPage({
                 onClick={() => setSelectedCategory('coding')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-medium flex items-center gap-1.5 whitespace-nowrap min-h-[36px] touch-manipulation active:scale-95 ${
                   selectedCategory === 'coding'
-                    ? (isDark ? 'bg-amber-500/25 text-amber-300 font-bold border border-amber-500/40' : 'bg-white text-neutral-900 shadow-xs font-bold')
-                    : (isDark ? 'text-neutral-400 hover:text-neutral-200' : 'text-neutral-600 hover:text-neutral-900')
+                    ? (isDark ? 'bg-sky-500/25 text-sky-200 font-bold border border-sky-400/45' : 'bg-white text-sky-950 shadow-xs font-bold')
+                    : (isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900')
                 }`}
               >
                 <Code className="w-3.5 h-3.5" />
@@ -587,8 +587,8 @@ export default function LearningPage({
                 onClick={() => setSelectedCategory('reading')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-medium flex items-center gap-1.5 whitespace-nowrap min-h-[36px] touch-manipulation active:scale-95 ${
                   selectedCategory === 'reading'
-                    ? (isDark ? 'bg-amber-500/25 text-amber-300 font-bold border border-amber-500/40' : 'bg-white text-neutral-900 shadow-xs font-bold')
-                    : (isDark ? 'text-neutral-400 hover:text-neutral-200' : 'text-neutral-600 hover:text-neutral-900')
+                    ? (isDark ? 'bg-sky-500/25 text-sky-200 font-bold border border-sky-400/45' : 'bg-white text-sky-950 shadow-xs font-bold')
+                    : (isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900')
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -600,8 +600,8 @@ export default function LearningPage({
                 onClick={() => setSelectedCategory('stem')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer font-medium flex items-center gap-1.5 whitespace-nowrap min-h-[36px] touch-manipulation active:scale-95 ${
                   selectedCategory === 'stem'
-                    ? (isDark ? 'bg-amber-500/25 text-amber-300 font-bold border border-amber-500/40' : 'bg-white text-neutral-900 shadow-xs font-bold')
-                    : (isDark ? 'text-neutral-400 hover:text-neutral-200' : 'text-neutral-600 hover:text-neutral-900')
+                    ? (isDark ? 'bg-sky-500/25 text-sky-200 font-bold border border-sky-400/45' : 'bg-white text-sky-950 shadow-xs font-bold')
+                    : (isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900')
                 }`}
               >
                 <Atom className="w-3.5 h-3.5" />
@@ -611,7 +611,7 @@ export default function LearningPage({
 
             {/* Search Input */}
             <div className="relative min-w-[260px] sm:w-72">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
@@ -619,15 +619,15 @@ export default function LearningPage({
                 placeholder={t.searchPlaceholder}
                 className={`w-full pl-9 pr-8 py-2 rounded-xl text-xs font-mono border transition-all outline-hidden ${
                   isDark
-                    ? 'bg-[#14121e] border-neutral-800 text-neutral-100 placeholder-neutral-500 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30'
-                    : 'bg-white border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:border-amber-600 focus:ring-1 focus:ring-amber-600/20'
+                    ? 'bg-[#0A1728] border-sky-900/45 text-slate-100 placeholder-slate-500 focus:border-sky-400/60 focus:ring-1 focus:ring-sky-400/30'
+                    : 'bg-white border-sky-200 text-slate-900 placeholder-slate-400 focus:border-sky-600 focus:ring-1 focus:ring-sky-600/20'
                 }`}
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-neutral-400 hover:text-neutral-200 cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 hover:text-slate-200 cursor-pointer"
                 >
                   ✕
                 </button>
@@ -659,8 +659,8 @@ export default function LearningPage({
                   transition={{ duration: 0.35, delay: index * 0.04 }}
                   className={`relative rounded-2xl border p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1 ${
                     isDark
-                      ? 'bg-[#151322] border-neutral-800/90 hover:border-amber-500/50 hover:shadow-[0_12px_36px_rgba(0,0,0,0.5)]'
-                      : 'bg-white border-neutral-200/90 hover:border-amber-400 hover:shadow-[0_12px_28px_rgba(245,158,11,0.12)]'
+                      ? 'bg-[#0D1B2E] border-sky-900/45 hover:border-sky-400/55 hover:shadow-[0_12px_36px_rgba(0,0,0,0.5)]'
+                      : 'bg-white border-sky-200/80 hover:border-sky-400 hover:shadow-[0_12px_28px_rgba(2,132,199,0.12)]'
                   }`}
                 >
                   {/* Card Header Top Row */}
@@ -670,19 +670,21 @@ export default function LearningPage({
                       <div className="flex items-center gap-3">
                         <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border transition-transform group-hover:scale-105 ${
                           isDark 
-                            ? 'bg-neutral-900/90 border-neutral-700/80 text-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.15)]' 
-                            : 'bg-amber-50 border-amber-200 text-amber-700'
+                            ? 'bg-[#081322] border-sky-800/70 text-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.15)]' 
+                            : 'bg-sky-50 border-sky-200 text-sky-700'
                         }`}>
                           {renderIcon(res.iconName)}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-semibold tracking-wider text-amber-500">
+                            <span className={`font-mono text-xs font-semibold tracking-wider ${
+                              isDark ? 'text-sky-400' : 'text-sky-600'
+                            }`}>
                               {res.domain}
                             </span>
                           </div>
-                          <h2 className={`font-serif text-lg sm:text-xl font-bold tracking-tight leading-snug group-hover:text-amber-500 transition-colors ${
-                            isDark ? 'text-neutral-100' : 'text-neutral-900'
+                          <h2 className={`font-serif text-lg sm:text-xl font-bold tracking-tight leading-snug transition-colors ${
+                            isDark ? 'text-slate-100 group-hover:text-sky-300' : 'text-slate-900 group-hover:text-sky-700'
                           }`}>
                             {res.name}
                           </h2>
@@ -702,9 +704,9 @@ export default function LearningPage({
                     {/* Category & Feature Badge */}
                     <div className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border"
                       style={{
-                        borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.08)',
-                        backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0, 0, 0, 0.02)',
-                        color: isDark ? '#E2E8F0' : '#475569'
+                        borderColor: isDark ? 'rgba(186, 230, 253, 0.16)' : 'rgba(2, 132, 199, 0.15)',
+                        backgroundColor: isDark ? 'rgba(56, 189, 248, 0.05)' : 'rgba(224, 242, 254, 0.35)',
+                        color: isDark ? '#E2E8F0' : '#334155'
                       }}
                     >
                       {localizedBadge}
@@ -712,24 +714,24 @@ export default function LearningPage({
 
                     {/* Tagline */}
                     <p className={`font-serif text-xs sm:text-sm font-medium leading-snug ${
-                      isDark ? 'text-amber-200/90' : 'text-amber-900'
+                      isDark ? 'text-sky-200/90' : 'text-sky-900'
                     }`}>
                       {localizedTagline}
                     </p>
 
                     {/* Long Description */}
                     <p className={`font-serif text-xs leading-relaxed ${
-                      isDark ? 'text-neutral-300' : 'text-neutral-600'
+                      isDark ? 'text-slate-300' : 'text-slate-600'
                     }`}>
                       {localizedDesc}
                     </p>
 
                     {/* Target Age / Level Badge */}
                     <div className={`p-2.5 rounded-xl border flex items-center gap-2 text-xs font-mono ${
-                      isDark ? 'bg-neutral-900/60 border-neutral-800/80 text-neutral-300' : 'bg-neutral-50 border-neutral-200 text-neutral-700'
+                      isDark ? 'bg-[#081322]/80 border-sky-900/45 text-slate-300' : 'bg-sky-50/60 border-sky-200/80 text-slate-700'
                     }`}>
-                      <Compass className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                      <span className="text-[10px] uppercase font-bold text-neutral-400">
+                      <Compass className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-sky-400' : 'text-sky-600'}`} />
+                      <span className="text-[10px] uppercase font-bold text-slate-400">
                         {t.recommendedLevel}:
                       </span>
                       <span className="truncate">{localizedLevel}</span>
@@ -737,7 +739,7 @@ export default function LearningPage({
 
                     {/* Key Subjects Pills */}
                     <div className="space-y-1.5 pt-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
                         {t.subjectsHeading}
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -746,8 +748,8 @@ export default function LearningPage({
                             key={sIdx}
                             className={`text-[10px] font-mono px-2 py-0.5 rounded-md transition-colors ${
                               isDark 
-                                ? 'bg-neutral-800/80 text-neutral-300 border border-neutral-700/60' 
-                                : 'bg-neutral-100 text-neutral-700 border border-neutral-200'
+                                ? 'bg-sky-950/60 text-slate-300 border border-sky-900/50' 
+                                : 'bg-sky-50 text-slate-700 border border-sky-200/80'
                             }`}
                           >
                             #{subject}
@@ -758,14 +760,14 @@ export default function LearningPage({
 
                     {/* Highlights List */}
                     <div className="space-y-1 pt-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
                         {t.highlightsHeading}
                       </span>
                       <ul className="space-y-1 text-xs font-serif">
                         {localizedHighlights.map((hl, hIdx) => (
                           <li key={hIdx} className="flex items-center gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                            <span className={isDark ? 'text-neutral-300' : 'text-neutral-700'}>
+                            <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-sky-400' : 'text-sky-600'}`} />
+                            <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>
                               {hl}
                             </span>
                           </li>
@@ -776,9 +778,9 @@ export default function LearningPage({
 
                   {/* Card Footer Actions */}
                   <div className={`mt-6 pt-4 border-t flex items-center justify-between gap-3 ${
-                    isDark ? 'border-neutral-800' : 'border-neutral-100'
+                    isDark ? 'border-sky-900/45' : 'border-sky-100'
                   }`}>
-                    <span className="font-mono text-[11px] text-neutral-400 truncate">
+                    <span className="font-mono text-[11px] text-slate-400 truncate">
                       {res.domain}
                     </span>
 
@@ -788,8 +790,8 @@ export default function LearningPage({
                       rel="noreferrer noopener"
                       className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all shadow-xs cursor-pointer group/btn ${
                         isDark
-                          ? 'bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/40 text-amber-300 hover:shadow-[0_0_16px_rgba(245,158,11,0.25)]'
-                          : 'bg-amber-600 hover:bg-amber-700 text-white shadow-xs'
+                          ? 'bg-sky-400/20 hover:bg-sky-400/35 border border-sky-400/40 text-sky-200 hover:shadow-[0_0_16px_rgba(56,189,248,0.25)]'
+                          : 'bg-sky-700 hover:bg-sky-800 text-white shadow-xs'
                       }`}
                     >
                       <span>{t.visitSite}</span>
@@ -805,13 +807,13 @@ export default function LearningPage({
         {/* Empty Search State */}
         {filteredResources.length === 0 && (
           <div className={`text-center py-16 px-6 max-w-md mx-auto rounded-2xl border space-y-3 ${
-            isDark ? 'bg-[#14121e] border-neutral-800' : 'bg-white border-neutral-200'
+            isDark ? 'bg-[#0D1B2E] border-sky-900/45' : 'bg-white border-sky-200'
           }`}>
-            <Search className="w-8 h-8 text-neutral-400 mx-auto" />
-            <h3 className={`font-serif text-lg font-bold ${isDark ? 'text-neutral-100' : 'text-neutral-900'}`}>
+            <Search className="w-8 h-8 text-slate-400 mx-auto" />
+            <h3 className={`font-serif text-lg font-bold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
               {t.noResultsTitle}
             </h3>
-            <p className="font-serif text-xs text-neutral-400">
+            <p className="font-serif text-xs text-slate-400">
               {t.noResultsDesc}
             </p>
             <button
@@ -821,7 +823,7 @@ export default function LearningPage({
                 setSelectedCategory('all');
               }}
               className={`mt-2 px-4 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer ${
-                isDark ? 'bg-amber-950/60 text-amber-300 border border-amber-500/30' : 'bg-amber-100 text-amber-900'
+                isDark ? 'bg-sky-950/60 text-sky-300 border border-sky-400/35' : 'bg-sky-100 text-sky-900'
               }`}
             >
               {t.clearSearch}
@@ -843,10 +845,10 @@ export default function LearningPage({
 
               {/* Bottom Navigation Prompt */}
               <div className={`p-6 sm:p-8 rounded-2xl border text-center max-w-2xl mx-auto space-y-4 ${
-                isDark ? 'bg-[#14121e] border-neutral-800' : 'bg-white border-neutral-200'
+                isDark ? 'bg-[#0D1B2E] border-sky-900/45' : 'bg-white border-sky-200'
               }`}>
                 <h3 className={`font-serif text-base sm:text-lg font-bold ${
-                  isDark ? 'text-neutral-100' : 'text-neutral-900'
+                  isDark ? 'text-slate-100' : 'text-slate-900'
                 }`}>
                   {lang === 'fi' 
                     ? 'Haluatko lukea lisää Yoshi Tsuijin tarinoita ja luovuutta?' 
@@ -859,8 +861,8 @@ export default function LearningPage({
                     onClick={() => onNavigate('/')}
                     className={`px-4 py-2 rounded-xl text-xs font-mono font-medium transition-colors cursor-pointer border ${
                       isDark 
-                        ? 'border-neutral-700 bg-neutral-800/80 hover:bg-neutral-700 text-neutral-200' 
-                        : 'border-neutral-300 bg-neutral-100 hover:bg-neutral-200 text-neutral-800'
+                        ? 'border-sky-800/70 bg-[#081322] hover:bg-[#12253E] text-slate-200' 
+                        : 'border-sky-200 bg-sky-50 hover:bg-sky-100 text-slate-800'
                     }`}
                   >
                     {t.backHome}
@@ -869,8 +871,8 @@ export default function LearningPage({
                     onClick={() => onNavigate('/essays')}
                     className={`px-4 py-2 rounded-xl text-xs font-mono font-medium transition-colors cursor-pointer ${
                       isDark 
-                        ? 'bg-amber-500/25 text-amber-300 border border-amber-500/40 hover:bg-amber-500/40' 
-                        : 'bg-amber-600 text-white hover:bg-amber-700'
+                        ? 'bg-sky-400 text-slate-950 font-bold hover:bg-sky-300' 
+                        : 'bg-sky-700 text-white font-bold hover:bg-sky-800'
                     }`}
                   >
                     {lang === 'fi' ? 'Lue esseitä' : lang === 'en' ? 'Read Essays' : 'エッセイ・文集へ'}

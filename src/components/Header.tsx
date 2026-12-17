@@ -75,8 +75,8 @@ export default function Header({
       style={{ paddingTop: 'max(env(safe-area-inset-top, 0px), 0.625rem)' }}
       className={`border-b sticky top-0 z-40 px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 transition-colors backdrop-blur-md ${
       isDark 
-        ? 'bg-[#0e0d16]/95 border-neutral-800/80 text-neutral-100' 
-        : 'bg-[#FBF9F6]/95 border-neutral-200/90 text-neutral-900'
+        ? 'bg-[#081526]/95 border-sky-900/45 text-slate-100' 
+        : 'bg-[#F3F8FD]/95 border-sky-200/80 text-slate-900'
     }`}>
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
         
@@ -98,46 +98,46 @@ export default function Header({
             />
           </div>
 
-          {/* Clean TAPI [Subtle Christmas Tree] LIFE Brand Title */}
+          {/* Clean TAPI [Subtle Nordic Christmas Tree] LIFE Brand Title */}
           <div className="flex items-center gap-1.5">
             <span className={`font-serif tracking-widest text-base sm:text-lg font-bold uppercase leading-none transition-colors ${
-              isDark ? 'text-neutral-100 group-hover:text-amber-400' : 'text-neutral-900 group-hover:text-amber-800'
+              isDark ? 'text-slate-100 group-hover:text-sky-300' : 'text-slate-900 group-hover:text-sky-700'
             }`}>
               TAPI
             </span>
 
-            {/* Subtle Christmas Pine Tree with Star between TAPI and LIFE */}
+            {/* Subtle Nordic Christmas Pine Tree with Frost Star between TAPI and LIFE */}
             <div 
               className="inline-flex items-center justify-center self-center" 
-              title="Happy Holidays & Seasons Greetings! 🎄"
+              title="Happy Holidays & New Year Greetings! ❄️🎄"
             >
               <svg 
                 viewBox="0 0 24 24" 
-                className="w-5 h-5 sm:w-5.5 sm:h-5.5 transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_0_6px_rgba(252,211,77,0.7)]"
+                className="w-5 h-5 sm:w-5.5 sm:h-5.5 transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_0_6px_rgba(125,211,252,0.75)]"
               >
-                {/* Golden Star at the pinnacle */}
+                {/* Snow-Silver New Year Star at the pinnacle */}
                 <polygon 
                   points="12,1.5 13.5,5 17,5 14,7.5 15,11 12,9 9,11 10,7.5 7,5 10.5,5" 
-                  fill="#FCD34D" 
-                  stroke="#F59E0B" 
-                  strokeWidth="0.4"
+                  fill="#E0F2FE" 
+                  stroke="#38BDF8" 
+                  strokeWidth="0.5"
                 />
-                {/* Pine Tree Foliage - Layered Tiers */}
-                <polygon points="12,4.5 7.5,9.5 16.5,9.5" fill="#059669" />
-                <polygon points="12,8 6,14 18,14" fill="#047857" />
-                <polygon points="12,12 4.5,19 19.5,19" fill="#065F46" />
+                {/* Nordic Pine Foliage - Layered Tiers */}
+                <polygon points="12,4.5 7.5,9.5 16.5,9.5" fill="#0D9488" />
+                <polygon points="12,8 6,14 18,14" fill="#0F766E" />
+                <polygon points="12,12 4.5,19 19.5,19" fill="#115E59" />
                 {/* Small Wooden Trunk */}
-                <rect x="10.5" y="19" width="3" height="4" rx="0.5" fill="#78350F" />
-                {/* Tiny Subtle Baubles / Lights */}
-                <circle cx="10" cy="8" r="0.8" fill="#F87171" />
-                <circle cx="14" cy="12.5" r="0.9" fill="#FCD34D" />
-                <circle cx="9" cy="16" r="0.8" fill="#6EE7B7" />
-                <circle cx="15" cy="17" r="0.85" fill="#F87171" />
+                <rect x="10.5" y="19" width="3" height="4" rx="0.5" fill="#64748B" />
+                {/* Nordic Frost & Holly Baubles */}
+                <circle cx="10" cy="8" r="0.85" fill="#FB7185" />
+                <circle cx="14" cy="12.5" r="0.9" fill="#BAE6FD" />
+                <circle cx="9" cy="16" r="0.85" fill="#7DD3FC" />
+                <circle cx="15" cy="17" r="0.85" fill="#FB7185" />
               </svg>
             </div>
 
             <span className={`font-serif tracking-widest text-base sm:text-lg font-bold uppercase leading-none transition-colors ${
-              isDark ? 'text-neutral-100 group-hover:text-amber-400' : 'text-neutral-900 group-hover:text-amber-800'
+              isDark ? 'text-slate-100 group-hover:text-sky-300' : 'text-slate-900 group-hover:text-sky-700'
             }`}>
               LIFE
             </span>
@@ -146,14 +146,14 @@ export default function Header({
 
         {/* Desktop & Tablet Navigation Links */}
         <nav className={`hidden md:flex items-center gap-3 lg:gap-5 xl:gap-6 text-[11px] lg:text-xs font-mono tracking-wider ${
-          isDark ? 'text-neutral-300' : 'text-neutral-600'
+          isDark ? 'text-slate-300' : 'text-slate-600'
         }`}>
           <button 
             onClick={() => handleNav('/')}
             className={`transition-colors flex items-center gap-1.5 font-medium cursor-pointer py-1.5 whitespace-nowrap ${
               currentPath === '/' || currentPath === '/home'
-                ? (isDark ? 'text-amber-400 font-bold border-b-2 border-amber-500' : 'text-neutral-950 font-bold border-b-2 border-neutral-900')
-                : (isDark ? 'hover:text-amber-300' : 'hover:text-neutral-950')
+                ? (isDark ? 'text-sky-300 font-bold border-b-2 border-sky-400' : 'text-sky-900 font-bold border-b-2 border-sky-700')
+                : (isDark ? 'hover:text-sky-300' : 'hover:text-sky-800')
             }`}
           >
             <Home className="w-3.5 h-3.5 shrink-0" />
@@ -164,8 +164,8 @@ export default function Header({
             onClick={() => handleNav('/about')}
             className={`transition-colors flex items-center gap-1.5 font-medium cursor-pointer py-1.5 whitespace-nowrap ${
               currentPath === '/about' 
-                ? (isDark ? 'text-amber-400 font-bold border-b-2 border-amber-500' : 'text-neutral-950 font-bold border-b-2 border-neutral-900')
-                : (isDark ? 'hover:text-amber-300' : 'hover:text-neutral-950')
+                ? (isDark ? 'text-sky-300 font-bold border-b-2 border-sky-400' : 'text-sky-900 font-bold border-b-2 border-sky-700')
+                : (isDark ? 'hover:text-sky-300' : 'hover:text-sky-800')
             }`}
           >
             <User className="w-3.5 h-3.5 shrink-0" />
@@ -176,8 +176,8 @@ export default function Header({
             onClick={() => handleNav('/essays')}
             className={`transition-colors flex items-center gap-1.5 font-medium cursor-pointer py-1.5 whitespace-nowrap ${
               currentPath === '/essays' 
-                ? (isDark ? 'text-amber-400 font-bold border-b-2 border-amber-500' : 'text-neutral-950 font-bold border-b-2 border-neutral-900')
-                : (isDark ? 'hover:text-amber-300' : 'hover:text-neutral-950')
+                ? (isDark ? 'text-sky-300 font-bold border-b-2 border-sky-400' : 'text-sky-900 font-bold border-b-2 border-sky-700')
+                : (isDark ? 'hover:text-sky-300' : 'hover:text-sky-800')
             }`}
           >
             <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -196,8 +196,8 @@ export default function Header({
               aria-expanded={learningMenuOpen}
               className={`transition-colors flex items-center gap-1.5 font-medium cursor-pointer py-1.5 whitespace-nowrap ${
                 currentPath.startsWith('/learning')
-                  ? (isDark ? 'text-amber-400 font-bold border-b-2 border-amber-500' : 'text-neutral-950 font-bold border-b-2 border-neutral-900')
-                  : (isDark ? 'hover:text-amber-300' : 'hover:text-neutral-950')
+                  ? (isDark ? 'text-sky-300 font-bold border-b-2 border-sky-400' : 'text-sky-900 font-bold border-b-2 border-sky-700')
+                  : (isDark ? 'hover:text-sky-300' : 'hover:text-sky-800')
               }`}
             >
               <GraduationCap className="w-3.5 h-3.5 shrink-0" />
@@ -221,8 +221,8 @@ export default function Header({
               <div
                 className={`rounded-xl border p-1.5 shadow-lg ${
                   isDark
-                    ? 'bg-[#151322] border-neutral-800 text-neutral-200 shadow-[0_12px_30px_rgba(0,0,0,0.65)]'
-                    : 'bg-white border-neutral-200/95 text-neutral-800 shadow-[0_10px_28px_rgba(0,0,0,0.08)]'
+                    ? 'bg-[#0D1B2E] border-sky-900/50 text-slate-200 shadow-[0_12px_30px_rgba(0,0,0,0.65)]'
+                    : 'bg-white border-sky-200/90 text-slate-800 shadow-[0_10px_28px_rgba(2,132,199,0.08)]'
                 }`}
               >
                 <button
@@ -232,14 +232,14 @@ export default function Header({
                   className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-2.5 text-[11px] font-mono transition-colors cursor-pointer whitespace-nowrap ${
                     currentPath === '/learning/curated' || currentPath === '/learning'
                       ? isDark
-                        ? 'bg-amber-500/20 text-amber-300 font-bold'
-                        : 'bg-neutral-100 text-neutral-950 font-bold'
+                        ? 'bg-sky-500/20 text-sky-300 font-bold'
+                        : 'bg-sky-50 text-sky-900 font-bold'
                       : isDark
-                      ? 'hover:bg-neutral-800/80 text-neutral-300'
-                      : 'hover:bg-neutral-100/80 text-neutral-700'
+                      ? 'hover:bg-sky-950/60 text-slate-300'
+                      : 'hover:bg-sky-50/70 text-slate-700'
                   }`}
                 >
-                  <Compass className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+                  <Compass className="w-3.5 h-3.5 shrink-0 text-sky-500" />
                   <span>{getLearningSubLabel('curated')}</span>
                 </button>
 
@@ -253,8 +253,8 @@ export default function Header({
                         ? 'bg-teal-500/20 text-teal-300 font-bold'
                         : 'bg-teal-50 text-teal-900 font-bold'
                       : isDark
-                      ? 'hover:bg-neutral-800/80 text-neutral-300'
-                      : 'hover:bg-neutral-100/80 text-neutral-700'
+                      ? 'hover:bg-sky-950/60 text-slate-300'
+                      : 'hover:bg-sky-50/70 text-slate-700'
                   }`}
                 >
                   <Dna className="w-3.5 h-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
@@ -278,13 +278,13 @@ export default function Header({
           </button>
 
           {/* External Links */}
-          <div className="flex items-center gap-2 lg:gap-3 pl-1 border-l border-neutral-300/60 dark:border-neutral-800">
+          <div className="flex items-center gap-2 lg:gap-3 pl-1 border-l border-sky-200/80 dark:border-sky-900/50">
             <a 
               href="https://store.line.me/stickershop/author/4712842/en" 
               target="_blank" 
               rel="noreferrer" 
               className={`transition-colors flex items-center gap-1 font-medium py-1.5 whitespace-nowrap ${
-                isDark ? 'hover:text-amber-300 text-neutral-400' : 'hover:text-neutral-950 text-neutral-500'
+                isDark ? 'hover:text-sky-300 text-slate-400' : 'hover:text-sky-800 text-slate-500'
               }`}
               title="Official LINE Stickers (公式スタンプ)"
             >
@@ -297,7 +297,7 @@ export default function Header({
               target="_blank" 
               rel="noreferrer" 
               className={`transition-colors flex items-center gap-1 font-medium py-1.5 whitespace-nowrap ${
-                isDark ? 'hover:text-amber-300 text-neutral-400' : 'hover:text-neutral-950 text-neutral-500'
+                isDark ? 'hover:text-sky-300 text-slate-400' : 'hover:text-sky-800 text-slate-500'
               }`}
               title="Instagram (@tapitaka_119)"
             >
@@ -310,40 +310,40 @@ export default function Header({
         {/* Right Section: Streamlined Action Controls (Theme Toggle, Language Switcher) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           
-          {/* Theme Toggle: Light Mode <-> Cozy Dark Mode */}
+          {/* Theme Toggle: Nordic Snow Light Mode <-> Polar Night Dark Mode */}
           <button
             type="button"
             onClick={onToggleTheme}
             className={`flex items-center justify-center w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-lg border text-xs transition-all cursor-pointer active:scale-95 touch-manipulation ${
               isDark
-                ? 'border-emerald-500/40 bg-[#16211a] text-amber-300 hover:bg-[#1e2f25] shadow-[0_0_8px_rgba(52,211,153,0.2)]'
-                : 'border-emerald-200 bg-emerald-50/70 text-emerald-800 hover:bg-emerald-100/80 shadow-xs'
+                ? 'border-sky-400/40 bg-[#0F243D] text-sky-300 hover:bg-[#163152] shadow-[0_0_10px_rgba(56,189,248,0.22)]'
+                : 'border-sky-200 bg-sky-50/90 text-sky-800 hover:bg-sky-100 shadow-xs'
             }`}
             title={
               isDark 
                 ? (lang === 'fi' ? 'Vaihda vaaleaan tilaan (☀️)' : lang === 'en' ? 'Switch to Light Mode (☀️)' : 'ライトモードに切り替え (☀️)')
-                : (lang === 'fi' ? 'Vaihda talviseen tummaan tilaan (🌙)' : lang === 'en' ? 'Switch to Cozy Dark Mode (🌙)' : 'コージー・ダークモードに切り替え (🌙)')
+                : (lang === 'fi' ? 'Vaihda talviseen tummaan tilaan (🌙)' : lang === 'en' ? 'Switch to Nordic Night Mode (🌙)' : '北欧ナイトモードに切り替え (🌙)')
             }
-            aria-label={isDark ? "Switch to Light Mode" : "Switch to Cozy Dark Mode"}
+            aria-label={isDark ? "Switch to Light Mode" : "Switch to Nordic Night Mode"}
           >
             {isDark ? (
-              <Sun className="w-4 h-4 text-amber-300" />
+              <Sun className="w-4 h-4 text-sky-300" />
             ) : (
-              <Moon className="w-4 h-4 text-emerald-800" />
+              <Moon className="w-4 h-4 text-sky-800" />
             )}
           </button>
 
           {/* 3-Way Minimalist Language Selector */}
           <div className={`inline-flex items-center p-0.5 rounded-lg border text-xs font-mono shrink-0 ${
-            isDark ? 'border-neutral-800 bg-neutral-900/90' : 'border-neutral-200 bg-neutral-100/90'
+            isDark ? 'border-sky-900/50 bg-[#0B192B]' : 'border-sky-200/90 bg-sky-50/80'
           }`}>
             <button
               type="button"
               onClick={() => onLanguageChange('ja')}
               className={`px-2 py-1 sm:px-2.5 sm:py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer touch-manipulation ${
                 lang === 'ja'
-                  ? (isDark ? 'bg-amber-500/25 text-amber-300 font-bold' : 'bg-white text-neutral-900 shadow-xs font-bold')
-                  : (isDark ? 'text-neutral-400 hover:text-neutral-200' : 'text-neutral-500 hover:text-neutral-900')
+                  ? (isDark ? 'bg-sky-500/25 text-sky-200 font-bold' : 'bg-white text-sky-950 shadow-xs font-bold')
+                  : (isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-500 hover:text-slate-900')
               }`}
               title="日本語 (Japanese)"
             >
@@ -354,8 +354,8 @@ export default function Header({
               onClick={() => onLanguageChange('en')}
               className={`px-2 py-1 sm:px-2.5 sm:py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer touch-manipulation ${
                 lang === 'en'
-                  ? (isDark ? 'bg-amber-500/25 text-amber-300 font-bold' : 'bg-white text-neutral-900 shadow-xs font-bold')
-                  : (isDark ? 'text-neutral-400 hover:text-neutral-200' : 'text-neutral-500 hover:text-neutral-900')
+                  ? (isDark ? 'bg-sky-500/25 text-sky-200 font-bold' : 'bg-white text-sky-950 shadow-xs font-bold')
+                  : (isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-500 hover:text-slate-900')
               }`}
               title="English"
             >
@@ -366,8 +366,8 @@ export default function Header({
               onClick={() => onLanguageChange('fi')}
               className={`px-2 py-1 sm:px-2.5 sm:py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer touch-manipulation ${
                 lang === 'fi'
-                  ? (isDark ? 'bg-amber-500/25 text-amber-300 font-bold' : 'bg-white text-neutral-900 shadow-xs font-bold')
-                  : (isDark ? 'text-neutral-400 hover:text-neutral-200' : 'text-neutral-500 hover:text-neutral-900')
+                  ? (isDark ? 'bg-sky-500/25 text-sky-200 font-bold' : 'bg-white text-sky-950 shadow-xs font-bold')
+                  : (isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-500 hover:text-slate-900')
               }`}
               title="Suomi (Finnish)"
             >
@@ -380,7 +380,7 @@ export default function Header({
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={`md:hidden p-2 rounded-md transition-colors cursor-pointer min-w-[38px] min-h-[38px] flex items-center justify-center touch-manipulation ${
-              isDark ? 'text-neutral-300 hover:text-white hover:bg-neutral-800/60 active:bg-neutral-800' : 'text-neutral-700 hover:text-neutral-950 hover:bg-neutral-200/60 active:bg-neutral-200'
+              isDark ? 'text-slate-300 hover:text-white hover:bg-sky-950/60 active:bg-sky-950' : 'text-slate-700 hover:text-slate-950 hover:bg-sky-100/80 active:bg-sky-200'
             }`}
             aria-label="Toggle navigation menu"
           >
@@ -395,15 +395,15 @@ export default function Header({
         <div 
           style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 0.75rem)' }}
           className={`md:hidden mt-3 pt-3 border-t space-y-1 font-mono text-xs animate-in slide-in-from-top-2 duration-150 ${
-            isDark ? 'border-neutral-800 text-neutral-200' : 'border-neutral-200 text-neutral-700'
+            isDark ? 'border-sky-900/50 text-slate-200' : 'border-sky-200/80 text-slate-700'
           }`}
         >
           <button 
             onClick={() => handleNav('/')}
             className={`w-full text-left px-3.5 py-3 rounded-lg flex items-center gap-3 min-h-[44px] transition-colors touch-manipulation ${
               currentPath === '/' || currentPath === '/home'
-                ? (isDark ? 'bg-amber-950/40 text-amber-300 font-bold border border-amber-500/30' : 'bg-neutral-200 text-neutral-950 font-bold') 
-                : (isDark ? 'hover:bg-neutral-800/60 active:bg-neutral-800' : 'hover:bg-neutral-100 active:bg-neutral-200')
+                ? (isDark ? 'bg-sky-950/60 text-sky-300 font-bold border border-sky-500/35' : 'bg-sky-100/90 text-sky-950 font-bold') 
+                : (isDark ? 'hover:bg-sky-950/40 active:bg-sky-950' : 'hover:bg-sky-50 active:bg-sky-100')
             }`}
           >
             <Home className="w-4 h-4 shrink-0" />
@@ -414,8 +414,8 @@ export default function Header({
             onClick={() => handleNav('/about')}
             className={`w-full text-left px-3.5 py-3 rounded-lg flex items-center gap-3 min-h-[44px] transition-colors touch-manipulation ${
               currentPath === '/about' 
-                ? (isDark ? 'bg-amber-950/40 text-amber-300 font-bold border border-amber-500/30' : 'bg-neutral-200 text-neutral-950 font-bold') 
-                : (isDark ? 'hover:bg-neutral-800/60 active:bg-neutral-800' : 'hover:bg-neutral-100 active:bg-neutral-200')
+                ? (isDark ? 'bg-sky-950/60 text-sky-300 font-bold border border-sky-500/35' : 'bg-sky-100/90 text-sky-950 font-bold') 
+                : (isDark ? 'hover:bg-sky-950/40 active:bg-sky-950' : 'hover:bg-sky-50 active:bg-sky-100')
             }`}
           >
             <User className="w-4 h-4 shrink-0" />
@@ -426,8 +426,8 @@ export default function Header({
             onClick={() => handleNav('/essays')}
             className={`w-full text-left px-3.5 py-3 rounded-lg flex items-center gap-3 min-h-[44px] transition-colors touch-manipulation ${
               currentPath === '/essays' 
-                ? (isDark ? 'bg-amber-950/40 text-amber-300 font-bold border border-amber-500/30' : 'bg-neutral-200 text-neutral-950 font-bold') 
-                : (isDark ? 'hover:bg-neutral-800/60 active:bg-neutral-800' : 'hover:bg-neutral-100 active:bg-neutral-200')
+                ? (isDark ? 'bg-sky-950/60 text-sky-300 font-bold border border-sky-500/35' : 'bg-sky-100/90 text-sky-950 font-bold') 
+                : (isDark ? 'hover:bg-sky-950/40 active:bg-sky-950' : 'hover:bg-sky-50 active:bg-sky-100')
             }`}
           >
             <BookOpen className="w-4 h-4 shrink-0" />
@@ -439,28 +439,28 @@ export default function Header({
               onClick={() => handleNav('/learning/curated')}
               className={`w-full text-left px-3.5 py-3 rounded-lg flex items-center gap-3 min-h-[44px] transition-colors touch-manipulation ${
                 currentPath.startsWith('/learning') 
-                  ? (isDark ? 'bg-amber-950/40 text-amber-300 font-bold border border-amber-500/30' : 'bg-neutral-200 text-neutral-950 font-bold') 
-                  : (isDark ? 'hover:bg-neutral-800/60 active:bg-neutral-800' : 'hover:bg-neutral-100 active:bg-neutral-200')
+                  ? (isDark ? 'bg-sky-950/60 text-sky-300 font-bold border border-sky-500/35' : 'bg-sky-100/90 text-sky-950 font-bold') 
+                  : (isDark ? 'hover:bg-sky-950/40 active:bg-sky-950' : 'hover:bg-sky-50 active:bg-sky-100')
               }`}
             >
               <GraduationCap className="w-4 h-4 shrink-0" />
               <span>{getNavLabel('learning')}</span>
             </button>
 
-            <div className={`pl-6 space-y-1 border-l ml-5 ${isDark ? 'border-neutral-800' : 'border-neutral-200'}`}>
+            <div className={`pl-6 space-y-1 border-l ml-5 ${isDark ? 'border-sky-900/50' : 'border-sky-200'}`}>
               <button
                 onClick={() => handleNav('/learning/curated')}
                 className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-2.5 min-h-[40px] transition-colors touch-manipulation ${
                   currentPath === '/learning/curated'
                     ? isDark
-                      ? 'text-amber-300 font-bold bg-amber-950/30'
-                      : 'text-neutral-950 font-bold bg-neutral-100'
+                      ? 'text-sky-300 font-bold bg-sky-950/40'
+                      : 'text-sky-950 font-bold bg-sky-100/70'
                     : isDark
-                    ? 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/50'
-                    : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100'
+                    ? 'text-slate-400 hover:text-slate-200 hover:bg-sky-950/30'
+                    : 'text-slate-600 hover:text-slate-950 hover:bg-sky-50'
                 }`}
               >
-                <Compass className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+                <Compass className="w-3.5 h-3.5 shrink-0 text-sky-500" />
                 <span>{getLearningSubLabel('curated')}</span>
               </button>
 
@@ -472,8 +472,8 @@ export default function Header({
                       ? 'text-teal-300 font-bold bg-teal-950/30'
                       : 'text-teal-900 font-bold bg-teal-50'
                     : isDark
-                    ? 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/50'
-                    : 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100'
+                    ? 'text-slate-400 hover:text-slate-200 hover:bg-sky-950/30'
+                    : 'text-slate-600 hover:text-slate-950 hover:bg-sky-50'
                 }`}
               >
                 <Dna className="w-3.5 h-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
@@ -486,8 +486,8 @@ export default function Header({
             onClick={() => handleNav('/library-events')}
             className={`w-full text-left px-3.5 py-3 rounded-lg flex items-center gap-3 min-h-[44px] transition-colors touch-manipulation ${
               currentPath === '/library-events' 
-                ? (isDark ? 'bg-sky-950/40 text-sky-300 font-bold border border-sky-500/30' : 'bg-sky-50 text-sky-900 font-bold') 
-                : (isDark ? 'hover:bg-neutral-800/60 active:bg-neutral-800' : 'hover:bg-neutral-100 active:bg-neutral-200')
+                ? (isDark ? 'bg-sky-950/60 text-sky-300 font-bold border border-sky-500/35' : 'bg-sky-100 text-sky-950 font-bold') 
+                : (isDark ? 'hover:bg-sky-950/40 active:bg-sky-950' : 'hover:bg-sky-50 active:bg-sky-100')
             }`}
           >
             <Library className="w-4 h-4 shrink-0" />

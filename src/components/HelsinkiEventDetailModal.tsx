@@ -62,8 +62,8 @@ export default function HelsinkiEventDetailModal({
       <div
         className={`relative max-w-xl w-full max-h-[90dvh] overflow-y-auto rounded-2xl border shadow-2xl transition-colors ${
           isDark
-            ? 'bg-[#161422] border-neutral-800 text-[#F5F3EC]'
-            : 'bg-white border-neutral-200 text-[#2E2E2E]'
+            ? 'bg-[#0D1B2E] border-sky-900/50 text-[#EFF6FF]'
+            : 'bg-white border-sky-200 text-[#0F1F33]'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -81,8 +81,8 @@ export default function HelsinkiEventDetailModal({
             <div
               className={`w-full h-full flex flex-col items-center justify-center gap-2 ${
                 isDark
-                  ? 'bg-gradient-to-br from-sky-950 via-[#1b1a2e] to-indigo-950 text-sky-300'
-                  : 'bg-gradient-to-br from-sky-50 via-blue-50 to-amber-50 text-sky-800'
+                  ? 'bg-gradient-to-br from-sky-950 via-[#0D1B2E] to-blue-950 text-sky-300'
+                  : 'bg-gradient-to-br from-sky-50 via-blue-50 to-sky-100 text-sky-800'
               }`}
             >
               <BookOpen className="w-9 h-9 opacity-80" />
@@ -128,7 +128,7 @@ export default function HelsinkiEventDetailModal({
               isDark ? 'text-neutral-300' : 'text-neutral-600'
             }`}
           >
-            <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-amber-500" />
+            <MapPin className={`w-4 h-4 shrink-0 mt-0.5 ${isDark ? 'text-sky-400' : 'text-sky-600'}`} />
             <span>
               {libraryName}
               {address ? ` — ${address}, Helsinki` : ', Helsinki'}

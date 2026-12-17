@@ -65,8 +65,8 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
           onClick={() => onNavigate('/')}
           className={`inline-flex items-center gap-1.5 text-xs font-mono transition-colors py-1.5 px-3 rounded-md border shadow-xs cursor-pointer ${
             isDark 
-              ? 'bg-[#181622] border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700' 
-              : 'bg-white border-neutral-200 text-neutral-600 hover:text-neutral-950'
+              ? 'bg-[#0D1B2E] border-sky-900/50 text-slate-300 hover:text-white hover:border-sky-400/50' 
+              : 'bg-white border-sky-200/80 text-slate-600 hover:text-slate-950'
           }`}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
@@ -75,7 +75,7 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
           </span>
         </button>
 
-        <span className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase font-semibold">
+        <span className="text-[10px] font-mono tracking-widest text-slate-400 uppercase font-semibold">
           {lang === 'fi' ? 'PROFIILI & TAUSTA' : lang === 'en' ? 'ARTIST PROFILE' : '原作者プロフィール'}
         </span>
       </div>
@@ -90,11 +90,11 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className={`p-5 border rounded-2xl shadow-xs transition-colors ${
-              isDark ? 'bg-[#181622] border-neutral-800' : 'bg-white border-neutral-200'
+              isDark ? 'bg-[#0D1B2E] border-sky-900/50' : 'bg-white border-sky-200/80'
             }`}
           >
             <div className={`relative aspect-square overflow-hidden rounded-xl border flex items-center justify-center p-4 group ${
-              isDark ? 'bg-[#201d2d] border-neutral-750' : 'bg-[#F8F7F4] border-neutral-150'
+              isDark ? 'bg-[#12253E] border-sky-800/60' : 'bg-sky-50/70 border-sky-200/70'
             }`}>
               <img 
                 src={yoshiAvatar} 
@@ -104,17 +104,17 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
               />
             </div>
             <div className="mt-4 text-center space-y-1">
-              <p className={`font-serif text-sm font-bold notranslate ${isDark ? 'text-neutral-100' : 'text-neutral-900'}`} translate="no">
+              <p className={`font-serif text-sm font-bold notranslate ${isDark ? 'text-slate-100' : 'text-slate-900'}`} translate="no">
                 {lang === 'ja' ? '辻義 (Yoshi Tsuiji)' : 'Yoshi Tsuiji'}
               </p>
-              <p className="font-mono text-[10px] text-neutral-400">
+              <p className="font-mono text-[10px] text-slate-400">
                 {lang === 'fi' ? 'Alkuperäinen luoja & taiteilijahahmo' : lang === 'en' ? 'Original Character & Artist Persona' : '原作者公式キャラクター・アバター'}
               </p>
             </div>
           </motion.div>
 
           <div className={`text-[11px] font-mono leading-relaxed p-4 border rounded-xl ${
-            isDark ? 'bg-[#14121d] border-neutral-800 text-neutral-300' : 'bg-neutral-50 border-neutral-200/70 text-neutral-600'
+            isDark ? 'bg-[#0A1728] border-sky-900/50 text-slate-300' : 'bg-sky-50/75 border-sky-200/70 text-slate-600'
           }`}>
             <p>
               {lang === 'fi' 
@@ -129,21 +129,21 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
         {/* Right Column: Narrative Biography */}
         <div className="md:col-span-7 space-y-6">
           <div className="space-y-3">
-            <span className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase font-bold block">
+            <span className="text-[10px] font-mono tracking-widest text-slate-400 uppercase font-bold block">
               {getSubhead()}
             </span>
             <h1 className={`text-3xl sm:text-4xl font-serif font-medium tracking-tight notranslate ${
-              isDark ? 'text-neutral-100' : 'text-neutral-950'
+              isDark ? 'text-slate-100' : 'text-slate-950'
             }`} translate="no">
               {lang === 'ja' ? '辻義 (Yoshi Tsuiji)' : 'Yoshi Tsuiji'}
             </h1>
             <div className="space-y-1.5">
-              <p className="text-xs font-mono text-neutral-400">
+              <p className="text-xs font-mono text-slate-400">
                 {getFamilyLine()}
               </p>
-              <div className={`flex items-center gap-1.5 text-xs font-mono pt-0.5 ${isDark ? 'text-neutral-300' : 'text-neutral-600'}`}>
-                <Mail className="w-3.5 h-3.5 text-amber-500" />
-                <a href="mailto:yoshi@tapi.life" className="hover:text-amber-400 hover:underline transition-colors">
+              <div className={`flex items-center gap-1.5 text-xs font-mono pt-0.5 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                <Mail className="w-3.5 h-3.5 text-sky-500 dark:text-sky-300" />
+                <a href="mailto:yoshi@tapi.life" className="hover:text-sky-400 hover:underline transition-colors">
                   yoshi@tapi.life
                 </a>
               </div>
@@ -196,18 +196,18 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Pillar 1 */}
           <div className={`p-6 border rounded-xl space-y-3 transition-colors ${
-            isDark ? 'bg-[#181622] border-neutral-800' : 'bg-white border-neutral-200'
+            isDark ? 'bg-[#0D1B2E] border-sky-900/50' : 'bg-white border-sky-200/80'
           }`}>
             <div className={`w-9 h-9 rounded-full flex items-center justify-center ${
-              isDark ? 'bg-amber-950/40 text-amber-400' : 'bg-neutral-100 text-neutral-700'
+              isDark ? 'bg-sky-950/60 text-sky-300' : 'bg-sky-100 text-sky-700'
             }`}>
               <Heart className="w-4 h-4" />
             </div>
             <div className="space-y-1.5">
-              <h3 className={`font-serif text-sm font-bold ${isDark ? 'text-neutral-100' : 'text-neutral-900'}`}>
+              <h3 className={`font-serif text-sm font-bold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
                 {lang === 'fi' ? 'Kuvitus & Muotoilu' : lang === 'en' ? 'Art & Design' : '手書きのアート＆デザイン'}
               </h3>
-              <p className={`text-xs leading-relaxed ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+              <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                 {lang === 'fi'
                   ? 'Luonnoskirjan sivuilta syntyneet herttaiset hahmot. Yoshi piirtää ja luo itse digitaaliset kuvitukset, LINE-tarrat ja tuotteet.'
                   : lang === 'en' 
@@ -219,18 +219,18 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
 
           {/* Pillar 2 */}
           <div className={`p-6 border rounded-xl space-y-3 transition-colors ${
-            isDark ? 'bg-[#181622] border-neutral-800' : 'bg-white border-neutral-200'
+            isDark ? 'bg-[#0D1B2E] border-sky-900/50' : 'bg-white border-sky-200/80'
           }`}>
             <div className={`w-9 h-9 rounded-full flex items-center justify-center ${
-              isDark ? 'bg-amber-950/40 text-amber-400' : 'bg-neutral-100 text-neutral-700'
+              isDark ? 'bg-sky-950/60 text-sky-300' : 'bg-sky-100 text-sky-700'
             }`}>
               <BookOpen className="w-4 h-4" />
             </div>
             <div className="space-y-1.5">
-              <h3 className={`font-serif text-sm font-bold ${isDark ? 'text-neutral-100' : 'text-neutral-900'}`}>
+              <h3 className={`font-serif text-sm font-bold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
                 {lang === 'fi' ? 'Esseet ja Tarinat' : lang === 'en' ? 'Reflective Essay Writing' : '思考と思索を綴る文筆'}
               </h3>
-              <p className={`text-xs leading-relaxed ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+              <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                 {lang === 'fi'
                   ? 'Kirjoituksissaan Yoshi käsittelee syvällisiä teemoja – syvänmeren eliöiden sopeutumisesta japanilaisen riisin kulttuuriseen merkitykseen.'
                   : lang === 'en' 
@@ -242,18 +242,18 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
 
           {/* Pillar 3 */}
           <div className={`p-6 border rounded-xl space-y-3 transition-colors ${
-            isDark ? 'bg-[#181622] border-neutral-800' : 'bg-white border-neutral-200'
+            isDark ? 'bg-[#0D1B2E] border-sky-900/50' : 'bg-white border-sky-200/80'
           }`}>
             <div className={`w-9 h-9 rounded-full flex items-center justify-center ${
-              isDark ? 'bg-amber-950/40 text-amber-400' : 'bg-neutral-100 text-neutral-700'
+              isDark ? 'bg-sky-950/60 text-sky-300' : 'bg-sky-100 text-sky-700'
             }`}>
               <Eye className="w-4 h-4" />
             </div>
             <div className="space-y-1.5">
-              <h3 className={`font-serif text-sm font-bold ${isDark ? 'text-neutral-100' : 'text-neutral-900'}`}>
+              <h3 className={`font-serif text-sm font-bold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
                 {lang === 'fi' ? 'Kyltymätön Lukuhalu' : lang === 'en' ? 'Voracious Reading' : 'あくなき読書体験'}
               </h3>
-              <p className={`text-xs leading-relaxed ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+              <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                 {lang === 'fi'
                   ? 'Monipuolinen lukija, joka ammentaa tietoa tietosanakirjoista, historiasta ja tarinoista. Tämä tieto muuntuu huumoriksi ja oivalluksiksi.'
                   : lang === 'en' 
@@ -267,15 +267,15 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
 
       {/* Family Support Callout block (including Finland connection) */}
       <div className={`rounded-xl border p-6 sm:p-8 space-y-5 transition-colors ${
-        isDark ? 'bg-[#181622] border-neutral-800' : 'bg-neutral-50 border-neutral-200'
+        isDark ? 'bg-[#0D1B2E] border-sky-900/50' : 'bg-sky-50/75 border-sky-200/80'
       }`}>
         <div className="flex items-center gap-3">
-          <Award className={`w-5 h-5 ${isDark ? 'text-amber-400' : 'text-neutral-700'}`} />
-          <h3 className={`font-serif text-base sm:text-lg font-bold ${isDark ? 'text-neutral-100' : 'text-neutral-900'}`}>
+          <Award className={`w-5 h-5 ${isDark ? 'text-sky-300' : 'text-sky-700'}`} />
+          <h3 className={`font-serif text-base sm:text-lg font-bold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
             {lang === 'fi' ? 'Perheen yhteinen tuki' : lang === 'en' ? 'Family Mutual Support' : 'ひとつのチームとしての家族'}
           </h3>
         </div>
-        <p className={`text-xs sm:text-sm leading-relaxed font-serif ${isDark ? 'text-neutral-300' : 'text-neutral-600'}`}>
+        <p className={`text-xs sm:text-sm leading-relaxed font-serif ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
           {lang === 'fi' ? (
             "Kuten Yoshi kauniisti kuvaa esseessään 'Tuki' (援護), Tsuijin perhe toimii saumattomana tiiminä. Äiti Hiromin antaessa jatkuvaa kannustusta ja pikkusisko Miorin jakaessa luovaa iloa, Yoshi on voinut laajentaa rajojaan – matkustaen jopa Suomeen asti esittelemään ja myymään taideteoksiaan kansainväliselle yleisölle!"
           ) : lang === 'en' ? (
@@ -287,7 +287,11 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
         <div className="pt-2 flex flex-wrap gap-4">
           <button
             onClick={() => onNavigate('/essays')}
-            className="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-neutral-950 font-bold rounded-lg text-xs font-mono tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className={`px-5 py-2.5 font-bold rounded-lg text-xs font-mono tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs ${
+              isDark
+                ? 'bg-sky-400 hover:bg-sky-300 text-slate-950'
+                : 'bg-sky-700 hover:bg-sky-800 text-white'
+            }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>{lang === 'fi' ? 'Lue "Tuki"-essee' : lang === 'en' ? 'Read "Support" Essay' : 'エッセイ「援護」を読む'}</span>
@@ -301,8 +305,8 @@ export default function AboutPage({ lang, onNavigate, theme = 'dark' }: AboutPag
           onClick={() => onNavigate('/')}
           className={`px-8 py-3 rounded-lg text-xs tracking-widest transition-all active:scale-95 font-mono cursor-pointer border ${
             isDark 
-              ? 'bg-[#181622] hover:bg-[#201d2e] border-amber-500/40 text-amber-300 shadow-[0_0_15px_rgba(255,140,0,0.15)]' 
-              : 'bg-neutral-900 hover:bg-neutral-950 border-neutral-900 text-white'
+              ? 'bg-[#0D1B2E] hover:bg-[#12253E] border-sky-400/40 text-sky-300 shadow-[0_0_15px_rgba(56,189,248,0.18)]' 
+              : 'bg-sky-900 hover:bg-sky-950 border-sky-900 text-white'
           }`}
         >
           {lang === 'fi' ? 'PALAA ETUSIVULLE' : lang === 'en' ? 'RETURN TO MAIN PAGE' : 'メインページに戻る'}

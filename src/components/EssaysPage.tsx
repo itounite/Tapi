@@ -380,7 +380,9 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
                 href={essay.image.credit.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neutral-700 underline underline-offset-2 hover:text-amber-800 transition-colors font-medium break-words inline-block mt-0.5"
+                className={`underline underline-offset-2 transition-colors font-medium break-words inline-block mt-0.5 ${
+                  isDark ? 'text-sky-300 hover:text-sky-200' : 'text-slate-700 hover:text-sky-700'
+                }`}
               >
                 {essay.image.credit.text} ↗
               </a>
@@ -400,8 +402,8 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
           onClick={() => onNavigate('/')}
           className={`inline-flex items-center gap-1.5 text-xs font-mono transition-colors py-1.5 px-3 rounded-md border shadow-xs cursor-pointer ${
             isDark 
-              ? 'bg-[#181622] border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700' 
-              : 'bg-white border-neutral-200 text-neutral-600 hover:text-neutral-950'
+              ? 'bg-[#0D1B2E] border-sky-900/50 text-slate-300 hover:text-white hover:border-sky-400/50' 
+              : 'bg-white border-sky-200/80 text-slate-600 hover:text-slate-950'
           }`}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
@@ -410,29 +412,29 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
           </span>
         </button>
 
-        <span className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase font-semibold">
+        <span className="text-[10px] font-mono tracking-widest text-slate-400 uppercase font-semibold">
           {lang === 'fi' ? 'LUKUSALI' : lang === 'en' ? 'READING ROOM' : '読書空間'}
         </span>
       </div>
 
       {/* Page Title & Intro */}
-      <div className={`space-y-4 text-center sm:text-left border-b pb-8 ${isDark ? 'border-neutral-800' : 'border-neutral-200'}`}>
-        <span className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase font-bold block">
+      <div className={`space-y-4 text-center sm:text-left border-b pb-8 ${isDark ? 'border-sky-900/45' : 'border-sky-200/80'}`}>
+        <span className="text-[10px] font-mono tracking-widest text-slate-400 uppercase font-bold block">
           {lang === 'fi' ? 'KIRJOITUKSET & AJATUKSET' : lang === 'en' ? 'COLLECTED ESSAYS' : '原作者書き下ろし文集'}
         </span>
-        <h1 className={`text-2xl sm:text-4xl font-serif font-medium ${isDark ? 'text-neutral-100' : 'text-neutral-950'}`}>
+        <h1 className={`text-2xl sm:text-4xl font-serif font-medium ${isDark ? 'text-slate-100' : 'text-slate-950'}`}>
           {getPageTitle()}
         </h1>
-        <p className={`text-xs sm:text-sm font-serif leading-relaxed max-w-2xl ${isDark ? 'text-neutral-300' : 'text-neutral-600'}`}>
+        <p className={`text-xs sm:text-sm font-serif leading-relaxed max-w-2xl ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
           {getPageIntro()}
         </p>
       </div>
 
       {/* Reading Mode Selector Buttons */}
       <div className={`flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl border transition-colors ${
-        isDark ? 'bg-[#181622] border-neutral-800' : 'bg-white border-neutral-200'
+        isDark ? 'bg-[#0D1B2E] border-sky-900/50' : 'bg-white border-sky-200/80'
       }`}>
-        <span className={`text-xs font-mono font-medium ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+        <span className={`text-xs font-mono font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
           {lang === 'fi' ? 'Valitse lukukieli:' : lang === 'en' ? 'Reading language:' : '表示言語モード:'}
         </span>
         <div className="flex items-center gap-1.5 text-xs font-mono">
@@ -441,8 +443,8 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
             onClick={() => setViewMode('ja')}
             className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
               viewMode === 'ja'
-                ? 'bg-amber-600 text-neutral-950 font-bold shadow-xs'
-                : (isDark ? 'text-neutral-300 hover:bg-[#201d2d]' : 'text-neutral-600 hover:bg-neutral-100')
+                ? (isDark ? 'bg-sky-400 text-slate-950 font-bold shadow-xs' : 'bg-sky-700 text-white font-bold shadow-xs')
+                : (isDark ? 'text-slate-300 hover:bg-[#12253E]' : 'text-slate-600 hover:bg-sky-50')
             }`}
           >
             日本語
@@ -452,8 +454,8 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
             onClick={() => setViewMode('en')}
             className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
               viewMode === 'en'
-                ? 'bg-amber-600 text-neutral-950 font-bold shadow-xs'
-                : (isDark ? 'text-neutral-300 hover:bg-[#201d2d]' : 'text-neutral-600 hover:bg-neutral-100')
+                ? (isDark ? 'bg-sky-400 text-slate-950 font-bold shadow-xs' : 'bg-sky-700 text-white font-bold shadow-xs')
+                : (isDark ? 'text-slate-300 hover:bg-[#12253E]' : 'text-slate-600 hover:bg-sky-50')
             }`}
           >
             English
@@ -463,8 +465,8 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
             onClick={() => setViewMode('fi')}
             className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
               viewMode === 'fi'
-                ? 'bg-amber-600 text-neutral-950 font-bold shadow-xs'
-                : (isDark ? 'text-neutral-300 hover:bg-[#201d2d]' : 'text-neutral-600 hover:bg-neutral-100')
+                ? (isDark ? 'bg-sky-400 text-slate-950 font-bold shadow-xs' : 'bg-sky-700 text-white font-bold shadow-xs')
+                : (isDark ? 'text-slate-300 hover:bg-[#12253E]' : 'text-slate-600 hover:bg-sky-50')
             }`}
           >
             Suomi
@@ -474,8 +476,8 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
             onClick={() => setViewMode('bilingual')}
             className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
               viewMode === 'bilingual'
-                ? 'bg-amber-600 text-neutral-950 font-bold shadow-xs'
-                : (isDark ? 'text-neutral-300 hover:bg-[#201d2d]' : 'text-neutral-600 hover:bg-neutral-100')
+                ? (isDark ? 'bg-sky-400 text-slate-950 font-bold shadow-xs' : 'bg-sky-700 text-white font-bold shadow-xs')
+                : (isDark ? 'text-slate-300 hover:bg-[#12253E]' : 'text-slate-600 hover:bg-sky-50')
             }`}
           >
             {lang === 'fi' ? 'Rinnakkaislukutila' : lang === 'en' ? 'Bilingual' : '日英対訳'}
@@ -485,9 +487,9 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
 
       {/* Essay Index Table of Contents */}
       <div className={`p-5 rounded-xl border space-y-3 transition-colors ${
-        isDark ? 'bg-[#14121d] border-neutral-800' : 'bg-neutral-50/80 border-neutral-200/80'
+        isDark ? 'bg-[#0A1728] border-sky-900/50' : 'bg-sky-50/70 border-sky-200/80'
       }`}>
-        <span className="text-[10px] font-mono tracking-widest text-neutral-400 uppercase font-semibold block">
+        <span className="text-[10px] font-mono tracking-widest text-slate-400 uppercase font-semibold block">
           {lang === 'fi' ? 'SISÄLLYSLUETTELO' : lang === 'en' ? 'ESSAYS INDEX' : '目次一覧'}
         </span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-serif">
@@ -495,12 +497,16 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
             <a
               key={essay.id}
               href={`#essay-${essay.id}`}
-              className="flex items-center justify-between p-2.5 rounded-lg hover:bg-white hover:shadow-xs transition-all text-neutral-700 hover:text-neutral-950 border border-transparent hover:border-neutral-200/60"
+              className={`flex items-center justify-between p-2.5 rounded-lg transition-all border border-transparent ${
+                isDark
+                  ? 'text-slate-200 hover:bg-[#12253E] hover:text-sky-300 hover:border-sky-800/60'
+                  : 'text-slate-700 hover:bg-white hover:shadow-xs hover:text-slate-950 hover:border-sky-200/80'
+              }`}
             >
               <div className="flex items-center gap-2.5 truncate">
-                <span className="font-mono text-neutral-400">0{index + 1}.</span>
+                <span className="font-mono text-slate-400">0{index + 1}.</span>
                 {essay.image && (
-                  <div className="w-8 h-8 rounded bg-white border border-neutral-200/80 p-0.5 shrink-0 flex items-center justify-center overflow-hidden">
+                  <div className="w-8 h-8 rounded bg-white border border-sky-200/80 p-0.5 shrink-0 flex items-center justify-center overflow-hidden">
                     <img
                       src={essay.image.src}
                       alt={essay.image.alt}
@@ -511,7 +517,7 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
                 )}
                 <span className="truncate">{getEssayTitle(essay)}</span>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0 text-neutral-400 ml-1" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0 text-slate-400 ml-1" />
             </a>
           ))}
         </div>
@@ -523,36 +529,38 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
           <motion.article 
             key={essay.id}
             id={`essay-${essay.id}`}
-            className="space-y-6 scroll-mt-24 pb-12 border-b border-neutral-200 last:border-b-0"
+            className={`space-y-6 scroll-mt-24 pb-12 border-b last:border-b-0 ${isDark ? 'border-sky-900/45' : 'border-sky-200/80'}`}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <header className="space-y-3 pb-5 border-b border-neutral-200">
+            <header className={`space-y-3 pb-5 border-b ${isDark ? 'border-sky-900/45' : 'border-sky-200/80'}`}>
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                <span className="text-neutral-400">0{index + 1}</span>
-                <span className="text-neutral-300">/</span>
-                <span className="text-neutral-600 tracking-wider uppercase">
+                <span className="text-slate-400">0{index + 1}</span>
+                <span className={isDark ? 'text-slate-600' : 'text-slate-300'}>/</span>
+                <span className={`tracking-wider uppercase ${isDark ? 'text-sky-300' : 'text-sky-800'}`}>
                   {getEssayTag(essay)}
                 </span>
-                <span className="text-neutral-300">/</span>
-                <span className="bg-neutral-100 text-neutral-600 px-2 py-0.5 rounded text-[10px] font-medium font-sans">
+                <span className={isDark ? 'text-slate-600' : 'text-slate-300'}>/</span>
+                <span className={`px-2 py-0.5 rounded text-[10px] font-medium font-sans ${
+                  isDark ? 'bg-sky-950/60 text-sky-200 border border-sky-800/60' : 'bg-sky-100 text-sky-800'
+                }`}>
                   {viewMode === 'bilingual' ? 'JP & EN' : viewMode.toUpperCase()}
                 </span>
               </div>
               
-              <h2 className="text-xl sm:text-2xl font-serif text-neutral-900 leading-tight">
+              <h2 className={`text-xl sm:text-2xl font-serif leading-tight ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
                 {getEssayTitle(essay)}
                 {viewMode === 'bilingual' && (
-                  <span className="block text-sm sm:text-base text-neutral-500 font-serif font-normal mt-1.5 leading-snug">
+                  <span className={`block text-sm sm:text-base font-serif font-normal mt-1.5 leading-snug ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                     {essay.titleEn}
                   </span>
                 )}
               </h2>
 
-              <div className="flex items-center gap-2 text-[11px] font-mono text-neutral-400">
-                <Clock className="w-3.5 h-3.5 text-neutral-300" />
+              <div className="flex items-center gap-2 text-[11px] font-mono text-slate-400">
+                <Clock className={`w-3.5 h-3.5 ${isDark ? 'text-sky-400/70' : 'text-slate-400'}`} />
                 <span>{getReadTime(essay)}</span>
               </div>
             </header>
@@ -561,7 +569,7 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
             <div className="font-serif">
               {/* 1. Japanese Only */}
               {viewMode === 'ja' && (
-                <div className="text-neutral-800 text-sm sm:text-[15px] leading-relaxed space-y-5 text-justify">
+                <div className={`text-sm sm:text-[15px] leading-relaxed space-y-5 text-justify ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
                   {renderStickerThumb(essay)}
                   {essay.contentJa.map((paragraph, pIdx) => (
                     <p key={pIdx} className="indent-4 leading-loose tracking-wide">
@@ -574,7 +582,7 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
 
               {/* 2. English Only */}
               {viewMode === 'en' && (
-                <div className="text-neutral-800 text-sm sm:text-[15px] leading-relaxed space-y-5 text-justify">
+                <div className={`text-sm sm:text-[15px] leading-relaxed space-y-5 text-justify ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
                   {renderStickerThumb(essay)}
                   {essay.contentEn.map((paragraph, pIdx) => (
                     <p key={pIdx} className="leading-relaxed">
@@ -587,7 +595,7 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
 
               {/* 3. Finnish Only */}
               {viewMode === 'fi' && (
-                <div className="text-neutral-800 text-sm sm:text-[15px] leading-relaxed space-y-5 text-justify">
+                <div className={`text-sm sm:text-[15px] leading-relaxed space-y-5 text-justify ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
                   {renderStickerThumb(essay)}
                   {essay.contentFi.map((paragraph, pIdx) => (
                     <p key={pIdx} className="leading-relaxed">
@@ -604,11 +612,11 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
                   {essay.contentJa.map((paragraphJa, pIdx) => {
                     const paragraphEn = essay.contentEn[pIdx] || '';
                     return (
-                      <div key={pIdx} className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b border-neutral-100 last:border-b-0 last:pb-0">
+                      <div key={pIdx} className={`grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b last:border-b-0 last:pb-0 ${isDark ? 'border-sky-900/40' : 'border-sky-100'}`}>
                         {/* JP Left */}
                         <div className="space-y-2">
-                          <span className="text-[9px] font-mono text-neutral-400 tracking-wider font-bold block uppercase">JP</span>
-                          <div className="text-neutral-800 text-[14px] sm:text-[15px] leading-loose text-justify font-serif tracking-wide">
+                          <span className="text-[9px] font-mono text-slate-400 tracking-wider font-bold block uppercase">JP</span>
+                          <div className={`text-[14px] sm:text-[15px] leading-loose text-justify font-serif tracking-wide ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
                             {pIdx === 0 && renderStickerThumb(essay, 'compact')}
                             <p className="indent-4">
                               {paragraphJa}
@@ -617,9 +625,9 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
                           </div>
                         </div>
                         {/* EN Right */}
-                        <div className="space-y-2 bg-neutral-50/70 p-4 md:p-0 md:bg-transparent rounded-lg md:rounded-none">
-                          <span className="text-[9px] font-mono text-neutral-400 tracking-wider font-bold block uppercase">EN</span>
-                          <p className="text-neutral-600 text-[13px] sm:text-[14px] leading-relaxed text-justify font-serif">
+                        <div className={`space-y-2 p-4 md:p-0 md:bg-transparent rounded-lg md:rounded-none ${isDark ? 'bg-[#0A1728]/70' : 'bg-sky-50/60'}`}>
+                          <span className="text-[9px] font-mono text-slate-400 tracking-wider font-bold block uppercase">EN</span>
+                          <p className={`text-[13px] sm:text-[14px] leading-relaxed text-justify font-serif ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
                             {paragraphEn}
                           </p>
                         </div>
@@ -631,17 +639,21 @@ export default function EssaysPage({ lang, onNavigate, theme = 'dark' }: EssaysP
             </div>
 
             <div className="pt-4 flex justify-end">
-              <span className="font-serif italic text-xs text-neutral-400">■ Yoshi Tsuiji</span>
+              <span className="font-serif italic text-xs text-slate-400">■ Yoshi Tsuiji</span>
             </div>
           </motion.article>
         ))}
       </div>
 
       {/* Back to Home button at the end */}
-      <div className="flex justify-center pt-8 border-t border-neutral-200">
+      <div className={`flex justify-center pt-8 border-t ${isDark ? 'border-sky-900/45' : 'border-sky-200/80'}`}>
         <button
           onClick={() => onNavigate('/')}
-          className="px-8 py-3 bg-neutral-900 hover:bg-neutral-950 text-white rounded-lg text-xs tracking-widest transition-all active:scale-95 font-mono cursor-pointer"
+          className={`px-8 py-3 rounded-lg text-xs tracking-widest transition-all active:scale-95 font-mono cursor-pointer ${
+            isDark
+              ? 'bg-[#0D1B2E] hover:bg-[#12253E] border border-sky-400/40 text-sky-300'
+              : 'bg-sky-900 hover:bg-sky-950 text-white'
+          }`}
         >
           {lang === 'fi' ? 'PALAA ETUSIVULLE' : lang === 'en' ? 'RETURN TO MAIN PAGE' : 'メインページに戻る'}
         </button>

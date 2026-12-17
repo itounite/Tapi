@@ -427,7 +427,7 @@ export default function BioBuilderPage({
         embedded
           ? 'pt-2 pb-8 transition-colors'
           : `min-h-screen py-6 sm:py-10 px-4 sm:px-8 transition-colors ${
-              isDark ? 'bg-[#0d0c14] text-[#F5F3EC]' : 'bg-[#FBF9F6] text-[#2E2E2E]'
+              isDark ? 'bg-[#07111E] text-[#EFF6FF]' : 'bg-[#F3F8FD] text-[#0F1F33]'
             }`
       }
     >
@@ -496,8 +496,8 @@ export default function BioBuilderPage({
                     ? 'border-emerald-500/50 bg-emerald-950/40 text-emerald-300'
                     : 'border-emerald-300 bg-emerald-50 text-emerald-800'
                   : isDark
-                  ? 'border-neutral-800 bg-[#151322] text-neutral-300 hover:border-neutral-700'
-                  : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300'
+                  ? 'border-sky-900/45 bg-[#0D1B2E] text-slate-300 hover:border-sky-700'
+                  : 'border-sky-200 bg-white text-slate-700 hover:border-sky-300'
               }`}
               title="Toggle campaign lock"
             >
@@ -511,8 +511,8 @@ export default function BioBuilderPage({
               onClick={() => setSoundEnabled((s) => !s)}
               className={`inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-colors cursor-pointer shrink-0 ${
                 isDark
-                  ? 'border-neutral-800 bg-[#151322] text-neutral-300 hover:border-neutral-700'
-                  : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300'
+                  ? 'border-sky-900/45 bg-[#0D1B2E] text-slate-300 hover:border-sky-700'
+                  : 'border-sky-200 bg-white text-slate-700 hover:border-sky-300'
               }`}
               aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
               title={soundEnabled ? 'Sound On' : 'Sound Muted'}
@@ -520,7 +520,7 @@ export default function BioBuilderPage({
               {soundEnabled ? (
                 <Volume2 className="w-4 h-4 text-teal-500" />
               ) : (
-                <VolumeX className="w-4 h-4 text-neutral-400" />
+                <VolumeX className="w-4 h-4 text-slate-400" />
               )}
             </button>
           </div>
@@ -535,8 +535,8 @@ export default function BioBuilderPage({
             <div
               className={`p-6 sm:p-8 rounded-3xl border space-y-5 ${
                 isDark
-                  ? 'bg-[#12161f] border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.4)]'
-                  : 'bg-white border-neutral-200 shadow-xs'
+                  ? 'bg-[#0A1728] border-sky-900/45 shadow-[0_8px_30px_rgba(0,0,0,0.4)]'
+                  : 'bg-white border-sky-200/80 shadow-xs'
               }`}
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
@@ -624,8 +624,8 @@ export default function BioBuilderPage({
                     onClick={() => openWorld(wId)}
                     className={`group text-left p-5 rounded-2xl border transition-all flex flex-col justify-between space-y-4 cursor-pointer hover:-translate-y-0.5 ${
                       isDark
-                        ? 'bg-[#151322] border-neutral-800 hover:border-teal-500/50'
-                        : 'bg-white border-neutral-200 hover:border-teal-400 shadow-xs'
+                        ? 'bg-[#0D1B2E] border-sky-900/45 hover:border-sky-400/55'
+                        : 'bg-white border-sky-200/80 hover:border-sky-400 shadow-xs'
                     }`}
                   >
                     <div className="space-y-3">
@@ -728,8 +728,8 @@ export default function BioBuilderPage({
             <div
               className={`p-6 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                 isDark
-                  ? 'bg-[#12161f] border-neutral-800'
-                  : 'bg-white border-neutral-200'
+                  ? 'bg-[#0A1728] border-sky-900/45'
+                  : 'bg-white border-sky-200/80'
               }`}
             >
               <div className="flex items-center gap-3.5">
@@ -782,11 +782,11 @@ export default function BioBuilderPage({
                     className={`w-full text-left p-5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                       unlocked
                         ? isDark
-                          ? 'bg-[#151322] border-neutral-800 hover:border-teal-500/60 cursor-pointer'
-                          : 'bg-white border-neutral-200 hover:border-teal-500 cursor-pointer shadow-xs'
+                          ? 'bg-[#0D1B2E] border-sky-900/45 hover:border-sky-400/55 cursor-pointer'
+                          : 'bg-white border-sky-200/80 hover:border-sky-500 cursor-pointer shadow-xs'
                         : isDark
-                        ? 'bg-[#11101a] border-neutral-900 opacity-55 cursor-not-allowed'
-                        : 'bg-neutral-100/70 border-neutral-200 opacity-60 cursor-not-allowed'
+                        ? 'bg-[#081322] border-sky-950/60 opacity-55 cursor-not-allowed'
+                        : 'bg-sky-50/70 border-sky-200 opacity-60 cursor-not-allowed'
                     }`}
                   >
                     <div className="space-y-1.5">
@@ -868,8 +868,8 @@ export default function BioBuilderPage({
             <div
               className={`p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                 isDark
-                  ? 'bg-[#12161f] border-neutral-800'
-                  : 'bg-white border-neutral-200'
+                  ? 'bg-[#0A1728] border-sky-900/45'
+                  : 'bg-white border-sky-200/80'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -922,10 +922,10 @@ export default function BioBuilderPage({
                     : 'bg-red-50/80 border-red-300'
                   : hintTone === 'warn'
                   ? isDark
-                    ? 'bg-amber-950/30 border-amber-500/40'
-                    : 'bg-amber-50/80 border-amber-300'
+                    ? 'bg-sky-950/40 border-sky-400/45'
+                    : 'bg-sky-50 border-sky-300'
                   : isDark
-                  ? 'bg-[#151824] border-teal-800/60'
+                  ? 'bg-[#0D1B2E] border-teal-800/60'
                   : 'bg-[#F0F7F5] border-teal-200'
               }`}
             >
@@ -962,8 +962,8 @@ export default function BioBuilderPage({
               <div
                 className={`p-4 sm:p-5 rounded-2xl border space-y-3 ${
                   isDark
-                    ? 'bg-[#12161f] border-neutral-800'
-                    : 'bg-white border-neutral-200'
+                    ? 'bg-[#0A1728] border-sky-900/45'
+                    : 'bg-white border-sky-200/80'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1019,21 +1019,21 @@ export default function BioBuilderPage({
               <div
                 className={`lg:col-span-5 p-5 rounded-2xl border space-y-4 ${
                   isDark
-                    ? 'bg-[#151322] border-neutral-800'
-                    : 'bg-white border-neutral-200'
+                    ? 'bg-[#0D1B2E] border-sky-900/45'
+                    : 'bg-white border-sky-200/80'
                 }`}
               >
                 <div className="space-y-1">
                   <h2
                     className={`font-serif text-base font-bold ${
-                      isDark ? 'text-neutral-100' : 'text-neutral-900'
+                      isDark ? 'text-slate-100' : 'text-slate-900'
                     }`}
                   >
                     {t.geneLibrary}
                   </h2>
                   <p
                     className={`text-xs font-serif ${
-                      isDark ? 'text-neutral-400' : 'text-neutral-500'
+                      isDark ? 'text-slate-400' : 'text-slate-500'
                     }`}
                   >
                     {t.geneLibraryHint}
@@ -1077,8 +1077,8 @@ export default function BioBuilderPage({
               <div
                 className={`lg:col-span-7 p-5 rounded-2xl border space-y-5 ${
                   isDark
-                    ? 'bg-[#151322] border-neutral-800'
-                    : 'bg-white border-neutral-200'
+                    ? 'bg-[#0D1B2E] border-sky-900/45'
+                    : 'bg-white border-sky-200/80'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row items-center gap-5">
@@ -1086,8 +1086,8 @@ export default function BioBuilderPage({
                   <div
                     className={`w-32 h-32 rounded-2xl border flex items-center justify-center shrink-0 p-2 ${
                       isDark
-                        ? 'bg-[#10131d] border-neutral-800'
-                        : 'bg-[#F8FAF9] border-neutral-200'
+                        ? 'bg-[#081322] border-sky-900/45'
+                        : 'bg-[#F3F8FD] border-sky-200/80'
                     }`}
                   >
                     <div
@@ -1238,8 +1238,8 @@ export default function BioBuilderPage({
               <div
                 className={`p-5 sm:p-6 rounded-2xl border space-y-5 animate-in fade-in duration-300 ${
                   isDark
-                    ? 'bg-[#12161f] border-neutral-800'
-                    : 'bg-white border-neutral-200'
+                    ? 'bg-[#0A1728] border-sky-900/45'
+                    : 'bg-white border-sky-200/80'
                 }`}
               >
                 {/* 3 Quantitative Stat Bars */}
@@ -1252,8 +1252,8 @@ export default function BioBuilderPage({
                         key={statKey}
                         className={`p-3.5 rounded-xl border space-y-2 ${
                           isDark
-                            ? 'bg-[#171b26] border-neutral-800'
-                            : 'bg-neutral-50 border-neutral-200'
+                            ? 'bg-[#0D1B2E] border-sky-900/45'
+                            : 'bg-sky-50/70 border-sky-200/80'
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-mono">
@@ -1297,8 +1297,8 @@ export default function BioBuilderPage({
                         ? 'bg-red-950/25 border-red-500/40 text-red-100'
                         : 'bg-red-50 border-red-300 text-red-950'
                       : isDark
-                      ? 'bg-amber-950/25 border-amber-500/40 text-amber-100'
-                      : 'bg-amber-50 border-amber-300 text-amber-950'
+                      ? 'bg-sky-950/35 border-sky-400/45 text-sky-100'
+                      : 'bg-sky-50 border-sky-300 text-sky-950'
                   }`}
                 >
                   <p className="text-sm font-serif leading-relaxed">{simResult.msg}</p>

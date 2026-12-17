@@ -194,8 +194,8 @@ export default function RaspberryPiSection({ lang, theme = 'light' }: RaspberryP
       {/* Section Header */}
       <div className={`p-6 sm:p-8 rounded-3xl border transition-all ${
         isDark 
-          ? 'bg-[#151221] border-neutral-800 shadow-[0_8px_30px_rgba(0,0,0,0.4)]' 
-          : 'bg-white border-neutral-200/90 shadow-sm'
+          ? 'bg-[#0D1B2E] border-sky-900/45 shadow-[0_8px_30px_rgba(0,0,0,0.4)]' 
+          : 'bg-white border-sky-200/80 shadow-sm'
       }`}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-2">
@@ -252,8 +252,8 @@ export default function RaspberryPiSection({ lang, theme = 'light' }: RaspberryP
               rel="noreferrer noopener"
               className={`group p-4 sm:p-5 rounded-2xl border transition-all duration-200 flex items-start gap-4 sm:gap-5 cursor-pointer ${
                 isDark 
-                  ? 'bg-[#181524] border-neutral-800/90 hover:border-amber-500/50 hover:bg-[#201c30] shadow-md hover:shadow-xl hover:-translate-y-0.5' 
-                  : 'bg-white border-neutral-200/90 hover:border-neutral-400 hover:shadow-md hover:-translate-y-0.5'
+                  ? 'bg-[#0D1B2E] border-sky-900/45 hover:border-sky-400/55 hover:bg-[#12253E] shadow-md hover:shadow-xl hover:-translate-y-0.5' 
+                  : 'bg-white border-sky-200/80 hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5'
               }`}
             >
               {/* Distinctive Illustrated Icon Container */}
@@ -263,47 +263,47 @@ export default function RaspberryPiSection({ lang, theme = 'light' }: RaspberryP
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <h3 className={`font-serif text-lg sm:text-xl font-bold flex items-center gap-1 transition-colors ${
-                    isDark ? 'text-neutral-100 group-hover:text-amber-400' : 'text-neutral-900 group-hover:text-rose-600'
+                    isDark ? 'text-slate-100 group-hover:text-sky-300' : 'text-slate-900 group-hover:text-sky-700'
                   }`}>
                     <span>{item.name}</span>
                     <ChevronRight className={`w-5 h-5 transition-transform group-hover:translate-x-1 ${
-                      isDark ? 'text-neutral-400 group-hover:text-amber-400' : 'text-neutral-500 group-hover:text-rose-600'
+                      isDark ? 'text-slate-400 group-hover:text-sky-300' : 'text-slate-500 group-hover:text-sky-700'
                     }`} />
                   </h3>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-neutral-500/20 text-neutral-400">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-sky-500/20 text-slate-400">
                     {localizedBadge}
                   </span>
                   <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-medium ${
                     isDark 
-                      ? 'bg-amber-950/40 text-amber-300/90 border border-amber-500/30' 
-                      : 'bg-rose-50 text-rose-700 border border-rose-200/80'
+                      ? 'bg-sky-950/50 text-sky-300 border border-sky-400/35' 
+                      : 'bg-sky-50 text-sky-800 border border-sky-200'
                   }`}>
                     🎯 {localizedAge}
                   </span>
                 </div>
 
                 <p className={`text-xs sm:text-sm font-serif leading-relaxed line-clamp-2 ${
-                  isDark ? 'text-neutral-300' : 'text-neutral-600'
+                  isDark ? 'text-slate-300' : 'text-slate-600'
                 }`}>
                   {localizedDesc}
                 </p>
 
                 {/* Pointer: What you need */}
                 <div className={`pt-2 mt-2 border-t flex items-start gap-1.5 text-[11px] font-mono leading-tight ${
-                  isDark ? 'border-neutral-800/80' : 'border-neutral-100'
+                  isDark ? 'border-sky-900/45' : 'border-sky-100'
                 }`}>
                   <span className={`inline-flex items-center gap-1 font-semibold shrink-0 ${
                     item.needsHardware
-                      ? (isDark ? 'text-amber-400' : 'text-rose-600')
-                      : (isDark ? 'text-neutral-400' : 'text-neutral-500')
+                      ? (isDark ? 'text-sky-300' : 'text-sky-700')
+                      : (isDark ? 'text-slate-400' : 'text-slate-500')
                   }`}>
                     <span>👉</span>
                     <span>{t.whatYouNeed}:</span>
                   </span>
                   <span className={`font-serif text-xs ${
                     item.needsHardware
-                      ? (isDark ? 'text-amber-200/90 font-medium' : 'text-rose-900 font-medium')
-                      : (isDark ? 'text-neutral-300' : 'text-neutral-700')
+                      ? (isDark ? 'text-sky-200/90 font-medium' : 'text-sky-900 font-medium')
+                      : (isDark ? 'text-slate-300' : 'text-slate-700')
                   }`}>
                     {localizedRequirements}
                   </span>

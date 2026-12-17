@@ -69,29 +69,29 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
   return (
     <div className={`mt-0 pt-8 sm:pt-10 pb-8 px-4 sm:px-6 rounded-3xl border transition-all ${
       isDark 
-        ? 'bg-[#12101a] border-amber-900/40 shadow-[0_12px_40px_rgba(0,0,0,0.6)]' 
-        : 'bg-[#fcfaf7] border-amber-200/80 shadow-md'
+        ? 'bg-[#0A1728] border-sky-900/45 shadow-[0_12px_40px_rgba(0,0,0,0.6)]' 
+        : 'bg-white border-sky-200/80 shadow-md'
     }`}>
       {/* Header with Title and Scroll Arrows */}
       <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-6">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border text-[11px] font-mono tracking-widest uppercase mb-2"
             style={{
-              borderColor: isDark ? 'rgba(245, 158, 11, 0.4)' : 'rgba(217, 119, 6, 0.3)',
-              backgroundColor: isDark ? 'rgba(245, 158, 11, 0.1)' : 'rgba(254, 243, 199, 0.6)',
-              color: isDark ? '#FCD34D' : '#92400E'
+              borderColor: isDark ? 'rgba(56, 189, 248, 0.4)' : 'rgba(2, 132, 199, 0.3)',
+              backgroundColor: isDark ? 'rgba(14, 165, 233, 0.12)' : 'rgba(224, 242, 254, 0.7)',
+              color: isDark ? '#7DD3FC' : '#0369A1'
             }}
           >
             <BookMarked className="w-3.5 h-3.5" />
             <span>{t.sectionBadge}</span>
           </div>
           <h2 className={`text-2xl sm:text-3xl font-serif font-bold tracking-tight ${
-            isDark ? 'text-neutral-100' : 'text-neutral-900'
+            isDark ? 'text-slate-100' : 'text-slate-900'
           }`}>
             {t.sectionTitle}
           </h2>
           <p className={`text-xs sm:text-sm font-serif mt-1 max-w-xl ${
-            isDark ? 'text-neutral-400' : 'text-neutral-600'
+            isDark ? 'text-slate-400' : 'text-slate-600'
           }`}>
             {t.sectionSubtitle}
           </p>
@@ -99,7 +99,7 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
 
         {/* Scroll Controls */}
         <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
-          <span className="text-[11px] font-mono text-neutral-400 hidden md:inline-block mr-2">
+          <span className="text-[11px] font-mono text-slate-400 hidden md:inline-block mr-2">
             {t.shelfHint}
           </span>
           <button
@@ -110,9 +110,9 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
             className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer border ${
               canScrollLeft
                 ? isDark 
-                  ? 'bg-amber-950/60 hover:bg-amber-900/80 border-amber-500/40 text-amber-300 shadow-sm active:scale-95' 
-                  : 'bg-white hover:bg-amber-50 border-neutral-300 text-neutral-800 shadow-sm active:scale-95'
-                : 'opacity-30 cursor-not-allowed border-neutral-700 text-neutral-500'
+                  ? 'bg-sky-950/60 hover:bg-sky-900/80 border-sky-400/40 text-sky-300 shadow-sm active:scale-95' 
+                  : 'bg-white hover:bg-sky-50 border-sky-200 text-sky-800 shadow-sm active:scale-95'
+                : 'opacity-30 cursor-not-allowed border-slate-700 text-slate-500'
             }`}
           >
             <ChevronLeft className="w-5 h-5" />
@@ -125,9 +125,9 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
             className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer border ${
               canScrollRight
                 ? isDark 
-                  ? 'bg-amber-950/60 hover:bg-amber-900/80 border-amber-500/40 text-amber-300 shadow-sm active:scale-95' 
-                  : 'bg-white hover:bg-amber-50 border-neutral-300 text-neutral-800 shadow-sm active:scale-95'
-                : 'opacity-30 cursor-not-allowed border-neutral-700 text-neutral-500'
+                  ? 'bg-sky-950/60 hover:bg-sky-900/80 border-sky-400/40 text-sky-300 shadow-sm active:scale-95' 
+                  : 'bg-white hover:bg-sky-50 border-sky-200 text-sky-800 shadow-sm active:scale-95'
+                : 'opacity-30 cursor-not-allowed border-slate-700 text-slate-500'
             }`}
           >
             <ChevronRight className="w-5 h-5" />
@@ -169,7 +169,7 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
                   
                   {/* Book Ribbon / Badge */}
                   <div className="absolute top-2 right-2 z-20">
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-sm bg-black/70 backdrop-blur-xs text-amber-300 font-medium tracking-tight">
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-sm bg-slate-950/75 backdrop-blur-xs text-sky-300 font-medium tracking-tight">
                       {localizedBadge}
                     </span>
                   </div>
@@ -183,8 +183,8 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
                   />
 
                   {/* Hover Overlay with Quick Quote & Goodreads button */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-2.5 z-30 flex flex-col justify-end text-left">
-                    <p className="text-[10px] font-serif text-amber-200 line-clamp-3 mb-2 italic">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-2.5 z-30 flex flex-col justify-end text-left">
+                    <p className="text-[10px] font-serif text-sky-200 line-clamp-3 mb-2 italic">
                       {localizedLesson}
                     </p>
                     <a
@@ -192,7 +192,7 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
                       target="_blank"
                       rel="noreferrer noopener"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center justify-center gap-1 w-full py-1 px-1.5 rounded-sm bg-amber-500 hover:bg-amber-400 text-stone-950 text-[10px] font-mono font-bold transition-colors"
+                      className="inline-flex items-center justify-center gap-1 w-full py-1 px-1.5 rounded-sm bg-sky-400 hover:bg-sky-300 text-slate-950 text-[10px] font-mono font-bold transition-colors"
                     >
                       <span>{book.externalShortLabel || 'Goodreads'}</span>
                       <ExternalLink className="w-2.5 h-2.5" />
@@ -208,12 +208,12 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
                   <h4 
                     onClick={() => setActiveBook(book)}
                     className={`font-serif text-xs font-semibold line-clamp-1 cursor-pointer transition-colors ${
-                      isDark ? 'text-neutral-200 hover:text-amber-400' : 'text-neutral-800 hover:text-amber-700'
+                      isDark ? 'text-slate-100 hover:text-sky-300' : 'text-slate-800 hover:text-sky-700'
                     }`}
                   >
                     {book.title}
                   </h4>
-                  <p className="font-mono text-[10px] text-neutral-400 truncate mt-0.5">
+                  <p className="font-mono text-[10px] text-slate-400 truncate mt-0.5">
                     {book.author}
                   </p>
                 </div>
@@ -222,19 +222,19 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
           })}
         </div>
 
-        {/* Realistic Wooden Shelf Ledge */}
+        {/* Nordic Frosted Shelf Ledge */}
         <div className="relative mt-1">
           {/* Top shelf surface edge */}
           <div className={`h-3 w-full rounded-xs transition-colors shadow-inner ${
             isDark 
-              ? 'bg-gradient-to-r from-[#2e1d10] via-[#4a2e1b] to-[#2e1d10] border-t border-amber-600/40' 
-              : 'bg-gradient-to-r from-[#8c593b] via-[#a86e49] to-[#8c593b] border-t border-amber-300'
+              ? 'bg-gradient-to-r from-[#12263F] via-[#1C3859] to-[#12263F] border-t border-sky-400/45' 
+              : 'bg-gradient-to-r from-[#D5E6F7] via-[#EBF3FC] to-[#D5E6F7] border-t border-sky-300'
           }`} />
           {/* Front shelf plank depth & shadow */}
           <div className={`h-4 w-full rounded-b-md shadow-lg transition-colors ${
             isDark 
-              ? 'bg-gradient-to-r from-[#1c120a] via-[#2a1a0f] to-[#1c120a] border-b border-black/40' 
-              : 'bg-gradient-to-r from-[#5c371e] via-[#6d4225] to-[#5c371e] border-b border-black/20'
+              ? 'bg-gradient-to-r from-[#091525] via-[#0E2036] to-[#091525] border-b border-black/45' 
+              : 'bg-gradient-to-r from-[#9EC0DF] via-[#B4D0EA] to-[#9EC0DF] border-b border-sky-900/15'
           }`} />
         </div>
       </div>
@@ -248,8 +248,8 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
           <div 
             className={`relative max-w-lg w-full max-h-[90dvh] overflow-y-auto rounded-2xl border p-5 sm:p-7 space-y-4 sm:space-y-5 transition-all shadow-2xl ${
               isDark 
-                ? 'bg-[#181524] border-amber-500/30 text-[#F5F3EC]' 
-                : 'bg-white border-amber-200 text-[#2E2E2E]'
+                ? 'bg-[#0D1B2E] border-sky-400/35 text-[#EFF6FF]' 
+                : 'bg-white border-sky-200 text-[#0F1F33]'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
@@ -268,15 +268,19 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
 
               {/* Title & Author */}
               <div className="space-y-1.5 flex-1 min-w-0">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-sm bg-amber-500/20 text-amber-300 font-semibold border border-amber-500/30">
+                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-sm font-semibold border ${
+                  isDark
+                    ? 'bg-sky-500/20 text-sky-300 border-sky-400/35'
+                    : 'bg-sky-100 text-sky-800 border-sky-200'
+                }`}>
                   {lang === 'fi' ? activeBook.badgeFi : lang === 'en' ? activeBook.badgeEn : activeBook.badgeJa}
                 </span>
                 <h3 className={`font-serif text-base sm:text-xl font-bold leading-tight ${
-                  isDark ? 'text-neutral-100' : 'text-neutral-900'
+                  isDark ? 'text-slate-100' : 'text-slate-900'
                 }`}>
                   {lang === 'fi' ? activeBook.titleFi : lang === 'en' ? activeBook.titleEn : activeBook.titleJa}
                 </h3>
-                <p className="font-mono text-xs text-neutral-400">
+                <p className="font-mono text-xs text-slate-400">
                   by {activeBook.author}
                 </p>
               </div>
@@ -284,9 +288,9 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
 
             {/* Core Message / Lesson */}
             <div className={`p-3.5 sm:p-4 rounded-xl border space-y-2 ${
-              isDark ? 'bg-[#12101b] border-neutral-800' : 'bg-amber-50/70 border-amber-200/60'
+              isDark ? 'bg-[#081322] border-sky-900/50' : 'bg-sky-50/75 border-sky-200/80'
             }`}>
-              <div className="flex items-center gap-2 text-xs font-mono font-medium text-amber-400">
+              <div className={`flex items-center gap-2 text-xs font-mono font-medium ${isDark ? 'text-sky-300' : 'text-sky-800'}`}>
                 <Quote className="w-3.5 h-3.5" />
                 <span>{t.coreMessage}</span>
               </div>
@@ -297,7 +301,7 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
 
             {/* Direct Quote */}
             <blockquote className={`pl-3 border-l-2 text-xs sm:text-sm italic font-serif ${
-              isDark ? 'border-amber-500/60 text-amber-200/90' : 'border-amber-500 text-neutral-700'
+              isDark ? 'border-sky-400/60 text-sky-100/90' : 'border-sky-500 text-slate-700'
             }`}>
               {lang === 'fi' ? activeBook.quoteFi : lang === 'en' ? activeBook.quoteEn : activeBook.quoteJa}
             </blockquote>
@@ -309,8 +313,8 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
                 onClick={() => setActiveBook(null)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-mono transition-colors cursor-pointer border min-h-[44px] flex items-center justify-center touch-manipulation active:scale-95 ${
                   isDark 
-                    ? 'border-neutral-700 bg-neutral-800 hover:bg-neutral-700 text-neutral-300' 
-                    : 'border-neutral-300 bg-neutral-100 hover:bg-neutral-200 text-neutral-700'
+                    ? 'border-sky-800 bg-[#12253E] hover:bg-[#193252] text-slate-200' 
+                    : 'border-sky-200 bg-sky-50 hover:bg-sky-100 text-slate-700'
                 }`}
               >
                 {t.close}
@@ -319,7 +323,11 @@ export default function Bookshelf({ lang, theme = 'dark' }: BookshelfProps) {
                 href={activeBook.goodreadsUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-mono font-bold transition-all shadow-md hover:shadow-lg min-h-[44px] touch-manipulation active:scale-95"
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-bold transition-all shadow-md hover:shadow-lg min-h-[44px] touch-manipulation active:scale-95 ${
+                  isDark
+                    ? 'bg-sky-400 hover:bg-sky-300 text-slate-950'
+                    : 'bg-sky-700 hover:bg-sky-800 text-white'
+                }`}
               >
                 <span>
                   {lang === 'fi'

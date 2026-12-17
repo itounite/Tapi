@@ -211,24 +211,24 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
       <div 
         className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
           isDark 
-            ? 'bg-gradient-to-br from-[#161324] via-[#1a162b] to-[#141121] border-neutral-800 text-neutral-100 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
-            : 'bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border-amber-200/90 text-neutral-900 shadow-sm'
+            ? 'bg-gradient-to-br from-[#0A1728] via-[#0E2038] to-[#081322] border-sky-900/50 text-slate-100 shadow-[0_8px_30px_rgba(0,0,0,0.5)]' 
+            : 'bg-gradient-to-br from-sky-50/95 via-white to-[#EAF3FC] border-sky-200/90 text-slate-900 shadow-sm'
         }`}
       >
         {/* Top Header Row: Prominent Week Chapter Heading + Day Navigation Controls */}
         <div className={`px-4 sm:px-6 py-3 border-b flex flex-col md:flex-row md:items-center justify-between gap-3 ${
-          isDark ? 'border-neutral-800/80 bg-neutral-900/40' : 'border-amber-200/70 bg-amber-100/35'
+          isDark ? 'border-sky-900/50 bg-[#07111E]/55' : 'border-sky-200/70 bg-sky-100/45'
         }`}>
           
           {/* PROMINENT, HIGHLY VISIBLE WEEK HEADING */}
           <div className="flex items-center gap-2.5 min-w-0">
             <span className={`inline-flex items-center justify-center w-6 h-6 rounded-md shrink-0 text-xs ${
-              isDark ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-200/80 text-amber-900'
+              isDark ? 'bg-sky-500/20 text-sky-300' : 'bg-sky-200/80 text-sky-900'
             }`}>
-              ✦
+              ❄
             </span>
             <h2 className={`font-serif text-sm sm:text-base md:text-lg font-bold tracking-tight truncate ${
-              isDark ? 'text-amber-300' : 'text-amber-950'
+              isDark ? 'text-sky-200' : 'text-sky-950'
             }`}>
               {curWeekTitle}
             </h2>
@@ -239,9 +239,9 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
             
             {/* Day indicator badge */}
             <span className={`inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-2.5 py-1 rounded-lg border ${
-              isDark ? 'bg-neutral-800/90 text-neutral-200 border-neutral-700' : 'bg-white text-neutral-800 border-neutral-300 shadow-2xs'
+              isDark ? 'bg-[#102238] text-slate-100 border-sky-800/70' : 'bg-white text-slate-800 border-sky-200 shadow-2xs'
             }`}>
-              <BookOpen className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <BookOpen className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
               <span>{labels.dayLabel[lang]}</span>
             </span>
 
@@ -257,7 +257,7 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
                 type="button"
                 onClick={handleJumpToToday}
                 className={`text-[11px] font-mono px-2 py-1 rounded-lg font-semibold border cursor-pointer transition active:scale-95 touch-manipulation ${
-                  isDark ? 'bg-amber-950/50 text-amber-300 border-amber-800 hover:bg-amber-900/60' : 'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200'
+                  isDark ? 'bg-sky-950/60 text-sky-300 border-sky-700 hover:bg-sky-900/70' : 'bg-sky-100 text-sky-800 border-sky-300 hover:bg-sky-200'
                 }`}
                 title="Back to today's date"
               >
@@ -266,13 +266,15 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
             )}
 
             {/* Prev / Next Day Switcher */}
-            <div className="inline-flex items-center border rounded-lg overflow-hidden divide-x dark:border-neutral-700 dark:divide-neutral-700 border-neutral-300 divide-neutral-200 shrink-0 bg-white dark:bg-neutral-900 shadow-2xs">
+            <div className={`inline-flex items-center border rounded-lg overflow-hidden divide-x shrink-0 shadow-2xs ${
+              isDark ? 'border-sky-800/70 divide-sky-800/70 bg-[#102238]' : 'border-sky-200 divide-sky-200 bg-white'
+            }`}>
               <button 
                 type="button"
                 onClick={handlePrevDay}
                 aria-label="Previous day quote"
-                className={`p-1.5 sm:p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all cursor-pointer active:scale-95 touch-manipulation ${
-                  isDark ? 'text-neutral-300' : 'text-neutral-700'
+                className={`p-1.5 sm:p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center transition-all cursor-pointer active:scale-95 touch-manipulation ${
+                  isDark ? 'text-slate-200 hover:bg-sky-900/50' : 'text-slate-700 hover:bg-sky-50'
                 }`}
                 title="Previous Day"
               >
@@ -282,8 +284,8 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
                 type="button"
                 onClick={handleNextDay}
                 aria-label="Next day quote"
-                className={`p-1.5 sm:p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all cursor-pointer active:scale-95 touch-manipulation ${
-                  isDark ? 'text-neutral-300' : 'text-neutral-700'
+                className={`p-1.5 sm:p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center transition-all cursor-pointer active:scale-95 touch-manipulation ${
+                  isDark ? 'text-slate-200 hover:bg-sky-900/50' : 'text-slate-700 hover:bg-sky-50'
                 }`}
                 title="Next Day"
               >
@@ -297,10 +299,10 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
               onClick={handleToggleSpeak}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer active:scale-95 touch-manipulation min-h-[32px] border ${
                 isPlayingAudio
-                  ? 'bg-amber-600 text-white border-amber-600 animate-pulse'
+                  ? 'bg-sky-600 text-white border-sky-600 animate-pulse'
                   : isDark
-                  ? 'bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border-neutral-700'
-                  : 'bg-white hover:bg-amber-50 text-neutral-800 border-neutral-300 shadow-2xs'
+                  ? 'bg-[#102238] hover:bg-[#17304F] text-slate-200 border-sky-800/70'
+                  : 'bg-white hover:bg-sky-50 text-slate-800 border-sky-200 shadow-2xs'
               }`}
               title="Read aloud for kids"
             >
@@ -311,7 +313,7 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
                 </>
               ) : (
                 <>
-                  <Volume2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                  <Volume2 className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
                   <span className="hidden sm:inline">{labels.listenBtn[lang]}</span>
                 </>
               )}
@@ -323,8 +325,8 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
               onClick={() => setIsExpanded(!isExpanded)}
               className={`p-1.5 rounded-lg transition-all cursor-pointer active:scale-95 touch-manipulation min-w-[32px] min-h-[32px] flex items-center justify-center border ${
                 isDark 
-                  ? 'border-neutral-700 text-neutral-400 hover:text-white hover:bg-neutral-800' 
-                  : 'border-neutral-300 bg-white text-neutral-500 hover:text-neutral-900 hover:bg-amber-50 shadow-2xs'
+                  ? 'border-sky-800/70 text-slate-300 hover:text-white hover:bg-sky-900/50' 
+                  : 'border-sky-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-sky-50 shadow-2xs'
               }`}
               aria-label={isExpanded ? 'Collapse quote banner' : 'Expand quote banner'}
               title={isExpanded ? 'Collapse' : 'Expand'}
@@ -340,7 +342,7 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
           {/* Teacher Attribution Kicker */}
           <div className="flex items-center gap-2">
             <span className={`text-xs sm:text-sm font-mono uppercase tracking-wider font-bold ${
-              isDark ? 'text-amber-400' : 'text-amber-800'
+              isDark ? 'text-sky-300' : 'text-sky-800'
             }`}>
               {lang === 'ja' 
                 ? `今日の先生：${curTeacher}` 
@@ -355,7 +357,7 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
             <p className={`text-lg sm:text-xl md:text-2xl font-bold font-serif leading-snug tracking-tight break-words text-balance ${
               isDark 
                 ? 'text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]' 
-                : 'text-neutral-950 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]'
+                : 'text-slate-950 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]'
             }`}>
               “{curQuote}”
             </p>
@@ -366,12 +368,12 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
             <div className="pt-2">
               <div className={`p-3.5 sm:p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 ${
                 isDark 
-                  ? 'bg-[#100d1b] border-neutral-750/70 text-neutral-200' 
-                  : 'bg-white/95 border-amber-200/90 text-neutral-800 shadow-xs'
+                  ? 'bg-[#071220] border-sky-900/50 text-slate-200' 
+                  : 'bg-white/95 border-sky-200/90 text-slate-800 shadow-xs'
               }`}>
                 <div className="space-y-1.5 flex-1">
                   <span className={`text-xs font-bold block ${
-                    isDark ? 'text-amber-400' : 'text-amber-800'
+                    isDark ? 'text-sky-300' : 'text-sky-800'
                   }`}>
                     {labels.thinkHeader[lang]}
                   </span>
@@ -389,8 +391,8 @@ export default function DailyQuoteBanner({ lang, theme }: DailyQuoteBannerProps)
                       isRead
                         ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                         : isDark
-                        ? 'bg-amber-500 hover:bg-amber-400 text-neutral-950 shadow-md'
-                        : 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm'
+                        ? 'bg-sky-400 hover:bg-sky-300 text-slate-950 shadow-md'
+                        : 'bg-sky-700 hover:bg-sky-800 text-white shadow-sm'
                     }`}
                   >
                     {isRead ? (
