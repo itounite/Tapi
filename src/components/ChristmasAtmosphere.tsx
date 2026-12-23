@@ -28,7 +28,7 @@ function getIsBannerActive(): boolean {
  * Features:
  * 1. Delicate, warm twinkling fairy lights garland along top edge & Dec 2-5 plane-towed birthday banner
  * 2. RIGHT SIDE: Sticky character family (Mother in dark navy blue, Little Girl in pink, Boy in black)
- *    standing naturally without any platform, with "Onnellinen" and "幸せな" scribbled in pink
+ *    standing naturally without any platform, with "Rakastan Sinua" and "大好き" scribbled in pink
  *    in concentric child-like arches above them
  * 3. Fully size-optimized for mobile viewports so it never crowds or overflows on phones
  * 4. Glittering crystal snowflakes drifting gently across the page
@@ -348,7 +348,7 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
 
       {/* ==================================================================================== */}
       {/* 2. RIGHT SIDE: STICKY FAMILY (MOTHER IN NAVY, GIRL IN PINK, BOY IN BLACK, NO PLATFORM) */}
-      {/*    & ARCHED SCRIBBLED "Onnellinen" + "幸せな" IN CRISP PINK ABOVE                   */}
+      {/*    & ARCHED SCRIBBLED "Rakastan Sinua" + "大好き" IN CRISP PINK ABOVE               */}
       {/*    Downsized on mobile so it stays neatly in the corner and never obscures text.      */}
       {/* ==================================================================================== */}
       <div
@@ -375,37 +375,37 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
                 />
               </filter>
 
-              {/* Arch Path for the Hand-Scribbled Text "Onnellinen" */}
+              {/* Arch Path for the Hand-Scribbled Text "Rakastan Sinua" */}
               <path
-                id="onnellinenScribbleArchPath"
-                d="M 25,124 Q 160,42 295,124"
+                id="rakastanSinuaScribbleArchPath"
+                d="M 16,126 Q 160,36 304,126"
                 fill="none"
               />
 
-              {/* Concentric Lower Arch Path for the Hand-Scribbled Japanese Text "幸せな" */}
+              {/* Concentric Lower Arch Path for the Hand-Scribbled Japanese Text "大好き" */}
               <path
-                id="shiawasenaScribbleArchPath"
+                id="daisukiScribbleArchPath"
                 d="M 52,156 Q 160,84 268,156"
                 fill="none"
               />
             </defs>
 
             {/* ------------------------------------------------------------- */}
-            {/* "Onnellinen" & "幸せな" IN SWEET GIRL'S PINK SCRIBBLE STYLE   */}
+            {/* "Rakastan Sinua" & "大好き" IN SWEET GIRL'S PINK SCRIBBLE STYLE */}
             {/* Highly visible, bold, legible without obstructive black fills */}
             {/* ------------------------------------------------------------- */}
             <g className="select-none" filter="url(#scribbleTextFilter)">
-              {/* LINE 1: Onnellinen (arched in girl's pink scribble handwriting) */}
+              {/* LINE 1: Rakastan Sinua (arched in girl's pink scribble handwriting) */}
               <text>
                 <textPath
-                  href="#onnellinenScribbleArchPath"
+                  href="#rakastanSinuaScribbleArchPath"
                   startOffset="50%"
                   textAnchor="middle"
                   style={{
                     fontFamily: "'Chalkboard SE', 'Comic Sans MS', 'Caveat', cursive, sans-serif",
-                    fontSize: '27px',
+                    fontSize: '23px',
                     fontWeight: '800',
-                    letterSpacing: '0.06em',
+                    letterSpacing: '0.04em',
                     fill: isDark ? '#FDA4AF' : '#E11D48',
                     stroke: isDark ? '#BE123C' : '#9F1239',
                     strokeWidth: '0.75px',
@@ -413,14 +413,14 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
                     strokeLinejoin: 'round',
                   }}
                 >
-                  Onnellinen
+                  Rakastan Sinua
                 </textPath>
               </text>
 
-              {/* LINE 2: 幸せな (below Onnellinen, arched in matching pink scribble style) */}
+              {/* LINE 2: 大好き (below Rakastan Sinua, arched in matching pink scribble style) */}
               <text>
                 <textPath
-                  href="#shiawasenaScribbleArchPath"
+                  href="#daisukiScribbleArchPath"
                   startOffset="50%"
                   textAnchor="middle"
                   style={{
@@ -435,7 +435,7 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
                     strokeLinejoin: 'round',
                   }}
                 >
-                  幸せな
+                  大好き
                 </textPath>
               </text>
 
