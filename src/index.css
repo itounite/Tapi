@@ -134,6 +134,24 @@ body.theme-dark {
   }
 }
 
+@keyframes ornament-sway {
+  0%, 100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 .animate-twinkle-bulb {
   animation: twinkle-bulb 3s ease-in-out infinite;
 }
@@ -148,6 +166,16 @@ body.theme-dark {
 
 .animate-sway-gentle {
   animation: sway-gentle 4s ease-in-out infinite;
+}
+
+.animate-ornament-sway {
+  transform-origin: top center;
+  animation: ornament-sway 5.5s ease-in-out infinite;
+}
+
+.animate-eq-bar {
+  transform-origin: bottom center;
+  animation: eq-bar 1.1s ease-in-out infinite;
 }
 
 /* Crisp Nordic snow-blue scrollbars */

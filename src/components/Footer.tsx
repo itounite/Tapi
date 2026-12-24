@@ -106,11 +106,21 @@ export default function Footer({ lang, theme = 'dark' }: FooterProps) {
 
       {/* Main Footer Content in Front (z-10) */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-4">
-        <div className="flex justify-center items-center gap-2">
+        <div className="flex justify-center items-center gap-2.5">
+          <div className={`w-8 h-9 rounded-lg overflow-hidden border shrink-0 shadow-xs ${
+            isDark ? 'border-sky-200/35' : 'border-stone-300/80'
+          }`}>
+            <img
+              src="/assets/aistudio/1000224655.jpg_995c7240.png"
+              alt="Tapi Life Logo"
+              className="w-full h-full object-cover object-center"
+              referrerPolicy="no-referrer"
+            />
+          </div>
           <span className={`tracking-widest font-medium uppercase text-sm ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
             TAPI LIFE
           </span>
-          <span className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-sky-400/60' : 'bg-sky-400'}`} />
+          <span className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-emerald-300/60' : 'bg-emerald-700/45'}`} />
           <span className={`text-[10px] uppercase font-mono notranslate ${isDark ? 'text-slate-400' : 'text-slate-500'}`} translate="no">
             辻義 / YOSHI TSUIJI
           </span>

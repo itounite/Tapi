@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { User, BookOpen, MessageSquare, Instagram, Menu, X, Home, Sun, Moon, GraduationCap, ChevronDown, Compass, Dna, Library } from 'lucide-react';
 import { Language, ThemeMode } from '../types';
-import tapiCupLogo from '../assets/images/tapi_cup_logo.svg';
 
 interface HeaderProps {
   lang: Language;
@@ -88,14 +87,31 @@ export default function Header({
           tabIndex={0}
           onKeyDown={(e) => { if (e.key === 'Enter') handleNav('/'); }}
         >
-          {/* Authentic Tapioka Cup Character Logo */}
-          <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center">
-            <img 
-              src={tapiCupLogo} 
-              alt="Tapi Life King Tapioka Cup Logo" 
-              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
-              referrerPolicy="no-referrer"
-            />
+          {/* Uploaded Christmas King Tapioca Plushie Logo framed as a subtle keepsake ornament */}
+          <div className="relative w-10 h-11 sm:w-11 sm:h-12 shrink-0 flex items-center justify-center">
+            {/* Subtle ornament hanger loop & silver cap */}
+            <div className="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 flex flex-col items-center z-10" aria-hidden="true">
+              <div className={`w-2.5 h-1.5 rounded-t-full border border-b-0 ${
+                isDark ? 'border-slate-300/70' : 'border-slate-400/80'
+              }`} />
+              <div className={`w-3.5 h-1.5 rounded-[2px] -mt-0.5 shadow-xs ${
+                isDark
+                  ? 'bg-gradient-to-b from-slate-200 to-slate-400'
+                  : 'bg-gradient-to-b from-amber-100 via-amber-200/90 to-stone-300'
+              }`} />
+            </div>
+            <div className={`w-full h-full rounded-[13px] overflow-hidden border transition-all duration-300 group-hover:scale-105 ${
+              isDark
+                ? 'border-sky-200/45 shadow-[0_2px_10px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.08)]'
+                : 'border-stone-300/80 shadow-[0_2px_8px_rgba(15,31,51,0.14),0_0_0_1px_rgba(255,255,255,0.8)]'
+            }`}>
+              <img 
+                src="/assets/aistudio/1000224655.jpg_995c7240.png" 
+                alt="Tapi Life Christmas King Tapioka Logo" 
+                className="w-full h-full object-cover object-center"
+                referrerPolicy="no-referrer"
+              />
+            </div>
           </div>
 
           {/* Clean TAPI [Subtle Nordic Christmas Tree] LIFE Brand Title */}

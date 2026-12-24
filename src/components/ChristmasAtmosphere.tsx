@@ -70,22 +70,145 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
     { left: '97%', size: 16, color: isDark ? '#BAE6FD' : '#0EA5E9', glow: '#BAE6FD', delay: 5.3, fallDuration: 18.5, glitterDuration: 1.65, driftX: -12 },
   ];
 
-  // Nordic Christmas & New Year lights: Snow Blue, Glacial Ice White, Aurora Pine Emerald, Winter Holly Red
+  // Subtle Nordic Christmas & New Year lights: Pearl Frost, Muted Ice Blue, Soft Pine Sage, Champagne Mist, Dusty Berry
   const fairyLights = [
-    { color: '#7DD3FC', glow: 'rgba(125, 211, 252, 0.7)', delay: '0s' },
-    { color: '#F0F9FF', glow: 'rgba(224, 242, 254, 0.75)', delay: '0.8s' },
-    { color: '#34D399', glow: 'rgba(52, 211, 153, 0.6)', delay: '1.4s' },
-    { color: '#38BDF8', glow: 'rgba(56, 189, 248, 0.7)', delay: '0.4s' },
-    { color: '#FB7185', glow: 'rgba(251, 113, 133, 0.6)', delay: '1.9s' },
-    { color: '#E0F2FE', glow: 'rgba(186, 230, 253, 0.7)', delay: '1.1s' },
-    { color: '#7DD3FC', glow: 'rgba(125, 211, 252, 0.7)', delay: '0.3s' },
-    { color: '#34D399', glow: 'rgba(52, 211, 153, 0.6)', delay: '1.6s' },
-    { color: '#F0F9FF', glow: 'rgba(224, 242, 254, 0.75)', delay: '0.9s' },
-    { color: '#38BDF8', glow: 'rgba(56, 189, 248, 0.7)', delay: '2.1s' },
-    { color: '#FB7185', glow: 'rgba(251, 113, 133, 0.6)', delay: '0.5s' },
-    { color: '#7DD3FC', glow: 'rgba(125, 211, 252, 0.7)', delay: '1.3s' },
-    { color: '#34D399', glow: 'rgba(52, 211, 153, 0.6)', delay: '0.7s' },
-    { color: '#E0F2FE', glow: 'rgba(186, 230, 253, 0.7)', delay: '1.8s' },
+    { color: '#C7E6FA', glow: 'rgba(186, 230, 253, 0.5)', delay: '0s' },
+    { color: '#F5EFE0', glow: 'rgba(245, 239, 224, 0.55)', delay: '0.8s' },
+    { color: '#78A89A', glow: 'rgba(120, 168, 154, 0.45)', delay: '1.4s' },
+    { color: '#E8F3FB', glow: 'rgba(224, 242, 254, 0.5)', delay: '0.4s' },
+    { color: '#C97B84', glow: 'rgba(201, 123, 132, 0.42)', delay: '1.9s' },
+    { color: '#E8DEC8', glow: 'rgba(232, 222, 200, 0.48)', delay: '1.1s' },
+    { color: '#A9D6F5', glow: 'rgba(169, 214, 245, 0.48)', delay: '0.3s' },
+    { color: '#78A89A', glow: 'rgba(120, 168, 154, 0.45)', delay: '1.6s' },
+    { color: '#F5EFE0', glow: 'rgba(245, 239, 224, 0.52)', delay: '0.9s' },
+    { color: '#C97B84', glow: 'rgba(201, 123, 132, 0.42)', delay: '2.1s' },
+    { color: '#C7E6FA', glow: 'rgba(186, 230, 253, 0.5)', delay: '0.5s' },
+    { color: '#E8DEC8', glow: 'rgba(232, 222, 200, 0.48)', delay: '1.3s' },
+    { color: '#78A89A', glow: 'rgba(120, 168, 154, 0.45)', delay: '0.7s' },
+    { color: '#E8F3FB', glow: 'rgba(224, 242, 254, 0.5)', delay: '1.8s' },
+  ];
+
+  // Subtle hanging glass baubles framed gracefully along the left and far-right edges
+  const hangingOrnaments: Array<{
+    key: string;
+    side: 'left' | 'right';
+    offset: string;
+    threadH: number;
+    size: number;
+    topColor: string;
+    midColor: string;
+    deepColor: string;
+    accentColor: string;
+    motif: 'snowflake' | 'band' | 'dots' | 'star';
+    swayDuration: string;
+    swayDelay: string;
+    visibility: string;
+  }> = [
+    {
+      key: 'left-sage',
+      side: 'left',
+      offset: '1.6%',
+      threadH: 48,
+      size: 28,
+      topColor: isDark ? '#A5C7BD' : '#B7D3CA',
+      midColor: isDark ? '#548074' : '#6A9488',
+      deepColor: isDark ? '#2B4C44' : '#40665C',
+      accentColor: 'rgba(240, 249, 255, 0.72)',
+      motif: 'snowflake',
+      swayDuration: '6.2s',
+      swayDelay: '0s',
+      visibility: 'block',
+    },
+    {
+      key: 'left-berry',
+      side: 'left',
+      offset: '5.2%',
+      threadH: 92,
+      size: 22,
+      topColor: isDark ? '#DFA6AE' : '#D999A2',
+      midColor: isDark ? '#9E5360' : '#B0616E',
+      deepColor: isDark ? '#5C2932' : '#7A3A45',
+      accentColor: 'rgba(255, 245, 240, 0.65)',
+      motif: 'band',
+      swayDuration: '5.4s',
+      swayDelay: '1.1s',
+      visibility: 'hidden sm:block',
+    },
+    {
+      key: 'left-champagne',
+      side: 'left',
+      offset: '9.4%',
+      threadH: 60,
+      size: 19,
+      topColor: isDark ? '#F5EFE2' : '#F3EBDC',
+      midColor: isDark ? '#CBBFA6' : '#C9BCA0',
+      deepColor: isDark ? '#837863' : '#968A72',
+      accentColor: 'rgba(255, 255, 255, 0.72)',
+      motif: 'dots',
+      swayDuration: '6.8s',
+      swayDelay: '0.6s',
+      visibility: 'hidden lg:block',
+    },
+    {
+      key: 'left-frost',
+      side: 'left',
+      offset: '13.2%',
+      threadH: 112,
+      size: 16,
+      topColor: isDark ? '#DCF0FC' : '#CBE8FA',
+      midColor: isDark ? '#7EB4D6' : '#70A8CC',
+      deepColor: isDark ? '#3D6A8A' : '#437596',
+      accentColor: 'rgba(255, 255, 255, 0.78)',
+      motif: 'star',
+      swayDuration: '5.8s',
+      swayDelay: '1.8s',
+      visibility: 'hidden xl:block',
+    },
+    {
+      key: 'right-champagne',
+      side: 'right',
+      offset: '1.5%',
+      threadH: 54,
+      size: 26,
+      topColor: isDark ? '#F5EFE2' : '#F3EBDC',
+      midColor: isDark ? '#C9BCA2' : '#C7B89B',
+      deepColor: isDark ? '#7E735E' : '#94866E',
+      accentColor: 'rgba(255, 255, 255, 0.75)',
+      motif: 'star',
+      swayDuration: '6.4s',
+      swayDelay: '0.9s',
+      visibility: 'block',
+    },
+    {
+      key: 'right-pine',
+      side: 'right',
+      offset: '4.9%',
+      threadH: 104,
+      size: 20,
+      topColor: isDark ? '#A5C7BD' : '#B5D1C8',
+      midColor: isDark ? '#4C796E' : '#618C80',
+      deepColor: isDark ? '#26443D' : '#3C6157',
+      accentColor: 'rgba(240, 249, 255, 0.68)',
+      motif: 'dots',
+      swayDuration: '5.6s',
+      swayDelay: '1.5s',
+      visibility: 'hidden xl:block',
+    },
+    {
+      key: 'right-berry',
+      side: 'right',
+      offset: '8.3%',
+      threadH: 66,
+      size: 16,
+      topColor: isDark ? '#DFA6AE' : '#D999A2',
+      midColor: isDark ? '#9E5360' : '#B0616E',
+      deepColor: isDark ? '#5C2932' : '#7A3A45',
+      accentColor: 'rgba(255, 245, 240, 0.68)',
+      motif: 'snowflake',
+      swayDuration: '6.1s',
+      swayDelay: '2.2s',
+      visibility: 'hidden 2xl:block',
+    },
   ];
 
   // Dynamic ink colors for hand-drawn sticky characters
@@ -145,6 +268,178 @@ export default function ChristmasAtmosphere({ theme = 'dark' }: ChristmasAtmosph
             </div>
           ))}
         </div>
+      </div>
+
+      {/* ========================================================= */}
+      {/* 1A. SUBTLE FROSTED PINE CORNER SPRIGS & HANGING BAUBLES   */}
+      {/* ========================================================= */}
+      <div
+        className="fixed top-12 sm:top-14 inset-x-0 pointer-events-none z-20 select-none overflow-visible"
+        aria-hidden="true"
+      >
+        {/* Subtle frosted evergreen pine sprig — Top Left Corner */}
+        <svg
+          viewBox="0 0 180 96"
+          className={`hidden sm:block absolute -top-3 left-0 w-36 md:w-44 h-auto transition-opacity ${
+            isDark ? 'opacity-65' : 'opacity-50'
+          }`}
+        >
+          <g fill="none" strokeLinecap="round">
+            <path d="M-8,8 Q34,26 112,20" stroke={isDark ? '#3F6A5F' : '#4E7A6E'} strokeWidth="2.4" />
+            <path d="M-4,16 Q22,52 68,68" stroke={isDark ? '#365D53' : '#477065'} strokeWidth="2" />
+            {/* Pine needles upper sweep */}
+            <path d="M10,12 L4,32 M18,16 L12,38 M28,19 L22,42 M38,21 L34,44 M48,22 L46,44 M58,22 L58,42 M68,22 L70,40 M78,22 L83,38 M88,21 L95,35 M98,21 L107,32 M22,18 L34,4 M34,20 L48,5 M48,22 L62,7 M62,22 L76,9 M76,22 L90,11 M90,21 L104,12" stroke={isDark ? '#54877A' : '#3C695D'} strokeWidth="1.5" />
+            {/* Pine needles lower sweep */}
+            <path d="M8,28 L2,48 M18,38 L10,58 M28,46 L22,66 M38,54 L36,72 M48,60 L49,77 M58,64 L62,79 M18,36 L38,34 M30,48 L50,45 M44,58 L62,56" stroke={isDark ? '#4B7C70' : '#4B786C'} strokeWidth="1.4" />
+            {/* Delicate frost-dusted highlights */}
+            <path d="M36,12 L42,6 M60,12 L68,7 M86,16 L96,12 M26,56 L22,66 M50,69 L51,77" stroke="rgba(224, 242, 254, 0.55)" strokeWidth="1.1" />
+          </g>
+          {/* Quiet muted holly berries */}
+          <circle cx="28" cy="24" r="3.4" fill={isDark ? '#B96470' : '#BE6A76'} />
+          <circle cx="34" cy="28" r="2.8" fill={isDark ? '#9E4E5A' : '#A85662'} />
+          <circle cx="25" cy="31" r="2.6" fill={isDark ? '#C97B84' : '#CE808A'} />
+          <circle cx="72" cy="23" r="2.6" fill={isDark ? '#B96470' : '#BE6A76'} />
+          <circle cx="76" cy="27" r="2.2" fill={isDark ? '#C97B84' : '#CE808A'} />
+        </svg>
+
+        {/* Subtle frosted evergreen pine sprig — Top Right Corner */}
+        <svg
+          viewBox="0 0 180 96"
+          className={`hidden sm:block absolute -top-3 right-0 w-36 md:w-44 h-auto scale-x-[-1] transition-opacity ${
+            isDark ? 'opacity-65' : 'opacity-50'
+          }`}
+        >
+          <g fill="none" strokeLinecap="round">
+            <path d="M-8,8 Q34,26 112,20" stroke={isDark ? '#3F6A5F' : '#4E7A6E'} strokeWidth="2.4" />
+            <path d="M-4,16 Q22,52 68,68" stroke={isDark ? '#365D53' : '#477065'} strokeWidth="2" />
+            <path d="M10,12 L4,32 M18,16 L12,38 M28,19 L22,42 M38,21 L34,44 M48,22 L46,44 M58,22 L58,42 M68,22 L70,40 M78,22 L83,38 M88,21 L95,35 M98,21 L107,32 M22,18 L34,4 M34,20 L48,5 M48,22 L62,7 M62,22 L76,9 M76,22 L90,11 M90,21 L104,12" stroke={isDark ? '#54877A' : '#3C695D'} strokeWidth="1.5" />
+            <path d="M8,28 L2,48 M18,38 L10,58 M28,46 L22,66 M38,54 L36,72 M48,60 L49,77 M58,64 L62,79 M18,36 L38,34 M30,48 L50,45 M44,58 L62,56" stroke={isDark ? '#4B7C70' : '#4B786C'} strokeWidth="1.4" />
+            <path d="M36,12 L42,6 M60,12 L68,7 M86,16 L96,12 M26,56 L22,66 M50,69 L51,77" stroke="rgba(224, 242, 254, 0.55)" strokeWidth="1.1" />
+          </g>
+          <circle cx="28" cy="24" r="3.4" fill={isDark ? '#B96470' : '#BE6A76'} />
+          <circle cx="34" cy="28" r="2.8" fill={isDark ? '#9E4E5A' : '#A85662'} />
+          <circle cx="25" cy="31" r="2.6" fill={isDark ? '#C97B84' : '#CE808A'} />
+          <circle cx="72" cy="23" r="2.6" fill={isDark ? '#B96470' : '#BE6A76'} />
+          <circle cx="76" cy="27" r="2.2" fill={isDark ? '#C97B84' : '#CE808A'} />
+        </svg>
+
+        {/* Hanging matte/satin Christmas baubles swaying softly */}
+        {hangingOrnaments.map((orn) => {
+          const capW = Math.max(7, Math.round(orn.size * 0.34));
+          const gradId = `ornament-grad-${orn.key}`;
+          const posStyle: React.CSSProperties =
+            orn.side === 'left'
+              ? { left: orn.offset }
+              : { right: orn.offset };
+
+          return (
+            <div
+              key={orn.key}
+              className={`absolute top-0 animate-ornament-sway ${orn.visibility}`}
+              style={{
+                ...posStyle,
+                animationDuration: orn.swayDuration,
+                animationDelay: orn.swayDelay,
+              }}
+            >
+              <div className="flex flex-col items-center">
+                {/* Delicate silver-frost hanging string */}
+                <div
+                  style={{
+                    height: `${orn.threadH}px`,
+                    width: '1px',
+                    background: isDark
+                      ? 'linear-gradient(to bottom, rgba(186,230,253,0.18), rgba(226,232,240,0.58))'
+                      : 'linear-gradient(to bottom, rgba(100,116,139,0.22), rgba(71,85,105,0.48))',
+                  }}
+                />
+                {/* Tiny ornament loop */}
+                <div
+                  className="rounded-t-full border border-b-0 -mb-px"
+                  style={{
+                    width: `${Math.max(5, Math.round(capW * 0.72))}px`,
+                    height: '4px',
+                    borderColor: isDark ? 'rgba(226, 232, 240, 0.55)' : 'rgba(100, 116, 139, 0.5)',
+                  }}
+                />
+                {/* Brushed silver/champagne ornament cap */}
+                <div
+                  className="rounded-[2px] -mb-0.5 z-10"
+                  style={{
+                    width: `${capW}px`,
+                    height: '4.5px',
+                    background: isDark
+                      ? 'linear-gradient(90deg, #94A3B8, #E2E8F0, #64748B)'
+                      : 'linear-gradient(90deg, #B5AA92, #E9E2D2, #9A907A)',
+                  }}
+                />
+                {/* Soft glass bauble sphere */}
+                <svg
+                  width={orn.size}
+                  height={orn.size}
+                  viewBox="0 0 36 36"
+                  className={isDark ? 'drop-shadow-[0_6px_10px_rgba(0,0,0,0.42)]' : 'drop-shadow-[0_4px_8px_rgba(15,31,51,0.14)]'}
+                >
+                  <defs>
+                    <radialGradient id={gradId} cx="35%" cy="30%" r="72%">
+                      <stop offset="0%" stopColor={orn.topColor} />
+                      <stop offset="56%" stopColor={orn.midColor} />
+                      <stop offset="100%" stopColor={orn.deepColor} />
+                    </radialGradient>
+                  </defs>
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="16.5"
+                    fill={`url(#${gradId})`}
+                    stroke={isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,31,51,0.08)'}
+                    strokeWidth="0.8"
+                  />
+                  {/* Delicate painted ornament motif */}
+                  {orn.motif === 'snowflake' && (
+                    <g stroke={orn.accentColor} strokeWidth="1.2" strokeLinecap="round" opacity="0.82">
+                      <line x1="18" y1="11" x2="18" y2="25" />
+                      <line x1="11.9" y1="14.5" x2="24.1" y2="21.5" />
+                      <line x1="24.1" y1="14.5" x2="11.9" y2="21.5" />
+                      <circle cx="18" cy="18" r="2" fill={orn.accentColor} stroke="none" />
+                    </g>
+                  )}
+                  {orn.motif === 'band' && (
+                    <g fill="none" stroke={orn.accentColor} opacity="0.78">
+                      <path d="M2.2,18 Q18,22.5 33.8,18" strokeWidth="1.4" strokeDasharray="2.5 2.2" />
+                      <path d="M3.4,14.2 Q18,18 32.6,14.2" strokeWidth="0.9" />
+                    </g>
+                  )}
+                  {orn.motif === 'dots' && (
+                    <g fill={orn.accentColor} opacity="0.78">
+                      <circle cx="12" cy="19" r="1.4" />
+                      <circle cx="18" cy="21" r="1.6" />
+                      <circle cx="24" cy="19" r="1.4" />
+                      <circle cx="15" cy="25" r="1.1" />
+                      <circle cx="21" cy="25" r="1.1" />
+                    </g>
+                  )}
+                  {orn.motif === 'star' && (
+                    <path
+                      d="M18 11 L19.4 15.8 L24 17.2 L19.4 18.6 L18 23.4 L16.6 18.6 L12 17.2 L16.6 15.8 Z"
+                      fill={orn.accentColor}
+                      opacity="0.82"
+                    />
+                  )}
+                  {/* Soft curved specular glass highlight */}
+                  <ellipse
+                    cx="12.5"
+                    cy="11.2"
+                    rx="4.4"
+                    ry="2.3"
+                    transform="rotate(-32 12.5 11.2)"
+                    fill="rgba(255, 255, 255, 0.42)"
+                  />
+                </svg>
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       {/* ========================================================= */}

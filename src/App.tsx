@@ -22,6 +22,7 @@ import AboutPage from './components/AboutPage';
 import LearningPage from './components/LearningPage';
 import HelsinkiLibraryEventsPage from './components/HelsinkiLibraryEventsPage';
 import ChristmasAtmosphere from './components/ChristmasAtmosphere';
+import ChristmasLofiPlayer from './components/ChristmasLofiPlayer';
 import DailyQuoteBanner from './components/DailyQuoteBanner';
 import HangingBookmark from './components/HangingBookmark';
 import { trackPageView } from './utils/visitTracker';
@@ -889,8 +890,11 @@ export default function App() {
       {/* Constant Footer across ALL pages */}
       <Footer lang={lang} theme={theme} />
 
-      {/* Subtle Christmas & Birthday Atmosphere: Fairy Lights, Sticky Family, Birthday Girl & Nov 24 Glitter */}
+      {/* Subtle Christmas & Birthday Atmosphere: Fairy Lights, Hanging Ornaments, Sticky Family & Snowflakes */}
       <ChristmasAtmosphere theme={theme} lang={lang} />
+
+      {/* Background Lofi Saxophone Christmas Jingles Player */}
+      <ChristmasLofiPlayer theme={theme} lang={lang} />
 
     </div>
   );
